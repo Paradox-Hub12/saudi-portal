@@ -1,0 +1,28 @@
+/* My Rough Page · Saudi course tokens (brand kit contract). Load after brand-tokens.css. */
+/* ---------- COURSE tokens (the brand kit contract), Emerald by default ---------- */
+:root, [data-theme="light"] {
+  --course-name: "Saudi";
+  --course-accent: #0B6E4F; --course-accent-text: #0B6E4F; --course-on-accent: #FFFFFF;
+  --course-tint: #DDF3E9; --course-surface: #FAF9F4; --course-surface-raised: #FFFFFF;
+  --course-ink: #14211C; --course-ink-soft: #4F5B55; --course-border: #E0E3DA;
+  --course-heading-font: "Lexend", system-ui, sans-serif; --course-body-font: "Lexend", system-ui, sans-serif;
+  --course-radius: 16px;
+  --spark: #E08A00; --hl: #FFE58A; --stick: #16201C;
+  --c1: var(--course-accent); --c2: #D98E04; --c3: #2B7BB9; --c4: #7FA08B; --c5: #C2410C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --course-accent: #6EE7B7; --course-accent-text: #6EE7B7; --course-on-accent: #062A1E;
+    --course-tint: #133227; --course-surface: #0E1513; --course-surface-raised: #17201C;
+    --course-ink: #ECEFE9; --course-ink-soft: #AEB8B1; --course-border: #2B3731;
+    --spark: #FBBF24; --hl: #5C4A0E; --stick: #000000;
+    --c2: #F5B53D; --c3: #6FB3E8; --c4: #5E8A72; --c5: #F08A6C;
+  }
+}
+[data-theme="dark"] {
+  --course-accent: #6EE7B7; --course-accent-text: #6EE7B7; --course-on-accent: #062A1E;
+  --course-tint: #133227; --course-surface: #0E1513; --course-surface-raised: #17201C;
+  --course-ink: #ECEFE9; --course-ink-soft: #AEB8B1; --course-border: #2B3731;
+  --spark: #FBBF24; --hl: #5C4A0E; --stick: #000000;
+  --c2: #F5B53D; --c3: #6FB3E8; --c4: #5E8A72; --c5: #F08A6C;
+}

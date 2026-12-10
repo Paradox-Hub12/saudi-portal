@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-look="notebook">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAT Mock Tests · English</title>
+<meta name="claude:search" content="Two full-length practice tests for the Saudi General Aptitude Test (GAT, Qudurat) in English. Each test has 120 multiple-choice questions in five timed sections of 24 questions and 25 minutes, mixing verbal and quantitative questions. At the end the student sees a score report by question type, a list of weak topics, and a review of every question with its explanation. Green and paper colors, works on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F1; --card:#FFFFFF; --ink:#14221D; --muted:#56655F; --line:#D5DDD6;
+  --accent:#12352D; --accent-ink:#FFFFFF; --good:#1C7A4B; --bad:#B23F2C; --warn:#9A6A0E; --soft:#E7EEE8;
+  --goodbg:#E3F3EA; --badbg:#F8E7E3; --warnbg:#F6EED9;
+  --c1:#12352D; --c2:#B98A52; --c3:#4E8FA3; --c4:#7FA08B; --c5:#A65B4A;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3",Verdana,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --paper:#0E1A16; --card:#15251F; --ink:#E8F0EA; --muted:#9DB0A6; --line:#2B3F37;
+    --accent:#8FD0B3; --accent-ink:#0E1A16; --good:#5DCB93; --bad:#F08A76; --warn:#E3B35A; --soft:#1C3029;
+    --goodbg:#173528; --badbg:#3A211C; --warnbg:#3A3018;
+    --c1:#8FD0B3; --c2:#D2A56C; --c3:#6FB3C8; --c4:#4F7561; --c5:#D0806E;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+main{max-width:920px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:22px;margin:0}
+h3{font-family:var(--display);font-weight:600;font-size:18px;margin:0}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{padding:11px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.navq:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.choice{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.choice b{font-family:var(--display);font-size:19px}
+/* test bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--line)}
+.timer{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:10px;background:var(--soft)}
+.timer.low{background:var(--badbg);color:var(--bad)}
+.navgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+@media (max-width:640px){.navgrid{grid-template-columns:repeat(8,1fr)}}
+.navq{padding:7px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-variant-numeric:tabular-nums;position:relative}
+.navq.done{background:var(--soft);border-color:var(--c4)}
+.navq.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);font-weight:700}
+.navq.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.qwrap{display:grid;gap:14px}
+.qwrap.split{grid-template-columns:1fr 1fr;align-items:start}
+@media (max-width:820px){.qwrap.split{grid-template-columns:1fr}}
+.passage{max-height:70vh;overflow:auto}
+.passage p{margin-bottom:10px}
+.stem{font-size:19px}
+.ana{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.02em}
+.hl{background:var(--warnbg);padding:1px 6px;border-radius:6px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);width:100%}
+.opt .let{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--soft)}
+.opt[aria-checked="true"] .let{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+table.data{border-collapse:collapse;width:100%;font-size:16px}
+table.data th,table.data td{border:1.5px solid var(--line);padding:7px 10px;text-align:left}
+table.data th{background:var(--soft)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:1.5px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.cmp .lab{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.cmp .val{font-size:20px}
+.pie{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.pie svg{width:190px;height:190px;flex:none}
+.legend{display:grid;gap:5px;font-size:16px}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+/* results */
+.big{font-family:var(--display);font-weight:800;font-size:54px;line-height:1}
+.meter{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.meter.lowm>i{background:var(--bad)}
+.meter.midm>i{background:var(--warn)}
+table.rep{border-collapse:collapse;width:100%}
+table.rep td,table.rep th{padding:8px 6px;border-bottom:1.5px solid var(--line);text-align:left;font-size:16px;vertical-align:middle}
+table.rep td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+table.rep td.mt{width:38%}
+.weak{display:grid;gap:8px}
+.weak .item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--badbg)}
+.weak .item.ok{background:var(--goodbg)}
+.rev{border-top:1.5px solid var(--line);padding-top:14px}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--soft)}
+.tag.g{background:var(--goodbg);color:var(--good)} .tag.b{background:var(--badbg);color:var(--bad)} .tag.s{background:var(--warnbg);color:var(--warn)}
+.why{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px}
+.confirm{border:1.5px solid var(--warn);background:var(--warnbg);border-radius:12px;padding:14px}
+[hidden]{display:none!important}
+</style><link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/brand/brand-tokens.css"><link rel="stylesheet" href="../../../assets/course-tokens.css"><link rel="stylesheet" href="../../../assets/brand/brand-components.css"><script>window.MRP_ACCENTS={"emerald": ["#0B6E4F", "#DDF3E9", "#6EE7B7", "#133227", "#062A1E"], "sky": ["#0369A1", "#E0F0FA", "#7DD3FC", "#10283A", "#05243A"], "violet": ["#6D28D9", "#EFE8FD", "#C4B5FD", "#251D40", "#1E1238"], "saffron": ["#9A5800", "#FCEFD8", "#FCD34D", "#33280F", "#2A1D00"], "rose": ["#BE123C", "#FDE7EC", "#FDA4AF", "#3A1A23", "#3A0A16"]};window.MRP_DEFAULT="emerald";window.MRP_DEFAULT_MODE="auto";(function(){try{var r=document.documentElement,m=localStorage.getItem("mrp-saudi-mode")||window.MRP_DEFAULT_MODE,a=localStorage.getItem("mrp-saudi-accent");if(m==="dark"||m==="light")r.setAttribute("data-theme",m);var c=window.MRP_ACCENTS[a];if(!c||a===window.MRP_DEFAULT)return;var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches),s=r.style;s.setProperty("--course-accent",d?c[2]:c[0]);s.setProperty("--course-accent-text",d?c[2]:c[0]);s.setProperty("--course-tint",d?c[3]:c[1]);s.setProperty("--course-on-accent",d?c[4]:"#FFFFFF")}catch(e){}})();</script><script src="../../../../themes.js" data-id="notebook"></script><style>:root,:root[data-theme]{--paper:var(--course-surface);--card:var(--course-surface-raised);--ink:var(--course-ink);--muted:var(--course-ink-soft);--line:var(--course-border);--accent:var(--course-accent);--accent-ink:var(--course-on-accent);--soft:var(--course-tint);--c1:var(--course-accent);--good:var(--brand-success);--goodbg:var(--brand-success-bg);--bad:var(--brand-error);--badbg:var(--brand-error-bg);--display:"Lexend",system-ui,sans-serif;--body:"Lexend",system-ui,sans-serif}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}.mrp-header__slot a[aria-current]{color:var(--course-accent-text);box-shadow:inset 0 -3px 0 var(--course-accent)}.mrp-header{position:static}</style>
+<link rel="canonical" href="https://saudi.myroughpage.com/pop/en/gat/mock-tests/index.html">
+</head>
+<body>
+<header class="mrp-header"><div class="mrp-header__inner">
+<div class="mrp-lockup">
+<a class="mrp-lockup__brand" href="https://myroughpage.com/" aria-label="My Rough Page: all courses">
+<img class="mrp-lockup__mark mrp-only-light" src="../../../assets/brand/logo-mark-light-96.png" alt="" width="40" height="32">
+<img class="mrp-lockup__mark mrp-only-dark" src="../../../assets/brand/logo-mark-dark-96.png" alt="" width="40" height="32">
+<span class="mrp-lockup__name">My Rough Page</span></a>
+<span class="mrp-lockup__rule" aria-hidden="true"></span>
+<a class="mrp-lockup__course" href="../../../en/index.html">Saudi</a>
+</div>
+<nav class="mrp-header__slot" aria-label="Course"><a href="../../../en/gat/index.html">GAT</a><a href="../../../en/gat/mock-tests/index.html" aria-current="page">Mocks</a><a href="../../../en/saat/index.html">SAAT</a><a href="../../../../index.html?pick" data-theme-pick>Theme</a>
+<a class="icon-btn" href="../../../../index.html?pick" data-theme-pick aria-label="Change theme" title="Change theme"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></a></nav></div></header>
+<main id="app" aria-live="polite"><p class="muted">Loading the tests…</p></main>
+<script>
+"use strict";
+const SECTION_SECONDS = 25*60, KEY = "gat-mock-state-v1", DONE = "gat-mock-results-v1";
+const VERBAL = ["Analogies","Sentence completion","Contextual error","Word meaning","Reading"];
+let DATA = null, S = null, tick = null;
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt = s => esc(s).replace(/\[\[b\]\]/g,'<b class="hl">').replace(/\[\[\/b\]\]/g,"</b>").replace(/\[\[i\]\]/g,"<i>").replace(/\[\[\/i\]\]/g,"</i>");
+const mmss = t => { t=Math.max(0,Math.round(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+                del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+const mock = () => DATA.mocks.find(m => m.id===S.mock);
+const sec = () => mock().sections[S.sec];
+const save = () => store.set(KEY,S);
+
+fetch("mocks.json").then(r => r.json()).then(d => { DATA = d; const s = store.get(KEY);
+  if (s && d.mocks.some(m => m.id===s.mock) && s.phase!=="home") { S = s; if (S.phase==="test") S.phase="paused"; route(); } else home(); })
+  .catch(() => { app.innerHTML = '<div class="card">The test data could not be loaded. Please reload the page.</div>'; });
+
+function route(){ stopTick(); window.scrollTo(0,0);
+  ({home, intro, test, paused, results})[S ? S.phase : "home"](); }
+
+const SAAT_SOON = `<div class="card stack"><span class="eyebrow">Saudi SAAT (Tahsili) · English</span><h1>SAAT mock tests</h1><p>Coming soon. They will follow the real SAAT: 110 questions in five sections of 22, mixing biology, chemistry, physics and maths.</p><p class="muted">For now, practise with the GAT mock tests.</p></div>`;
+/* ---------- home ---------- */
+function home(){
+  stopTick(); S = null;
+  const past = store.get(DONE) || {};
+  let pick = DATA.mocks[0].id, mode = "timed", exam = (location.hash==="#saat") ? "saat" : "gat";
+  const draw = () => {
+    app.innerHTML = `
+    <div class="row exam-tabs" role="tablist" aria-label="Exam"><button class="btn ${exam==="gat"?"primary":""}" role="tab" aria-selected="${exam==="gat"}" data-exam="gat">GAT mocks</button><button class="btn ${exam==="saat"?"primary":""}" role="tab" aria-selected="${exam==="saat"}" data-exam="saat">SAAT mocks · soon</button></div>
+    ${exam==="saat" ? SAAT_SOON : `<header class="stack"><span class="eyebrow">Saudi GAT (Qudurat) · English</span>
+      <h1>GAT mock tests</h1>
+      <p class="muted">Each test follows the real format: 120 questions in five sections. Every section has 24 questions, verbal first and then quantitative, and lasts 25 minutes. You cannot return to a section once it ends.</p></header>
+    <section class="stack"><h3>1. Choose a test</h3><div class="grid2">
+      ${DATA.mocks.map(m => `<button class="choice" data-mock="${m.id}" aria-pressed="${pick===m.id}"><b>${esc(m.name)}</b>
+        <span class="muted">120 questions · 5 sections · 125 minutes</span>
+        ${past[m.id] ? `<span class="pill">Last score: ${past[m.id].score} of 120 (${Math.round(past[m.id].score/1.2)}%)</span>` : `<span class="pill">Not taken yet</span>`}</button>`).join("")}
+    </div></section>
+    <section class="stack"><h3>2. Choose how to take it</h3><div class="grid2">
+      <button class="choice" data-mode="timed" aria-pressed="${mode==="timed"}"><b>Timed</b><span class="muted">Real conditions. 25 minutes for each section, and the section closes when the time ends.</span></button>
+      <button class="choice" data-mode="untimed" aria-pressed="${mode==="untimed"}"><b>Untimed</b><span class="muted">No time limit. Good for a first try. Your time is still recorded.</span></button>
+    </div></section>
+    <div class="card stack"><h3>Before you start</h3>
+      <p>Use paper and a pen. Calculators are not allowed in the real test. There is no penalty for a wrong answer, so answer every question.</p>
+      <div class="row"><button class="btn primary" id="go">Start the test</button></div></div>`}`;
+    app.querySelectorAll("[data-exam]").forEach(b => b.onclick = () => { exam = b.dataset.exam; draw(); });
+    if (exam==="saat") return;
+    app.querySelectorAll("[data-mock]").forEach(b => b.onclick = () => { pick = b.dataset.mock; draw(); });
+    app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; draw(); });
+    document.getElementById("go").onclick = () => {
+      S = { mock:pick, mode, phase:"intro", sec:0, q:0, answers:{}, flags:{}, left:SECTION_SECONDS, used:[0,0,0,0,0], qtime:{} };
+      save(); route(); };
+  };
+  draw();
+}
+
+/* ---------- section intro / pause ---------- */
+function intro(){
+  const n = S.sec+1;
+  app.innerHTML = `<div class="card stack"><span class="eyebrow">${esc(mock().name)}</span>
+    <h1>Section ${n} of 5</h1>
+    <p>24 questions${S.mode==="timed" ? " in 25 minutes" : ", no time limit"}. Questions 1 to 13 are verbal and 14 to 24 are quantitative. You can move between the questions of this section and mark any to come back to.</p>
+    ${n>1 ? `<p class="muted">Section ${n-1} is closed. Take a short breath before you continue.</p>` : ""}
+    <div class="row"><button class="btn primary" id="go">Start section ${n}</button>
+    ${n===1 ? `<button class="btn" id="back">Back</button>` : ""}</div></div>`;
+  document.getElementById("go").onclick = () => { S.phase="test"; S.left=SECTION_SECONDS; S.q=0; save(); route(); };
+  const b = document.getElementById("back"); if (b) b.onclick = () => { store.del(KEY); home(); };
+}
+function paused(){
+  app.innerHTML = `<div class="card stack"><span class="eyebrow">${esc(mock().name)}</span>
+    <h1>You have a test in progress</h1>
+    <p>Section ${S.sec+1} of 5${S.mode==="timed" ? `, with ${mmss(S.left)} left on the clock` : ""}.</p>
+    <div class="row"><button class="btn primary" id="go">Continue the test</button><button class="btn" id="drop">Leave it and start again</button></div></div>`;
+  document.getElementById("go").onclick = () => { S.phase="test"; save(); route(); };
+  document.getElementById("drop").onclick = () => { store.del(KEY); home(); };
+}
+
+/* ---------- test ---------- */
+function stopTick(){ if (tick) { clearInterval(tick); tick=null; } }
+function test(){
+  app.innerHTML = `<div class="bar"><div><span class="eyebrow">${esc(mock().name)}</span><br><b>Section ${S.sec+1} of 5</b></div>
+      <div class="row"><span class="pill" id="count"></span><span class="timer" id="timer" role="timer" aria-label="Time left"></span></div></div>
+    <div id="q"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn" id="flag"></button>
+      <button class="btn primary" id="next">Next</button></div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Questions in this section</h3><span class="muted" style="font-size:14px">Filled = answered · dot = marked</span></div>
+      <div class="navgrid" id="nav"></div>
+      <div class="row"><button class="btn" id="finish">Finish this section</button></div>
+      <div class="confirm stack" id="confirm" hidden></div></div>`;
+  document.getElementById("prev").onclick = () => go(S.q-1);
+  document.getElementById("next").onclick = () => { if (S.q<23) go(S.q+1); else askFinish(); };
+  document.getElementById("flag").onclick = () => { const id=sec()[S.q].n; if (S.flags[id]) delete S.flags[id]; else S.flags[id]=1; save(); drawNav(); };
+  document.getElementById("finish").onclick = askFinish;
+  drawQ(); drawNav(); drawTimer();
+  let last = Date.now();
+  tick = setInterval(() => { const now=Date.now(), dt=(now-last)/1000; last=now;
+    S.used[S.sec]+=dt; const id=sec()[S.q].n; S.qtime[id]=(S.qtime[id]||0)+dt;
+    if (S.mode==="timed") { S.left-=dt; if (S.left<=0) { S.left=0; endSection(); return; } }
+    drawTimer(); if (Math.round(S.used[S.sec])%5===0) save(); }, 1000);
+}
+function drawTimer(){ const t=document.getElementById("timer"); if (!t) return;
+  if (S.mode==="timed") { t.textContent=mmss(S.left); t.classList.toggle("low",S.left<=120); }
+  else t.textContent=mmss(S.used[S.sec]); }
+function go(i){ if (i<0||i>23) return; S.q=i; save(); drawQ(); drawNav(); window.scrollTo(0,0); }
+function drawNav(){
+  const qs=sec(); const done=qs.filter(q => S.answers[q.n]!==undefined).length;
+  document.getElementById("count").textContent = `${done} of 24 answered`;
+  document.getElementById("nav").innerHTML = qs.map((q,i) => `<button class="navq ${S.answers[q.n]!==undefined?"done":""} ${i===S.q?"cur":""} ${S.flags[q.n]?"flag":""}" data-i="${i}" aria-label="Question ${i+1}${S.answers[q.n]!==undefined?", answered":""}${S.flags[q.n]?", marked":""}">${i+1}</button>`).join("");
+  document.querySelectorAll(".navq").forEach(b => b.onclick = () => go(+b.dataset.i));
+  document.getElementById("flag").textContent = S.flags[qs[S.q].n] ? "Remove mark" : "Mark for later";
+  document.getElementById("prev").disabled = S.q===0;
+  document.getElementById("next").textContent = S.q===23 ? "Finish section" : "Next";
+}
+function pieSvg(ds){
+  const labels=ds.rows[0].slice(1), raw=ds.rows[1].slice(1), vals=raw.map(v => parseFloat(v)), tot=vals.reduce((a,b)=>a+b,0);
+  let a=-Math.PI/2, out="";
+  vals.forEach((v,i) => { const b=a+2*Math.PI*v/tot, x1=100+90*Math.cos(a), y1=100+90*Math.sin(a), x2=100+90*Math.cos(b), y2=100+90*Math.sin(b);
+    out+=`<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A90 90 0 ${v/tot>.5?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" style="fill:var(--c${i%5+1})" style="stroke:var(--card)" stroke-width="2"/>`; a=b; });
+  return `<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart">${out}</svg>
+    <div class="legend">${labels.map((l,i) => `<div><span class="sw" style="background:var(--c${i%5+1})"></span>${esc(l)}: <b>${esc(raw[i])}</b></div>`).join("")}</div></div>`;
+}
+function context(q){
+  if (q.passage) { const p=DATA.passages[q.passage]; return `<div class="card passage stack"><span class="eyebrow">Read the passage</span><h3>${esc(p.title)}</h3><div>${p.paras.map(x => `<p>${fmt(x)}</p>`).join("")}</div></div>`; }
+  if (q.dataset) { const d=DATA.datasets[q.dataset]; return `<div class="card stack"><span class="eyebrow">Use this chart</span><p><b>${esc(d.title.replace(/^Pie chart[^:]*: /,"").replace(/^./,c=>c.toUpperCase()))}</b></p>${pieSvg(d)}</div>`; }
+  return "";
+}
+function stemHtml(q){
+  if (q.kind==="cmp") return `<p class="muted">Compare the two quantities.</p>${q.given?`<p class="stem">${fmt(q.given)}</p>`:""}
+    <div class="cmp"><div><span class="lab">Column A</span><span class="val">${fmt(q.colA)}</span></div><div><span class="lab">Column B</span><span class="val">${fmt(q.colB)}</span></div></div>`;
+  if (q.kind==="ana") return `<p class="muted">Choose the pair with the same relationship.</p><p class="ana">${fmt(q.stem)}</p>`;
+  return `${q.prompt?`<p class="muted">${esc(q.prompt)}</p>`:""}<p class="stem">${fmt(q.stem)}</p>`;
+}
+function drawQ(){
+  const q=sec()[S.q], ctx=context(q), cur=S.answers[q.n];
+  document.getElementById("q").innerHTML = `<div class="qwrap ${q.passage?"split":""}">${ctx}
+    <div class="card stack"><span class="eyebrow">Question ${S.q+1} of 24</span>${stemHtml(q)}
+    <div class="opts" role="radiogroup" aria-label="Answer options">${q.opts.map((o,i) => `<button class="opt" role="radio" aria-checked="${cur===i}" data-i="${i}"><span class="let">${"ABCD"[i]}</span><span>${fmt(o)}</span></button>`).join("")}</div></div></div>`;
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i;
+    if (S.answers[q.n]===i) delete S.answers[q.n]; else S.answers[q.n]=i; save();
+    document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", String(S.answers[q.n]===+x.dataset.i))); drawNav(); });
+}
+function askFinish(){
+  const left=sec().filter(q => S.answers[q.n]===undefined).length, c=document.getElementById("confirm");
+  c.hidden=false;
+  c.innerHTML = `<p><b>Finish section ${S.sec+1}?</b> ${left ? `You have ${left} unanswered question${left>1?"s":""}. ` : "All 24 questions are answered. "}You cannot come back to this section.</p>
+    <div class="row"><button class="btn primary" id="yes">Yes, finish the section</button><button class="btn" id="no">Keep working</button></div>`;
+  document.getElementById("yes").onclick = endSection;
+  document.getElementById("no").onclick = () => { c.hidden=true; };
+  c.scrollIntoView({block:"nearest"});
+}
+function endSection(){
+  stopTick();
+  if (S.sec<4) { S.sec++; S.phase="intro"; S.q=0; }
+  else { S.phase="results"; const sc=score(); const past=store.get(DONE)||{}; past[S.mock]={score:sc.right, at:Date.now()}; store.set(DONE,past); }
+  save(); route();
+}
+
+/* ---------- results ---------- */
+function score(){
+  const all=mock().sections.flat(); let right=0; const by={}, grp={}, half={Verbal:[0,0],Quantitative:[0,0]};
+  all.forEach(q => { const ok=S.answers[q.n]===q.ans; if (ok) right++;
+    (by[q.type]=by[q.type]||[0,0])[1]++; if (ok) by[q.type][0]++;
+    (grp[q.group]=grp[q.group]||[0,0])[1]++; if (ok) grp[q.group][0]++;
+    const h=VERBAL.includes(q.type)?"Verbal":"Quantitative"; half[h][1]++; if (ok) half[h][0]++; });
+  return {all,right,by,grp,half};
+}
+function meter(a,b){ const p=b?Math.round(100*a/b):0; return `<div class="meter ${p<50?"lowm":p<70?"midm":""}"><i style="width:${p}%"></i></div>`; }
+function results(){
+  const r=score(), pct=Math.round(r.right/1.2), skipped=r.all.filter(q => S.answers[q.n]===undefined).length;
+  const order=["Reading","Analogies","Sentence completion","Contextual error","Word meaning","Arithmetic","Geometry","Data analysis","Algebra"];
+  const groups=Object.entries(r.grp).map(([g,[a,b]]) => ({g,a,b,p:a/b}));
+  const weak=groups.filter(x => x.p<0.6 && (x.b>=2 || x.a===0)).sort((x,y) => x.p-y.p || y.b-x.b);
+  const strong=groups.filter(x => x.p>=0.85 && x.b>=3).sort((x,y) => y.p-x.p || y.b-x.b).slice(0,5);
+  const total=S.used.reduce((a,b)=>a+b,0);
+  let filter="wrong";
+  app.innerHTML = `<header class="stack"><span class="eyebrow">${esc(mock().name)} · score report</span><h1>Your result</h1></header>
+    <div class="card"><div class="grid2">
+      <div class="stack"><div><span class="big">${r.right}</span> <span class="muted">of 120 correct</span></div>
+        <p><b>${pct}%</b> of the questions. ${skipped?`${skipped} left unanswered. `:""}</p>
+        <p class="muted" style="font-size:15px">This is the percent of questions you answered correctly. The real test reports a scaled score out of 100, so treat this as a guide and not as a predicted score.</p></div>
+      <div class="stack">
+        ${Object.entries(r.half).map(([h,[a,b]]) => `<div><div class="row" style="justify-content:space-between"><b>${h}</b><span>${a} of ${b}</span></div>${meter(a,b)}</div>`).join("")}
+        <div><div class="row" style="justify-content:space-between"><b>Time used</b><span>${mmss(total)}${S.mode==="timed"?" of 125:00":""}</span></div>
+        <p class="muted" style="font-size:15px">By section: ${S.used.map(mmss).join(" · ")}</p></div></div></div></div>
+    <div class="card stack"><h2>Topics to work on first</h2>
+      ${weak.length ? `<p class="muted">These are the topics where you answered fewer than 60% correctly, weakest first. Study the lesson for each one, then practice it before your next mock.</p>
+      <div class="weak">${weak.map(x => `<div class="item"><span>${esc(x.g)}</span><b>${x.a} of ${x.b}</b></div>`).join("")}</div>`
+      : `<p>No topic fell below 60%. Review the questions you missed below and take the next mock.</p>`}
+      ${strong.length ? `<h3 style="margin-top:6px">Your strongest topics</h3><div class="weak">${strong.map(x => `<div class="item ok"><span>${esc(x.g)}</span><b>${x.a} of ${x.b}</b></div>`).join("")}</div>` : ""}</div>
+    <div class="card stack"><h2>Score by question type</h2>
+      <table class="rep"><tbody>${order.filter(t => r.by[t]).map(t => `<tr><td>${t}</td><td class="mt">${meter(r.by[t][0],r.by[t][1])}</td><td class="num">${r.by[t][0]} of ${r.by[t][1]}</td></tr>`).join("")}</tbody></table>
+      <p class="muted" style="font-size:15px">Arithmetic includes the comparison questions at the end of each section.</p></div>
+    <div class="card stack"><h2>Every topic</h2>
+      <table class="rep"><tbody>${groups.sort((x,y) => x.g.localeCompare(y.g)).map(x => `<tr><td>${esc(x.g)}</td><td class="mt">${meter(x.a,x.b)}</td><td class="num">${x.a} of ${x.b}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card stack"><h2>Review the questions</h2>
+      <div class="row" id="filters"></div><div id="review" class="stack"></div></div>
+    <div class="row"><button class="btn primary" id="again">Back to the test list</button></div>`;
+  const drawReview = () => {
+    const f={wrong:q => S.answers[q.n]!==undefined && S.answers[q.n]!==q.ans, skipped:q => S.answers[q.n]===undefined, all:q => true}[filter];
+    const counts={wrong:r.all.filter(q => S.answers[q.n]!==undefined && S.answers[q.n]!==q.ans).length, skipped, all:120};
+    document.getElementById("filters").innerHTML = [["wrong","Wrong"],["skipped","Unanswered"],["all","All"]].map(([k,l]) => `<button class="btn" data-f="${k}" aria-pressed="${filter===k}" style="${filter===k?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}">${l} (${counts[k]})</button>`).join("");
+    document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter=b.dataset.f; drawReview(); });
+    const list=r.all.filter(f);
+    document.getElementById("review").innerHTML = list.length ? list.map(q => { const mine=S.answers[q.n], ok=mine===q.ans, si=Math.floor((q.n-1)/24)+1, qi=(q.n-1)%24+1;
+      return `<div class="rev stack"><div class="row"><b>Section ${si}, question ${qi}</b><span class="tag">${esc(q.group)}</span>
+        <span class="tag ${ok?"g":mine===undefined?"s":"b"}">${ok?"Correct":mine===undefined?"Unanswered":"Wrong"}</span><span class="muted" style="font-size:14px">${mmss(S.qtime[q.n]||0)} spent</span></div>
+        ${q.passage?`<details><summary>Show the passage: ${esc(DATA.passages[q.passage].title)}</summary><div style="margin-top:8px">${DATA.passages[q.passage].paras.map(x => `<p style="margin-bottom:8px">${fmt(x)}</p>`).join("")}</div></details>`:""}
+        ${q.dataset?context(q):""}
+        ${stemHtml(q)}
+        <div class="opts">${q.opts.map((o,i) => `<div class="opt ${i===q.ans?"right":i===mine?"wrong":""}"><span class="let">${"ABCD"[i]}</span><span>${fmt(o)}${i===q.ans?" <b>(correct)</b>":i===mine?" <b>(your answer)</b>":""}</span></div>`).join("")}</div>
+        <div class="why"><b>Why:</b> ${fmt(q.why)}</div></div>`; }).join("") : `<p class="muted">Nothing in this list.</p>`;
+  };
+  drawReview();
+  document.getElementById("again").onclick = () => { store.del(KEY); home(); window.scrollTo(0,0); };
+}
+</script>
+</body>
+</html>

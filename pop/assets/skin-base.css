@@ -1,0 +1,29 @@
+/* Shared by the three makeover skins: removes the notebook look from site.css and adds shell basics. */
+:root{--sadu:none;--c1:var(--course-accent-text);--c2:#F59E0B;--c3:#3B82F6;--c4:#10B981;--c5:#EF4444}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px}
+.skip:focus{left:8px}
+.hero::after{display:none}
+.only-dark{display:none}
+[data-theme="dark"] .only-dark{display:inline}[data-theme="dark"] .only-light{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .only-dark{display:inline}:root:not([data-theme="light"]) .only-light{display:none}}
+.mode-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mode-btn svg{width:19px;height:19px}
+.btn,.btn:hover,.btn:active{box-shadow:none;transform:none}
+.btn{border:1.5px solid var(--line)}
+.btn.primary{border-color:transparent}
+a.tile,a.tile:hover,.card.stick,.explainer .card,.result{box-shadow:var(--brand-shadow);border:1px solid var(--line)}
+a.tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.part>h2 .n{box-shadow:none}
+mark.hl{background:var(--course-tint);border-radius:4px}
+.eyebrow,.hand{font-family:var(--display);color:var(--course-accent-text)}
+.crumbs{font-size:14px}
+svg{flex:none}
+.sk-pop{position:relative;display:inline-flex}
+.sk-pop .pop-menu{min-width:230px;color:var(--ink)}
+.sk-pop .swatches button{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sk-pop .swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.sk-theme-link{font-weight:700;color:var(--course-accent-text);text-decoration:none;border-top:1px solid var(--line);padding-top:10px}
+.qz-railfoot .sk-pop .pop-menu{right:auto;left:0;top:auto;bottom:calc(100% + 6px)}
+.mode-btn.sk-theme-btn{width:auto;padding:0 14px 0 11px;gap:7px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;font-family:inherit}
+.sh-code svg{width:56px;height:56px;stroke-width:1.6}
+@media (max-width:380px){.sk-theme-btn span{display:none}.mode-btn.sk-theme-btn{padding:0;width:40px;justify-content:center}}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="apex">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analogy Bridge Builder</title>
+<meta name="claude:search" content="An interactive explainer for verbal analogy questions on aptitude tests. The student picks a bridge sentence that links two capital words, then taps each answer option to watch its word pair try to cross a drawn bridge: a fitting pair crosses, a reversed pair flips and falls, a wrong pair falls. Three example questions, green and paper colors, works on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one column, 640px max; scene on top, controls below, one step visible at a time */
+  --paper:#F3F6F1; --card:#FFFFFF; --ink:#14221D; --muted:#56655F; --line:#D5DDD6;
+  --accent:#12352D; --accent-ink:#FFFFFF; --water:#BFDDE2; --bank:#7FA08B; --deck:#B98A52;
+  --good:#1C7A4B; --bad:#B23F2C; --warn:#9A6A0E; --soft:#E7EEE8;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0E1A16; --card:#15251F; --ink:#E8F0EA; --muted:#9DB0A6; --line:#2B3F37;
+    --accent:#8FD0B3; --accent-ink:#0E1A16; --water:#1E4A55; --bank:#3F6350; --deck:#9A7242;
+    --good:#5DCB93; --bad:#F08A76; --warn:#E3B35A; --soft:#1C3029;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0E1A16; --card:#15251F; --ink:#E8F0EA; --muted:#9DB0A6; --line:#2B3F37;
+  --accent:#8FD0B3; --accent-ink:#0E1A16; --water:#1E4A55; --bank:#3F6350; --deck:#9A7242;
+  --good:#5DCB93; --bad:#F08A76; --warn:#E3B35A; --soft:#1C3029;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.stem{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:.02em;text-align:center;margin:0}
+.scene{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.sentence{min-height:58px;padding:12px 14px;border-top:1.5px solid var(--line);font-size:18px;text-align:center}
+.sentence b{background:var(--soft);padding:1px 7px;border-radius:6px}
+.sentence.good{color:var(--good)} .sentence.bad{color:var(--bad)}
+.step{display:flex;flex-direction:column;gap:8px}
+.step h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0}
+.choices{display:grid;gap:8px}
+.choices.two{grid-template-columns:1fr 1fr}
+.choices button{font:inherit;text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:48px}
+.choices button:disabled{opacity:.45;cursor:default}
+.choices button.good{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.choices button.bad{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.note{margin:0;padding:10px 14px;border-radius:10px;background:var(--soft);min-height:46px}
+.note.good{color:var(--good)} .note.bad{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.plain{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#walker{transition:transform var(--t,900ms) ease-in-out,opacity 500ms}
+#gap{transition:transform 400ms ease-in, opacity 400ms}
+@media (prefers-reduced-motion: reduce){#walker,#gap{transition:none}}
+@media (max-width:420px){.choices.two{grid-template-columns:1fr}.stem{font-size:25px}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/skin-apex-tokens.css"><script>window.MRP_ACCENTS={"lime": ["#4D7C0F", "#ECF8D9", "#C5FF45", "#22300F", "#0E1500"], "violet": ["#5B4BD6", "#E8E5FF", "#8B7BFF", "#211E45", "#0E0A2A"], "cyan": ["#0E7490", "#DDF6FB", "#32D9ED", "#0E2A35", "#03202A"], "pink": ["#BE185D", "#FCE7F1", "#FF6FA8", "#3B1A2A", "#2E0718"], "orange": ["#C2410C", "#FFE8D6", "#FF9F4A", "#3A2318", "#2A1206"]};window.MRP_DEFAULT="lime";window.MRP_DEFAULT_MODE="dark";window.MRP_MODE_KEY="skin-apex-mode";window.MRP_ACCENT_KEY="skin-apex-accent";(function(){try{var r=document.documentElement,m=localStorage.getItem(window.MRP_MODE_KEY)||window.MRP_DEFAULT_MODE;if(m==="dark"||m==="light")r.setAttribute("data-theme",m);var a=localStorage.getItem(window.MRP_ACCENT_KEY),c=window.MRP_ACCENTS[a];if(!c||a===window.MRP_DEFAULT)return;var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches),s=r.style;s.setProperty("--course-accent",d?c[2]:c[0]);s.setProperty("--course-accent-text",d?c[2]:c[0]);s.setProperty("--course-tint",d?c[3]:c[1]);s.setProperty("--course-on-accent",d?c[4]:"#FFFFFF")}catch(e){}})();</script><script src="../../../../themes.js" data-id="apex"></script><style>:root,:root[data-theme]{--paper:var(--course-surface);--card:var(--course-surface-raised);--ink:var(--course-ink);--muted:var(--course-ink-soft);--line:var(--course-border);--accent:var(--course-accent);--accent-ink:var(--course-on-accent);--soft:var(--course-tint);--c1:var(--course-accent);--good:var(--brand-success);--goodbg:var(--brand-success-bg);--bad:var(--brand-error);--badbg:var(--brand-error-bg);--display:var(--course-body-font);--body:var(--course-body-font)}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}:root,:root[data-theme]{--display:var(--course-heading-font)}.skin-bar{display:flex;gap:20px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--course-border);background:var(--course-surface-raised);font-family:var(--course-body-font)}.skin-bar a{color:var(--course-ink);text-decoration:none;font-weight:600;font-size:15px}.skin-bar a[aria-current]{color:var(--course-accent-text)}.skin-bar a:first-child{display:flex;gap:9px;align-items:center;font-family:var(--course-heading-font);font-size:24px;margin-right:auto}.skin-bar svg{width:32px;height:32px}.skin-bar .skin-theme svg{width:20px;height:20px}.skin-bar a:first-child span{white-space:nowrap}@media (max-width:480px){.skin-bar{gap:12px;padding:10px 14px}.skin-bar a{font-size:13px}.skin-bar a:first-child{font-size:18px}.skin-bar svg{width:26px;height:26px}}</style>
+<link rel="canonical" href="https://saudi.myroughpage.com/pop/en/gat/tools/bridge-builder.html">
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">GAT Verbal · Analogies</span>
+    <h1>Build the bridge, then see which pair can cross</h1>
+  </header>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a question"></div>
+
+  <p class="stem" id="stem"></p>
+
+  <div class="scene">
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="svgt">
+      <title id="svgt">A bridge over water. A word pair walks across when its relationship matches.</title>
+      <rect x="0" y="150" width="640" height="80" style="fill:var(--water)"/>
+      <path d="M0 110 H120 V230 H0Z" style="fill:var(--bank)"/>
+      <path d="M520 110 H640 V230 H520Z" style="fill:var(--bank)"/>
+      <rect x="120" y="110" width="170" height="12" rx="3" style="fill:var(--deck)"/>
+      <rect id="gap" x="290" y="110" width="60" height="12" rx="3" style="fill:var(--deck);transform-origin:290px 116px"/>
+      <rect x="350" y="110" width="170" height="12" rx="3" style="fill:var(--deck)"/>
+      <path d="M170 122 V165 M240 122 V165 M400 122 V165 M470 122 V165" style="stroke:var(--deck)" stroke-width="6"/>
+      
+      <g id="flag"><path d="M620 110 V38" style="stroke:var(--ink)" stroke-width="3"/><path id="flagc" d="M620 38 H590 L599 48 L590 58 H620Z" style="fill:var(--muted)"/></g>
+      <g id="walker" transform="translate(0,0)">
+        <rect id="chip" x="-85" y="68" width="170" height="36" rx="18" style="fill:var(--accent)"/>
+        <text id="chipt" x="0" y="91" text-anchor="middle" font-weight="700" font-size="15" style="font-family:var(--body);fill:var(--accent-ink)"></text>
+      </g>
+    </svg>
+    <div class="sentence" id="sentence" aria-live="polite"></div>
+  </div>
+
+  <section class="step" id="step1">
+    <h2>Step 1. Pick the strongest bridge sentence</h2>
+    <div class="choices" id="bridges"></div>
+    <p class="note" id="note1" aria-live="polite">A bridge is one sentence that says exactly how the two capital words are linked.</p>
+  </section>
+
+  <section class="step" id="step2">
+    <h2>Step 2. Send each option across</h2>
+    <div class="choices two" id="options"></div>
+    <p class="note" id="note2" aria-live="polite">Tap an option to put its two words into your bridge sentence.</p>
+  </section>
+
+  <div class="row">
+    <button class="plain" id="reset" type="button">Start this question again</button>
+    <button class="plain" id="next" type="button">Next question</button>
+  </div>
+</main>
+
+<script>
+// Each option: s = the bridge sentence with this pair in it, v = verdict, r = reason.
+const QUESTIONS = [
+ { stem:["PILOT","PLANE"],
+   bridges:[
+     {t:"A pilot and a plane go together.", ok:false, r:"Too loose. A passenger and a train go together too. Say what the pilot does."},
+     {t:"A pilot operates a plane.", ok:true, r:"Strong. It says exactly what links the two words."},
+     {t:"A plane is faster than a pilot.", ok:false, r:"True, but it is not the reason these two words are paired."}],
+   frame:"A <b>pilot</b> operates a <b>plane</b>.",
+   options:[
+     {p:["driver","bus"], s:"A <b>driver</b> operates a <b>bus</b>.", v:"fits", r:"It crosses. A driver operates a bus, as a pilot operates a plane."},
+     {p:["doctor","hospital"], s:"A <b>doctor</b> operates a <b>hospital</b>?", v:"wrong", r:"It falls. A doctor works in a hospital and does not operate it."},
+     {p:["passenger","train"], s:"A <b>passenger</b> operates a <b>train</b>?", v:"wrong", r:"It falls. A passenger rides a train. Same subject as the stem, different link."},
+     {p:["mechanic","engine"], s:"A <b>mechanic</b> operates an <b>engine</b>?", v:"wrong", r:"It falls. A mechanic repairs an engine."}] },
+ { stem:["PAGE","BOOK"],
+   bridges:[
+     {t:"A page is one of the parts that make up a book.", ok:true, r:"Strong. It names the link and keeps the order: part first, whole second."},
+     {t:"You read a page in a book.", ok:false, r:"Too loose. It says what you do, not how the two words are related."},
+     {t:"A book is made of paper.", ok:false, r:"This leaves out the word page. A bridge must join both capital words."}],
+   frame:"A <b>page</b> is one of the parts that make up a <b>book</b>.",
+   options:[
+     {p:["tree","branch"], s:"A <b>tree</b> is one of the parts that make up a <b>branch</b>?", v:"reversed", r:"Right link, wrong order. A branch is part of a tree. A reversed pair is a wrong answer."},
+     {p:["step","staircase"], s:"A <b>step</b> is one of the parts that make up a <b>staircase</b>.", v:"fits", r:"It crosses. Part first, whole second, like the stem."},
+     {p:["pen","paper"], s:"A <b>pen</b> is one of the parts that make up <b>paper</b>?", v:"wrong", r:"It falls. A pen writes on paper and is not part of it."},
+     {p:["chapter","author"], s:"A <b>chapter</b> is one of the parts that make up an <b>author</b>?", v:"wrong", r:"It falls. An author writes a chapter."}] },
+ { stem:["BAKER","BREAD"],
+   bridges:[
+     {t:"A baker works with bread.", ok:false, r:"Too loose. A waiter works with meals, so a wrong option would cross too. Tighten it."},
+     {t:"A baker eats bread.", ok:false, r:"Maybe true, but it is not what links a baker to bread."},
+     {t:"A baker makes bread.", ok:true, r:"Strong. Only a maker and the thing made can cross this bridge."}],
+   frame:"A <b>baker</b> makes <b>bread</b>.",
+   options:[
+     {p:["farmer","tractor"], s:"A <b>farmer</b> makes a <b>tractor</b>?", v:"wrong", r:"It falls. A farmer uses a tractor."},
+     {p:["waiter","meal"], s:"A <b>waiter</b> makes a <b>meal</b>?", v:"wrong", r:"It falls. A waiter serves a meal. This one crossed the loose bridge, which is why the bridge had to be tightened."},
+     {p:["tailor","suit"], s:"A <b>tailor</b> makes a <b>suit</b>.", v:"fits", r:"It crosses. A tailor makes a suit, as a baker makes bread."},
+     {p:["chef","kitchen"], s:"A <b>chef</b> makes a <b>kitchen</b>?", v:"wrong", r:"It falls. A chef works in a kitchen."}] }
+];
+
+const $ = id => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let qi = 0, busy = false, timers = [];
+const walker = $("walker"), gap = $("gap"), chipt = $("chipt");
+
+function later(fn, ms){ timers.push(setTimeout(fn, still ? 0 : ms)); }
+function place(x, y, fade){ walker.style.transform = `translate(${x}px,${y}px)`; walker.style.opacity = fade ? .25 : 1; }
+function home(){
+  timers.forEach(clearTimeout); timers = []; busy = false;
+  walker.style.setProperty("--t","0ms"); place(92,0,false);
+  gap.style.transform = "none"; gap.style.opacity = 1;
+  $("flagc").setAttribute("fill","var(--muted)");
+  $("chip").setAttribute("fill","var(--accent)");
+}
+function setNote(el, text, cls){ el.textContent = text; el.className = "note" + (cls ? " " + cls : ""); }
+
+function load(i){
+  qi = i; const q = QUESTIONS[i]; home();
+  [...$("tabs").children].forEach((b,k)=>b.setAttribute("aria-pressed", k===i));
+  $("stem").textContent = q.stem.join(" : ");
+  chipt.textContent = q.stem.join(" : ").toLowerCase();
+  $("sentence").className = "sentence"; $("sentence").textContent = "Your bridge sentence will appear here.";
+  setNote($("note1"), "A bridge is one sentence that says exactly how the two capital words are linked.");
+  setNote($("note2"), "Pick a bridge first. Then tap an option to put its two words into the sentence.");
+  $("bridges").replaceChildren(...q.bridges.map(b=>{
+    const el = document.createElement("button"); el.type="button"; el.textContent = b.t;
+    el.onclick = ()=>{
+      [...$("bridges").children].forEach(c=>c.className="");
+      el.className = b.ok ? "good" : "bad";
+      setNote($("note1"), b.r, b.ok ? "good" : "bad");
+      if(b.ok){ $("sentence").innerHTML = q.frame; setOptions(true);
+        setNote($("note2"), "Tap an option to put its two words into your bridge sentence."); }
+    };
+    return el; }));
+  $("options").replaceChildren(...q.options.map((o,k)=>{
+    const el = document.createElement("button"); el.type="button";
+    el.textContent = "ABCD"[k] + ". " + o.p.join(" : ");
+    el.onclick = ()=>run(o, el);
+    return el; }));
+  setOptions(false);
+}
+function setOptions(on){ [...$("options").children].forEach(c=>c.disabled = !on); }
+
+function run(o, el){
+  if(busy) return; home(); busy = true;
+  const s = $("sentence"); s.className = "sentence"; s.innerHTML = o.s;
+  chipt.textContent = o.p.join(" : ");
+  setNote($("note2"), "Walking the pair across…");
+  later(()=>{ walker.style.setProperty("--t", still ? "0ms" : "900ms");
+    place(o.v==="fits" ? 528 : 320, 0, false); }, 60);
+  if(o.v==="fits"){
+    later(()=>{ $("flagc").setAttribute("fill","var(--good)"); $("chip").setAttribute("fill","var(--good)");
+      done(o, el, true); }, 1000);
+  } else {
+    if(o.v==="reversed") later(()=>{ chipt.textContent = o.p[1] + " : " + o.p[0] + " ⇄"; $("chip").setAttribute("fill","var(--warn)"); }, 1000);
+    const wait = o.v==="reversed" ? 1900 : 1000;
+    later(()=>{ gap.style.transform = "rotate(75deg)"; gap.style.opacity = .5;
+      $("chip").setAttribute("fill","var(--bad)");
+      walker.style.setProperty("--t", still ? "0ms" : "600ms"); place(320,105,true); }, wait);
+    later(()=>done(o, el, false), wait + 650);
+  }
+}
+function done(o, el, ok){
+  busy = false; el.className = ok ? "good" : "bad";
+  $("sentence").className = "sentence " + (ok ? "good" : "bad");
+  setNote($("note2"), o.r, ok ? "good" : "bad");
+}
+
+QUESTIONS.forEach((q,i)=>{
+  const b = document.createElement("button"); b.type="button";
+  b.textContent = "Question " + (i+1); b.onclick = ()=>load(i); $("tabs").append(b);
+});
+$("reset").onclick = ()=>load(qi);
+$("next").onclick = ()=>load((qi+1) % QUESTIONS.length);
+load(0);
+</script>
+</body>
+</html>
