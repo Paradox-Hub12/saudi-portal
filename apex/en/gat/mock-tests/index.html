@@ -112,8 +112,8 @@ table.rep td.mt{width:38%}
 <main id="app" aria-live="polite"><p class="muted">Loading the tests…</p></main>
 <script>
 "use strict";
-const SECTION_SECONDS = 25*60, KEY = "gat-mock-state-v1", DONE = "gat-mock-results-v1";
-const VERBAL = ["Analogies","Sentence completion","Contextual error","Word meaning","Reading"];
+const SECTION_SECONDS = 25*60, KEY = "gat-mock-state-v2", DONE = "gat-mock-results-v1";
+const VERBAL = ["Analogies","Odd one out","Sentence completion","Contextual error","Word meaning","Reading"];
 let DATA = null, S = null, tick = null;
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -283,7 +283,7 @@ function score(){
 function meter(a,b){ const p=b?Math.round(100*a/b):0; return `<div class="meter ${p<50?"lowm":p<70?"midm":""}"><i style="width:${p}%"></i></div>`; }
 function results(){
   const r=score(), pct=Math.round(r.right/1.2), skipped=r.all.filter(q => S.answers[q.n]===undefined).length;
-  const order=["Reading","Analogies","Sentence completion","Contextual error","Word meaning","Arithmetic","Geometry","Data analysis","Algebra"];
+  const order=["Reading","Analogies","Odd one out","Sentence completion","Contextual error","Arithmetic","Geometry","Data analysis","Algebra"];
   const groups=Object.entries(r.grp).map(([g,[a,b]]) => ({g,a,b,p:a/b}));
   const weak=groups.filter(x => x.p<0.6 && (x.b>=2 || x.a===0)).sort((x,y) => x.p-y.p || y.b-x.b);
   const strong=groups.filter(x => x.p>=0.85 && x.b>=3).sort((x,y) => y.p-x.p || y.b-x.b).slice(0,5);
