@@ -280,6 +280,43 @@ const EX = {
       $(".out", el).innerHTML = `y = ${a === 1 ? "" : a === -1 ? "−" : neg(a)}(x ${h < 0 ? "+ " + -h : "− " + h})² ${k < 0 ? "− " + -k : "+ " + k}<br>Vertex (${neg(h)}, ${neg(k)})<br><small class="muted">${d.length ? d.join(", ") : "the parent y = x²"}</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  expbase(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = a · bˣ</span><label>a = <input type="range" min="1" max="3" step="1" value="1" data-v="a" aria-label="Start value a"></label><label>b = <input type="range" min="0.25" max="3" step="0.25" value="2" data-v="b" aria-label="Base b"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value, b = +$('[data-v=b]', el).value;
+      $(".pic", el).innerHTML = plane(-3, 3, -1, 7, 210, P => ({ under: P.fn(x => Math.min(9, a * b ** x), -3, 3), over: P.dot(0, a, false, `(0, ${a})`) + P.dot(1, Math.min(7, a * b), false, `(1, ${+(a * b).toFixed(2)})`, 6, 14) }), "Exponential graph");
+      $(".out", el).innerHTML = `y = ${a === 1 ? "" : a + " · "}${b}ˣ<br><span class="${b > 1 ? "g" : b < 1 ? "b" : ""}">${b > 1 ? "Growth" : b < 1 ? "Decay" : "Flat line: b = 1 is not exponential"}</span><br><small class="muted">Each step right multiplies y by ${b}. Asymptote y = 0.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
+  logmirror(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = bˣ and y = log<sub>b</sub> x</span><label>b = <input type="range" min="1.5" max="4" step="0.5" value="2" aria-label="Base b"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const b = +r.value, L = Math.log(b);
+      $(".pic", el).innerHTML = plane(-3, 6, -3, 6, 220, P => ({ under: P.fn(x => x, -3, 6, 2, "probe", true) + P.fn(x => Math.min(8, b ** x), -3, 6) + P.fn(x => Math.log(x) / L, 0.02, 6, 200, "curve alt"), over: P.dot(1, b, false, `(1, ${b})`, -54) + P.dot(b, 1, false, `(${b}, 1)`, 6, 14) }), "Exponential and log graphs reflected in y = x");
+      $(".out", el).innerHTML = `log<sub>${b}</sub> ${b} = 1 and log<sub>${b}</sub> 1 = 0<br><small class="muted">The log graph is the exponential graph flipped in y = x. Its domain is x &gt; 0.</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  unitcircle(el) {
+    el.innerHTML = `<span class="ex-t">Explore the unit circle</span><label>θ = <input type="range" min="0" max="360" step="15" value="120" aria-label="Angle in degrees"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), f = v => { const t = Math.round(v * 1000) / 1000; const m = { 0.5: "½", 0.707: "√2/2", 0.866: "√3/2", 1: "1", 0: "0", 0.259: "≈ 0.26", 0.966: "≈ 0.97" }[Math.abs(t)]; return (t < 0 ? "−" : "") + (m || Math.abs(t).toFixed(2)); },
+      draw = () => { const d = +r.value, t = d * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = d % 90 === 0 ? 0 : Math.floor(d / 90) + 1, ref = q === 1 ? d : q === 2 ? 180 - d : q === 3 ? d - 180 : q === 4 ? 360 - d : 0;
+      $(".pic", el).innerHTML = plane(-1.3, 1.3, -1.3, 1.3, 210, P => ({ under: P.fn(x => Math.sqrt(Math.max(0, 1 - x * x)), -1, 1, 120, "curve alt") + P.fn(x => -Math.sqrt(Math.max(0, 1 - x * x)), -1, 1, 120, "curve alt") + P.poly([[0, 0], [c, s]]) + P.poly([[c, 0], [c, s]], "probe", true), over: P.dot(c, s, false, `(${f(c)}, ${f(s)})`, c < 0 ? -80 : 6) }), "Unit circle with a point at angle theta");
+      $(".out", el).innerHTML = `θ = ${d}°${q ? ` · quadrant ${["", "I", "II", "III", "IV"][q]} · reference ${ref}°` : ""}<br>cos θ = <b>${f(c)}</b><br>sin θ = <b>${f(s)}</b><br>tan θ = <b>${Math.abs(c) < 1e-9 ? "undefined" : f(s / c)}</b>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  cosrule(el) {
+    el.innerHTML = `<span class="ex-t">Explore b = 3, c = 5, angle A</span><label>A = <input type="range" min="15" max="165" step="15" value="60" aria-label="Angle A in degrees"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const A = +r.value, t = A * Math.PI / 180, a2 = 9 + 25 - 30 * Math.cos(t), Cx = 3 * Math.cos(t), Cy = 3 * Math.sin(t);
+      $(".pic", el).innerHTML = plane(-3, 6, -0.5, 3.5, 230, P => ({ under: P.poly([[0, 0], [5, 0], [Cx, Cy], [0, 0]]) + P.poly([[5, 0], [Cx, Cy]], "curve alt"), over: P.dot(0, 0, false, "A", -14, 14) + P.dot(5, 0, false, "B", 6, 14) + P.dot(Cx, Cy, false, "C") }), "Triangle with sides 3 and 5 and angle A");
+      const c = Math.cos(t), cs = Math.abs(c) < 1e-9 ? "0" : neg(+c.toFixed(3));
+      $(".out", el).innerHTML = `a² = 9 + 25 − 30 cos ${A}°<br>cos ${A}° = ${cs}<br>a² = <b>${+a2.toFixed(2)}</b>, a ≈ <b>${Math.sqrt(a2).toFixed(2)}</b><br><small class="muted">${A === 90 ? "Right angle: plain Pythagoras." : A > 90 ? "Obtuse: cos is negative, so a² grows." : "Acute: cos is positive, so a² shrinks."}</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  wave(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = a sin(bx) + d</span><label>a = <input type="range" min="-3" max="3" step="1" value="2" data-v="a" aria-label="a"></label><label>b = <input type="range" min="1" max="3" step="1" value="1" data-v="b" aria-label="b"></label><label>d = <input type="range" min="-1" max="1" step="1" value="0" data-v="d" aria-label="d"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value || 1, b = +$('[data-v=b]', el).value, d = +$('[data-v=d]', el).value;
+      $(".pic", el).innerHTML = plane(-0.5, 7, -4, 4, 240, P => ({ under: P.fn(Math.sin, 0, 7, 120, "curve alt") + P.fn(x => a * Math.sin(b * x) + d, 0, 7, 240), over: [[Math.PI, "π"], [2 * Math.PI, "2π"]].map(([v, t]) => `<text class="tick" x="${P.X(v)}" y="${P.Y(0) - 6}" text-anchor="middle">${t}</text>`).join("") }), "Sine wave and its transformation", 200);
+      $(".out", el).innerHTML = `Amplitude <b>${Math.abs(a)}</b>${a < 0 ? " (flipped)" : ""}<br>Period <b>${b === 1 ? "2π" : "2π/" + b}</b><br>Range <b>[${neg(d - Math.abs(a))}, ${neg(d + Math.abs(a))}]</b><br><small class="muted">The pale curve is y = sin x.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
