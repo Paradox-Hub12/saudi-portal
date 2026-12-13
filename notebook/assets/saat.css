@@ -188,3 +188,11 @@
 .s-mat{--sc:#DB2777}.s-phy{--sc:#0891B2}.s-che{--sc:#EA580C}.s-bio{--sc:#059669}
 .scard .pill{width:max-content}
 @media print{.stepper,.stage-nav,.step-btn{display:none!important}.js-steps .stage{display:grid!important}}
+.fig .curve.alt{stroke:var(--s-acct);stroke-width:2.2;opacity:.75}
+.synth{display:flex;gap:10px;align-items:flex-start;font-variant-numeric:tabular-nums;font-size:18px}
+.synth>b{padding:4px 10px;border-right:2px solid currentColor;color:var(--subj)}
+.synth .sg{display:grid;grid-template-columns:repeat(var(--c),minmax(2.4em,auto));gap:4px 8px;text-align:center}
+.synth .sg i{font-style:normal;padding:2px 4px}
+.synth .sg i:nth-child(n+1){}
+.synth .sg i.rem{background:var(--subj);color:#fff;border-radius:6px}
+.figrow.three{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}

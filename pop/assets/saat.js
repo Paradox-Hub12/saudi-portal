@@ -152,18 +152,18 @@ function timed(box, items, qid) {
 }
 
 /* ---------- explorers ---------- */
-function plane(x0, x1, y0, y1, w, body, alt) {
-  const s = w / (x1 - x0), p = 14, W = w + 2 * p, H = (y1 - y0) * s + 2 * p;
-  const X = x => p + (x - x0) * s, Y = y => p + (y1 - y) * s;
+function plane(x0, x1, y0, y1, w, body, alt, h) {
+  const s = w / (x1 - x0), sy = h ? h / (y1 - y0) : s, ys = h ? 2 : 1, p = 14, W = w + 2 * p, H = (y1 - y0) * sy + 2 * p;
+  const X = x => p + (x - x0) * s, Y = y => p + (y1 - y) * sy;
   const api = { X, Y, s,
     poly: (pts, c = "curve", dash) => `<polyline class="${c}${dash ? " dash" : ""}" points="${pts.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" ")}"/>`,
     fill: (pts, c = "shade") => `<polygon class="${c}" points="${pts.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" ")}"/>`,
     fn: (f, a = x0, b = x1, n = 160, c = "curve", dash) => api.poly(Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, f(x)]; }), c, dash),
     dot: (x, y, open, lab, dx = 6, dy = -6) => `<circle class="dot${open ? " open" : ""}" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5"/>` + (lab ? `<text class="lab" x="${(X(x) + dx).toFixed(1)}" y="${(Y(y) + dy).toFixed(1)}">${lab}</text>` : "") };
-  let g = ""; for (let k = Math.ceil(x0); k <= x1; k++) g += `M${X(k)} ${Y(y1)}V${Y(y0)}`; for (let k = Math.ceil(y0); k <= y1; k++) g += `M${X(x0)} ${Y(k)}H${X(x1)}`;
+  let g = ""; for (let k = Math.ceil(x0); k <= x1; k++) g += `M${X(k)} ${Y(y1)}V${Y(y0)}`; for (let k = Math.ceil(y0); k <= y1; k += ys) g += `M${X(x0)} ${Y(k)}H${X(x1)}`;
   let ax = ""; if (y0 <= 0 && 0 <= y1) ax += `M${X(x0)} ${Y(0)}H${X(x1)}`; if (x0 <= 0 && 0 <= x1) ax += `M${X(0)} ${Y(y0)}V${Y(y1)}`;
   let tk = ""; for (let k = Math.ceil(x0); k <= x1; k++) if (k && k % 2 === 0 && y0 <= 0 && 0 <= y1) tk += `<text class="tick" x="${X(k)}" y="${Y(0) + 13}" text-anchor="middle">${neg(k)}</text>`;
-  for (let k = Math.ceil(y0); k <= y1; k++) if (k && k % 2 === 0 && x0 <= 0 && 0 <= x1) tk += `<text class="tick" x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end">${neg(k)}</text>`;
+  for (let k = Math.ceil(y0); k <= y1; k++) if (k && k % (2 * ys) === 0 && x0 <= 0 && 0 <= x1) tk += `<text class="tick" x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end">${neg(k)}</text>`;
   const id = "c" + Math.random().toString(36).slice(2, 8);
   return `<svg class="fig" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="${alt}"><defs><clipPath id="${id}"><rect x="${p}" y="${p}" width="${w}" height="${(H - 2 * p).toFixed(1)}"/></clipPath></defs>
    <path class="grid" d="${g}"/><g clip-path="url(#${id})">${body(api).under || ""}</g><path class="axis" d="${ax}"/>${tk}${body(api).over || ""}</svg>`;
@@ -238,6 +238,47 @@ const EX = {
       const s = D > 0 ? `two real roots: x = 2 ± ${Number.isInteger(Math.sqrt(D) / 2) ? Math.sqrt(D) / 2 : "√" + (D / 4)}` : D === 0 ? "one repeated root: x = 2" : `two complex roots: x = 2 ± ${(-D / 4) === 1 ? "" : Number.isInteger(Math.sqrt(-D / 4)) ? Math.sqrt(-D / 4) : "√" + (-D / 4)}i`;
       $(".out", el).innerHTML = `D = 16 − 4(${c}) = <b>${neg(D)}</b><br><span class="${D >= 0 ? "g" : "b"}">${s}</span>`; };
     r.addEventListener("input", draw); draw();
+  },
+  endbeh(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = a·xⁿ + lower terms</span><label>degree n = <input type="range" min="1" max="6" step="1" value="3" data-v="n" aria-label="Degree"></label><div class="cells" role="group" aria-label="Sign of the leading coefficient"><button type="button" data-s="1" aria-pressed="true">a &gt; 0</button><button type="button" data-s="-1" aria-pressed="false">a &lt; 0</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let sg = 1; const r = $("input", el);
+    const draw = () => { const n = +r.value, f = x => sg * (x ** n - (n > 2 ? 2 * x ** (n - 2) : 0) + (n % 2 ? 0 : -0.5));
+      $(".pic", el).innerHTML = plane(-2.5, 2.5, -3, 3, 220, P => ({ under: P.fn(f) }), "Polynomial end behaviour");
+      const L = (n % 2 ? -sg : sg) > 0 ? "up" : "down", R = sg > 0 ? "up" : "down";
+      $(".out", el).innerHTML = `${n % 2 ? "Odd" : "Even"} degree, a ${sg > 0 ? "&gt;" : "&lt;"} 0<br>Left end: <b>${L}</b> · Right end: <b>${R}</b><br><small class="muted">At most ${n} zeros and ${n - 1} turning points.</small>`; };
+    r.addEventListener("input", draw);
+    $$("[data-s]", el).forEach(b => b.addEventListener("click", () => { sg = +b.dataset.s; $$("[data-s]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    draw();
+  },
+  remainder(el) {
+    el.innerHTML = `<span class="ex-t">Explore P(x) = x³ − 2x² − 5x + 6, divided by x − a</span><label>a = <input type="range" min="-3" max="4" step="1" value="3" aria-label="a"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), P = x => x ** 3 - 2 * x * x - 5 * x + 6, draw = () => { const a = +r.value, v = P(a);
+      const q1 = a - 2, q2 = a * q1 - 5;
+      $(".pic", el).innerHTML = plane(-3, 4, -10, 10, 200, Q => ({ under: Q.fn(P, -3, 4), over: Q.dot(a, Math.max(-10, Math.min(10, v)), false, `(${neg(a)}, ${neg(v)})`) }), "Cubic with a marked point", 240);
+      $(".out", el).innerHTML = `Synthetic division by ${neg(a)}: 1, ${neg(q1)}, ${neg(q2)} | <b>${neg(v)}</b><br>P(${neg(a)}) = <b>${neg(v)}</b><br>${v === 0 ? `<span class="g">Remainder 0: (x ${a < 0 ? "+ " + -a : "− " + a}) is a factor.</span>` : '<span class="b">Not a factor.</span>'}`; };
+    r.addEventListener("input", draw); draw();
+  },
+  inverse(el) {
+    el.innerHTML = `<span class="ex-t">Explore f(x) = m·x + 1 and its inverse</span><label>m = <input type="range" min="0.5" max="3" step="0.5" value="2" aria-label="Slope m"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const m = +r.value;
+      $(".pic", el).innerHTML = plane(-2, 6, -2, 6, 220, P => ({ under: P.fn(x => x, -2, 6, 2, "probe", true) + P.fn(x => m * x + 1) + P.fn(x => (x - 1) / m, -2, 6, 2, "curve alt"), over: P.dot(1, m + 1, false, `(1, ${m + 1})`) + P.dot(m + 1, 1, false, `(${m + 1}, 1)`, 6, 14) }), "A line and its inverse reflected in y = x");
+      $(".out", el).innerHTML = `f(x) = ${m}x + 1<br>f⁻¹(x) = (x − 1) ÷ ${m}<br><small class="muted">Every point (a, b) on f becomes (b, a) on f⁻¹.</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  avgrate(el) {
+    el.innerHTML = `<span class="ex-t">Explore f(x) = x², from x = 1 to x = b</span><label>b = <input type="range" min="1.5" max="3" step="0.5" value="3" aria-label="End point b"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const b = +r.value, m = (b * b - 1) / (b - 1);
+      $(".pic", el).innerHTML = plane(-1, 4, -1, 10, 200, P => ({ under: P.fn(x => x * x) + P.fn(x => 1 + m * (x - 1), -1, 4, 2, "probe", true), over: P.dot(1, 1, false, "(1, 1)") + P.dot(b, b * b, false, `(${b}, ${b * b})`, -60) }), "Parabola with a secant line", 240);
+      $(".out", el).innerHTML = `(${b * b} − 1) ÷ (${b} − 1) = <b>${m}</b><br><small class="muted">The slope of the dashed secant line. As b moves closer to 1, it approaches the slope at x = 1.</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  transform(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = a(x − h)² + k</span><label>a = <input type="range" min="-2" max="2" step="0.5" value="1" data-v="a" aria-label="a"></label><label>h = <input type="range" min="-3" max="3" step="1" value="0" data-v="h" aria-label="h"></label><label>k = <input type="range" min="-3" max="3" step="1" value="0" data-v="k" aria-label="k"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value || 0.5, h = +$('[data-v=h]', el).value, k = +$('[data-v=k]', el).value;
+      $(".pic", el).innerHTML = plane(-5, 5, -5, 5, 220, P => ({ under: P.fn(x => x * x, -5, 5, 80, "curve alt") + P.fn(x => a * (x - h) ** 2 + k), over: P.dot(h, k, false, `(${neg(h)}, ${neg(k)})`) }), "Parent parabola and its transformation");
+      const d = []; if (h) d.push(`${h > 0 ? "right" : "left"} ${Math.abs(h)}`); if (k) d.push(`${k > 0 ? "up" : "down"} ${Math.abs(k)}`); if (a < 0) d.push("reflected in the x-axis"); if (Math.abs(a) !== 1) d.push(`${Math.abs(a) > 1 ? "stretched" : "compressed"} vertically by ${Math.abs(a)}`);
+      $(".out", el).innerHTML = `y = ${a === 1 ? "" : a === -1 ? "−" : neg(a)}(x ${h < 0 ? "+ " + -h : "− " + h})² ${k < 0 ? "− " + -k : "+ " + k}<br>Vertex (${neg(h)}, ${neg(k)})<br><small class="muted">${d.length ? d.join(", ") : "the parent y = x²"}</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
