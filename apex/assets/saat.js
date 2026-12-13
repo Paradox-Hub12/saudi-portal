@@ -1,0 +1,244 @@
+/* SAAT unit pages: step-by-step screens, worked-example reveals, interactive explorers, and three question pools
+   (diagnostic and practice with instant feedback, timed challenge with feedback after submission).
+   Progress uses the site's shared practice key, so hub pages and every theme see the same answers. */
+(() => {
+"use strict";
+const KEY = "mrp-saudi-en-practice-v1", STAGE = "mrp-saudi-saat-stage-v1", ERR = "mrp-saudi-saat-errors-v1", DAYS = "mrp-saudi-days-v1";
+const L = "ABCD";
+const load = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const markDay = () => { try { const d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const a = JSON.parse(localStorage.getItem(DAYS) || "[]"); if (!a.includes(t)) { a.push(t); localStorage.setItem(DAYS, JSON.stringify(a.slice(-400))); } } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const unitEl = $(".su[data-unit]");
+if (!unitEl) return;
+const UNIT = unitEl.dataset.unit;
+
+/* ---------- step-by-step screens ---------- */
+const stages = $$(".stage", unitEl), links = $$(".stepper a", unitEl), N = stages.length;
+unitEl.classList.add("js-steps");
+const st = load(STAGE), seen = new Set((st[UNIT] && st[UNIT].seen) || []);
+function go(k, scroll) {
+  k = Math.max(1, Math.min(N, k));
+  stages.forEach(s => s.classList.toggle("on", +s.dataset.stage === k));
+  seen.add(k);
+  links.forEach(a => { const i = +a.dataset.step; a.classList.toggle("cur", i === k); a.classList.toggle("seen", seen.has(i) && i !== k); a.toggleAttribute("aria-current", i === k); });
+  const all = load(STAGE); all[UNIT] = { at: k, seen: [...seen] }; save(STAGE, all);
+  if (history.replaceState) history.replaceState(null, "", "#stage-" + k);
+  const cur = links[k - 1]; if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  if (scroll) { const nav = $(".stepper", unitEl); window.scrollTo({ top: nav.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" }); }
+}
+links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(+a.dataset.step, true); }));
+$$("[data-go]", unitEl).forEach(b => b.addEventListener("click", () => go(+b.dataset.go, true)));
+const fromHash = /^#stage-(\d+)$/.exec(location.hash);
+go(fromHash ? +fromHash[1] : ((st[UNIT] && st[UNIT].at) || 1), false);
+
+/* ---------- worked examples: one step at a time ---------- */
+$$(".solved", unitEl).forEach(card => {
+  const li = $$(".reveal-steps li", card), btn = $(".step-btn", card);
+  let i = 0;
+  btn.addEventListener("click", () => { if (i < li.length) li[i++].classList.add("shown"); if (i >= li.length) { card.classList.add("done"); } btn.textContent = i >= li.length ? "Done" : "Show the next step"; });
+});
+
+/* ---------- questions ---------- */
+const DATA = JSON.parse(($("#saat-data") || {}).textContent || "{}");
+const ERRS = [["careless", "Simple mistake"], ["misread", "Misread"], ["gap", "Knowledge gap"], ["time", "Time pressure"]];
+const ADVICE = { careless: "redo the steps slowly and check signs", misread: "underline what the question asks before solving", gap: "go back to the Understand and Apply steps", time: "practise the Solve faster tricks, then retry the challenge" };
+function qHtml(it, pool) {
+  return `<article class="q" data-n="${it.n}"><span class="qn">${pool === "diagnostic" ? "Check" : pool === "timed" ? "Challenge" : "Question"} ${it.n}</span>
+  <p class="stem">${it.stem}</p>${it.fig || ""}
+  <div class="opts" role="group" aria-label="Options for question ${it.n}">${it.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}"><span class="let">${L[i]}</span><span>${o}</span></button>`).join("")}</div>
+  <div class="fb" hidden aria-live="polite"></div></article>`;
+}
+function feedback(card, it, pick, withRetry, pool, qid) {
+  $$(".opt", card).forEach(b => { const i = +b.dataset.i; b.disabled = true; b.classList.remove("sel");
+    b.classList.toggle("right", i === it.ans); b.classList.toggle("wrong", i === pick && pick !== it.ans); b.classList.toggle("dim", i !== it.ans && i !== pick); });
+  const ok = pick === it.ans, fb = $(".fb", card);
+  fb.hidden = false;
+  const errs = load(ERR)[it.id];
+  fb.innerHTML = `<p class="v ${ok ? "g" : "b"}">${pick == null ? `Not answered. The answer is ${L[it.ans]}.` : ok ? "Correct." : `Not quite. The answer is ${L[it.ans]}.`}</p>
+   <ul>${it.exp.map((e, i) => `<li class="${i === it.ans ? "k" : ""}"><b>${L[i]}</b> ${i === it.ans ? "✓ " : ""}${e}</li>`).join("")}</ul>
+   ${!ok ? `<div class="acts"><span class="lbl">What went wrong?</span>${ERRS.map(([k, t]) => `<button type="button" class="chip" data-err="${k}" aria-pressed="${errs === k}">${t}</button>`).join("")}${withRetry ? `<button type="button" class="chip retry">Try again</button>` : ""}</div>` : ""}`;
+  $$("[data-err]", fb).forEach(b => b.addEventListener("click", () => { const a = load(ERR); a[it.id] = b.dataset.err; save(ERR, a);
+    $$("[data-err]", fb).forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  const r = $(".retry", fb);
+  if (r) r.addEventListener("click", () => { const a = load(KEY); if (a[qid]) { delete a[qid][it.n]; save(KEY, a); } reset(card); $(".opt", card).focus(); card.dispatchEvent(new Event("changed", { bubbles: true })); });
+}
+function reset(card) { $$(".opt", card).forEach(b => { b.disabled = false; b.className = "opt"; }); const fb = $(".fb", card); fb.hidden = true; fb.innerHTML = ""; }
+
+$$(".sq", unitEl).forEach(box => {
+  const pool = box.dataset.pool, qid = box.dataset.qid, items = (DATA.pools || {})[pool] || [];
+  if (!items.length) return;
+  if (pool === "timed") return timed(box, items, qid);
+  box.innerHTML = `<div class="sq-bar"><span class="tally"></span><button type="button" class="btn reset">Reset</button></div>${items.map(it => qHtml(it, pool)).join("")}<div class="summary" hidden></div>`;
+  const tally = () => {
+    const mine = load(KEY)[qid] || {}, done = items.filter(it => mine[it.n] !== undefined), good = done.filter(it => mine[it.n] === it.ans);
+    $(".tally", box).textContent = `${good.length} correct · ${done.length} of ${items.length} answered`;
+    const sum = $(".summary", box);
+    sum.hidden = done.length < items.length;
+    if (done.length === items.length) {
+      const miss = items.filter(it => mine[it.n] !== it.ans);
+      if (pool === "diagnostic") {
+        sum.innerHTML = `<b class="score">${good.length} / ${items.length}</b>` + (miss.length
+          ? `<p>Review before you go on: <b>${[...new Set(miss.map(m => m.skill.toLowerCase()))].join(", ")}</b>. The refresher cards below cover each one.</p>`
+          : `<p>Your foundations look solid. Move straight on to the next step.</p>`);
+      } else {
+        const e = load(ERR), counts = {};
+        miss.forEach(m => { if (e[m.id]) counts[e[m.id]] = (counts[e[m.id]] || 0) + 1; });
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        const pct = Math.round(100 * good.length / items.length);
+        sum.innerHTML = `<b class="score">${good.length} / ${items.length} (${pct}%)</b><p>${pct >= 80 ? "Strong. Take the timed challenge next." : "Retry the ones you missed, then take the timed challenge."}${top ? ` Most of your misses were marked “${ERRS.find(x => x[0] === top[0])[1]}”: ${ADVICE[top[0]]}.` : ""}</p>`;
+      }
+    }
+  };
+  items.forEach(it => {
+    const card = $(`.q[data-n="${it.n}"]`, box), mine = load(KEY)[qid] || {};
+    if (mine[it.n] !== undefined) feedback(card, it, mine[it.n], true, pool, qid);
+    $$(".opt", card).forEach(b => b.addEventListener("click", () => {
+      const a = load(KEY); a[qid] = a[qid] || {}; a[qid][it.n] = +b.dataset.i; save(KEY, a); markDay();
+      feedback(card, it, +b.dataset.i, true, pool, qid); tally();
+    }));
+  });
+  box.addEventListener("changed", tally);
+  $(".reset", box).addEventListener("click", () => { const a = load(KEY); delete a[qid]; save(KEY, a); $$(".q", box).forEach(reset); tally(); });
+  tally();
+});
+
+function timed(box, items, qid) {
+  const LIMIT = 300;
+  box.innerHTML = `<div class="gate"><button type="button" class="btn primary start">Start the 5-minute challenge</button></div>
+   <div class="sq-bar" hidden><span class="timer" role="timer" aria-live="off">5:00</span><span class="tally"></span><span><button type="button" class="btn primary submit">Submit</button> <button type="button" class="btn again" hidden>Try again</button></span></div>
+   ${items.map(it => qHtml(it, "timed")).join("")}<div class="summary" hidden></div>`;
+  let picks = {}, left = LIMIT, tick = null;
+  const bar = $(".sq-bar", box), gate = $(".gate", box), tm = $(".timer", box);
+  const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  const count = () => { $(".tally", box).textContent = `${Object.keys(picks).length} of ${items.length} answered`; };
+  function start() {
+    picks = {}; left = LIMIT; $$(".q", box).forEach(reset); box.classList.remove("over"); box.classList.add("running");
+    gate.hidden = true; bar.hidden = false; $(".submit", box).hidden = false; $(".again", box).hidden = true; $(".summary", box).hidden = true;
+    tm.textContent = fmt(left); tm.classList.remove("low"); count();
+    clearInterval(tick); tick = setInterval(() => { left--; tm.textContent = fmt(Math.max(0, left)); tm.classList.toggle("low", left <= 60); if (left <= 0) finish(true); }, 1000);
+    $(".q .opt", box).focus();
+  }
+  function show(res) {
+    box.classList.remove("running"); box.classList.add("over"); gate.hidden = true; bar.hidden = false;
+    $(".submit", box).hidden = true; $(".again", box).hidden = false;
+    items.forEach(it => feedback($(`.q[data-n="${it.n}"]`, box), it, res.picks[it.n], false, "timed", qid));
+    const good = items.filter(it => res.picks[it.n] === it.ans).length;
+    tm.textContent = fmt(res.used) + " used"; tm.classList.remove("low");
+    $(".tally", box).textContent = `${good} of ${items.length} correct`;
+    const sum = $(".summary", box); sum.hidden = false;
+    sum.innerHTML = `<b class="score">${good} / ${items.length}</b><p>${res.expired ? "Time ran out. " : ""}${good === items.length ? "Full marks under time pressure. Revise the summary, then open the next unit." : "Read the explanations, mark what went wrong, and try again tomorrow."}</p>`;
+  }
+  function finish(expired) {
+    clearInterval(tick);
+    const res = { picks, used: Math.min(LIMIT, LIMIT - left), expired: !!expired };
+    const a = load(KEY); a[qid] = {}; items.forEach(it => { if (picks[it.n] !== undefined) a[qid][it.n] = picks[it.n]; }); save(KEY, a);
+    const t = load("mrp-saudi-saat-timed-v1"); t[qid] = { used: res.used, expired: res.expired }; save("mrp-saudi-saat-timed-v1", t);
+    markDay(); show(res);
+  }
+  items.forEach(it => { const card = $(`.q[data-n="${it.n}"]`, box);
+    $$(".opt", card).forEach(b => b.addEventListener("click", () => { if (!box.classList.contains("running")) return;
+      picks[it.n] = +b.dataset.i; $$(".opt", card).forEach(x => x.classList.toggle("sel", x === b)); count(); })); });
+  $(".start", box).addEventListener("click", start);
+  $(".again", box).addEventListener("click", start);
+  $(".submit", box).addEventListener("click", () => { if (Object.keys(picks).length < items.length && !confirmInline()) return; finish(false); });
+  function confirmInline() {  // no browser dialogs: a second press submits
+    const b = $(".submit", box); if (b.dataset.sure) return true;
+    b.dataset.sure = "1"; b.textContent = "Submit with blanks?"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Submit"; }, 4000); return false;
+  }
+  const prev = load(KEY)[qid];
+  if (prev && Object.keys(prev).length) { const t = (load("mrp-saudi-saat-timed-v1")[qid]) || {}; picks = prev; show({ picks: prev, used: t.used || LIMIT, expired: t.expired }); }
+}
+
+/* ---------- explorers ---------- */
+function plane(x0, x1, y0, y1, w, body, alt) {
+  const s = w / (x1 - x0), p = 14, W = w + 2 * p, H = (y1 - y0) * s + 2 * p;
+  const X = x => p + (x - x0) * s, Y = y => p + (y1 - y) * s;
+  const api = { X, Y, s,
+    poly: (pts, c = "curve", dash) => `<polyline class="${c}${dash ? " dash" : ""}" points="${pts.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" ")}"/>`,
+    fill: (pts, c = "shade") => `<polygon class="${c}" points="${pts.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" ")}"/>`,
+    fn: (f, a = x0, b = x1, n = 160, c = "curve", dash) => api.poly(Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, f(x)]; }), c, dash),
+    dot: (x, y, open, lab, dx = 6, dy = -6) => `<circle class="dot${open ? " open" : ""}" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5"/>` + (lab ? `<text class="lab" x="${(X(x) + dx).toFixed(1)}" y="${(Y(y) + dy).toFixed(1)}">${lab}</text>` : "") };
+  let g = ""; for (let k = Math.ceil(x0); k <= x1; k++) g += `M${X(k)} ${Y(y1)}V${Y(y0)}`; for (let k = Math.ceil(y0); k <= y1; k++) g += `M${X(x0)} ${Y(k)}H${X(x1)}`;
+  let ax = ""; if (y0 <= 0 && 0 <= y1) ax += `M${X(x0)} ${Y(0)}H${X(x1)}`; if (x0 <= 0 && 0 <= x1) ax += `M${X(0)} ${Y(y0)}V${Y(y1)}`;
+  let tk = ""; for (let k = Math.ceil(x0); k <= x1; k++) if (k && k % 2 === 0 && y0 <= 0 && 0 <= y1) tk += `<text class="tick" x="${X(k)}" y="${Y(0) + 13}" text-anchor="middle">${neg(k)}</text>`;
+  for (let k = Math.ceil(y0); k <= y1; k++) if (k && k % 2 === 0 && x0 <= 0 && 0 <= x1) tk += `<text class="tick" x="${X(0) - 5}" y="${Y(k) + 4}" text-anchor="end">${neg(k)}</text>`;
+  const id = "c" + Math.random().toString(36).slice(2, 8);
+  return `<svg class="fig" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="${alt}"><defs><clipPath id="${id}"><rect x="${p}" y="${p}" width="${w}" height="${(H - 2 * p).toFixed(1)}"/></clipPath></defs>
+   <path class="grid" d="${g}"/><g clip-path="url(#${id})">${body(api).under || ""}</g><path class="axis" d="${ax}"/>${tk}${body(api).over || ""}</svg>`;
+}
+const neg = v => String(v).replace("-", "−");
+const fl = v => Math.floor(v + 1e-9);
+const EX = {
+  floor(el) {
+    el.innerHTML = `<span class="ex-t">Explore</span><label>x = <input type="range" min="-3" max="2.9" step="0.1" value="-1.4" aria-label="Value of x"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const x = +r.value, f = fl(x);
+      $(".pic", el).innerHTML = plane(-3, 3, -3, 3, 220, P => { let u = ""; for (let k = -3; k < 3; k++) u += P.poly([[k, k], [k + 1, k]]);
+        let o = ""; for (let k = -3; k < 3; k++) o += P.dot(k, k) + P.dot(k + 1, k, true); o += `<line class="probe" x1="${P.X(x)}" y1="${P.Y(0)}" x2="${P.X(x)}" y2="${P.Y(f)}" stroke-dasharray="4 3"/>` + P.dot(x, f, false, `(${neg(x.toFixed(1))}, ${neg(f)})`);
+        return { under: u, over: o }; }, "Floor function with a marked point");
+      $(".out", el).innerHTML = `⌊${neg(x.toFixed(1))}⌋ = <span class="g">${neg(f)}</span><br><small class="muted">${x < 0 && x !== f ? "Negative: step left, away from zero." : x === f ? "An integer is its own floor." : "Drop the decimal part."}</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  absk(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = |x − h| + k</span><label>h = <input type="range" min="-3" max="3" step="1" value="0" data-v="h" aria-label="h"></label><label>k = <input type="range" min="-2" max="3" step="1" value="2" data-v="k" aria-label="k"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const h = +$('[data-v=h]', el).value, k = +$('[data-v=k]', el).value;
+      $(".pic", el).innerHTML = plane(-5, 5, -3, 6, 230, P => ({ under: P.fn(x => Math.abs(x - h) + k), over: P.dot(h, k, false, `(${neg(h)}, ${neg(k)})`) }), "Absolute value graph");
+      $(".out", el).innerHTML = `Vertex (${neg(h)}, ${neg(k)})<br>Range: <span class="g">y ≥ ${neg(k)}</span><br><small class="muted">Moving the V sideways never changes the range.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
+  testpoint(el) {
+    el.innerHTML = `<span class="ex-t">Explore y ≥ x − 1</span><label>Test point (0, y): y = <input type="range" min="-3" max="3" step="1" value="0" aria-label="y of the test point"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const y = +r.value, ok = y >= -1;
+      $(".pic", el).innerHTML = plane(-3, 4, -3, 4, 220, P => ({ under: P.fill([[-4, 5], [5, 5], [5, 4], [-4, -5]]) + P.fn(x => x - 1), over: P.dot(0, y, !ok, `(0, ${neg(y)})`) }), "Region y ≥ x − 1 with a test point");
+      $(".out", el).innerHTML = `${neg(y)} ≥ 0 − 1 ? <span class="${ok ? "g" : "b"}">${ok ? (y === -1 ? "true, on the line" : "true: inside") : "false: outside"}</span>${y === -1 ? '<br><small class="muted">On the boundary. This point cannot tell you which side to shade.</small>' : ""}`; };
+    r.addEventListener("input", draw); draw();
+  },
+  objective(el) {
+    el.innerHTML = `<span class="ex-t">Explore P = 3x + 2y</span><label>P = <input type="range" min="0" max="20" step="1" value="6" aria-label="Value of P"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), V = [[0, 0], [4, 0], [2, 4], [0, 6]], draw = () => { const p = +r.value;
+      const touches = V.some(([x, y]) => 3 * x + 2 * y >= p), best = p === 14;
+      $(".pic", el).innerHTML = plane(-1, 7, -1, 9, 220, P => ({ under: P.fill(V) + P.fn(x => (p - 3 * x) / 2, -1, 7, 2, "probe", true), over: V.map(([x, y]) => P.dot(x, y, false, `${3 * x + 2 * y}`)).join("") }), "Feasible region with an objective line");
+      $(".out", el).innerHTML = best ? `P = 14 <span class="g">last touch at (2, 4): the maximum</span>` : touches ? `P = ${p}: the line still crosses the region. Push it further.` : `P = ${p} <span class="b">misses the region</span>: no allowed mix earns this much.`; };
+    r.addEventListener("input", draw); draw();
+  },
+  scalar(el) {
+    el.innerHTML = `<span class="ex-t">Explore k × A</span><label>k = <input type="range" min="-3" max="3" step="1" value="2" aria-label="Scalar k"></label><p class="out eq"></p>`;
+    const A = [[2, -1], [3, 0]], r = $("input", el), mx = M => `<span class="mx" style="--c:2">${M.flat().map(v => `<i>${neg(v)}</i>`).join("")}</span>`;
+    const draw = () => { const k = +r.value; $(".out", el).innerHTML = `${neg(k)} × ${mx(A)} = ${mx(A.map(row => row.map(v => k * v || 0)))}` + (k === 0 ? ' <small>the zero matrix</small>' : k === -1 ? ' <small>every sign flips</small>' : ""); };
+    r.addEventListener("input", draw); draw();
+  },
+  rowcol(el) {
+    const A = [[1, 2], [3, 4]], B = [[2, 1], [-1, 3]];
+    el.innerHTML = `<span class="ex-t">Explore AB, one entry at a time</span><div class="cells" role="group" aria-label="Choose an entry of AB"></div><p class="out eq"></p>`;
+    const cells = $(".cells", el);
+    [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(([i, j], n) => { const b = document.createElement("button"); b.type = "button"; b.textContent = `c${"₁₂"[i]}${"₁₂"[j]}`; b.setAttribute("aria-pressed", n === 0); b.dataset.i = i; b.dataset.j = j; cells.appendChild(b); });
+    const mx = (M, f) => `<span class="mx" style="--c:2">${M.map((row, i) => row.map((v, j) => `<i${f(i, j) ? ' class="hl"' : ""}>${neg(v)}</i>`).join("")).join("")}</span>`;
+    const draw = (i, j) => { const C = A.map((row, a) => B[0].map((_, b) => row[0] * B[0][b] + row[1] * B[1][b]));
+      $(".out", el).innerHTML = `${mx(A, a => a === i)} × ${mx(B, (a, b) => b === j)} = ${mx(C, (a, b) => a === i && b === j)}<br><span>row ${i + 1} × column ${j + 1}: ${A[i][0]}×${neg(B[0][j])} + ${A[i][1]}×${neg(B[1][j])} = <b>${neg(C[i][j])}</b></span>`; };
+    $$("button", cells).forEach(b => b.addEventListener("click", () => { $$("button", cells).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.i, +b.dataset.j); }));
+    draw(0, 0);
+  },
+  det(el) {
+    el.innerHTML = `<span class="ex-t">Explore A = [a, 1; 1, 1]</span><label>a = <input type="range" min="-1" max="3" step="0.5" value="2" aria-label="Entry a"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const a = +r.value, d = a - 1;
+      $(".pic", el).innerHTML = plane(-2, 5, -1, 3, 230, P => ({ under: P.fill([[0, 0], [1, 0], [1, 1], [0, 1]], "shade s2") + P.fill([[0, 0], [a, 1], [a + 1, 2], [1, 1]]) + (d === 0 ? P.poly([[0, 0], [2, 2]]) : ""), over: P.dot(a, 1, false, `(${neg(a)}, 1)`) + P.dot(1, 1) }), "Unit square and its image under A");
+      $(".out", el).innerHTML = `det A = ${neg(a)} × 1 − 1 × 1 = <b>${neg(d)}</b><br>Area × ${Math.abs(d)}${d < 0 ? " (flipped)" : ""}<br>${d === 0 ? '<span class="b">Area collapses: no inverse.</span>' : '<span class="g">Area survives: an inverse exists.</span>'}`; };
+    r.addEventListener("input", draw); draw();
+  },
+  ipow(el) {
+    el.innerHTML = `<span class="ex-t">Explore iⁿ</span><label>n = <input type="range" min="0" max="27" step="1" value="23" aria-label="Exponent n"></label><p class="out"></p>`;
+    const r = $("input", el), V = ["1", "i", "−1", "−i"], draw = () => { const n = +r.value; $(".out", el).innerHTML = `${n} ÷ 4 leaves remainder <b>${n % 4}</b>, so i<sup>${n}</sup> = i<sup>${n % 4}</sup> = <span class="g">${V[n % 4]}</span>`; };
+    r.addEventListener("input", draw); draw();
+  },
+  disc(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = x² − 4x + c</span><label>c = <input type="range" min="0" max="7" step="1" value="3" aria-label="Constant c"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const c = +r.value, D = 16 - 4 * c;
+      $(".pic", el).innerHTML = plane(-1, 5, -4, 6, 220, P => ({ under: P.fn(x => x * x - 4 * x + c), over: D >= 0 ? (D === 0 ? P.dot(2, 0, false, "x = 2") : P.dot(2 - Math.sqrt(D) / 2, 0) + P.dot(2 + Math.sqrt(D) / 2, 0)) : "" }), "Parabola and its x-intercepts");
+      const s = D > 0 ? `two real roots: x = 2 ± ${Number.isInteger(Math.sqrt(D) / 2) ? Math.sqrt(D) / 2 : "√" + (D / 4)}` : D === 0 ? "one repeated root: x = 2" : `two complex roots: x = 2 ± ${(-D / 4) === 1 ? "" : Number.isInteger(Math.sqrt(-D / 4)) ? Math.sqrt(-D / 4) : "√" + (-D / 4)}i`;
+      $(".out", el).innerHTML = `D = 16 − 4(${c}) = <b>${neg(D)}</b><br><span class="${D >= 0 ? "g" : "b"}">${s}</span>`; };
+    r.addEventListener("input", draw); draw();
+  },
+};
+$$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
+})();
