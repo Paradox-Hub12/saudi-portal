@@ -220,3 +220,6 @@
 [data-subj="chemistry"]{--subj:#EA580C;--subj-soft:#FFF7ED}
 :root[data-theme="dark"] [data-subj="chemistry"]{--subj:#FB923C;--subj-soft:#2A1608}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-subj="chemistry"]{--subj:#FB923C;--subj-soft:#2A1608}}
+[data-subj="biology"]{--subj:#059669;--subj-soft:#ECFDF5}
+:root[data-theme="dark"] [data-subj="biology"]{--subj:#34D399;--subj-soft:#0A231B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-subj="biology"]{--subj:#34D399;--subj-soft:#0A231B}}

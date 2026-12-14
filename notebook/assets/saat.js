@@ -1544,6 +1544,470 @@ const EX = {
     $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Run the cell"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
     $$("select", el).forEach(x => x.addEventListener("change", draw)); draw();
   },
+  biomethod(el) {
+    el.innerHTML = `<span class="ex-t">Run a fair test: does light affect plant growth?</span><label>Light for the test plants (hours a day) <input type="range" min="0" max="16" step="2" value="12" data-v="L" aria-label="Hours of light"></label><label><input type="checkbox" data-v="w"> Give the test plants extra water too</label><div class="btns"><button type="button" class="play">▶ Grow for 14 days</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 0, raf = 0;
+    const draw = () => { const L = +$('[data-v=L]', el).value, w = $('[data-v=w]', el).checked;
+      const hc = 4 + 10 * f, ht = (L === 0 ? 2 + 1 * f : 4 + f * (L / 16) * 18 * (w ? 1.2 : 1));
+      const plant = (x, h, lab) => `<path class="curve" d="M${x} 112V${112 - h * 4}"/><ellipse class="obj" cx="${x - 8}" cy="${112 - h * 3}" rx="8" ry="4"/><ellipse class="obj" cx="${x + 8}" cy="${112 - h * 2.4}" rx="8" ry="4"/><rect class="solid" x="${x - 16}" y="112" width="32" height="16"/><text class="tick" x="${x}" y="140" text-anchor="middle">${lab}</text><text class="lab" x="${x}" y="${104 - h * 4}" text-anchor="middle">${h.toFixed(1)} cm</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 240 146" role="img" aria-label="Control plant and test plant growing"><circle class="obj" cx="200" cy="14" r="${3 + L / 2}" style="opacity:${L ? 1 : .15}"/>${plant(70, hc, "control (8 h light)")}${plant(170, ht, "test (" + L + " h light)")}</svg>`;
+      $(".out", el).innerHTML = `<b>Independent variable</b> (what you change): hours of light<br><b>Dependent variable</b> (what you measure): plant height<br><b>Control group:</b> normal 8 h of light, for comparison<br>${w ? '<b>Not a fair test:</b> water changed as well, so you cannot tell which factor caused the difference.' : "<b>Constants:</b> same water, soil, pot and plant type, so only light differs."}${f >= 1 ? "<br>Result after 14 days: test " + ht.toFixed(1) + " cm vs control " + hc.toFixed(1) + " cm." : ""}`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 3500); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=r]', el).addEventListener("click", () => { simCancel(el, raf); f = 0; draw(); });
+    $$("input", el).forEach(i => i.addEventListener("input", () => { f = 0; draw(); })); $('[data-v=w]', el).addEventListener("change", () => { f = 0; draw(); }); draw();
+  },
+  biokey(el) {
+    const K = { s: ["Does it have a backbone?", "v", "i"], v: ["Does it have feathers?", "=Bird (class Aves)", "f"], f: ["Does it have fur or hair?", "=Mammal (class Mammalia)", "g"], g: ["Does it breathe with gills all its life?", "=Fish", "r"], r: ["Does it have dry, scaly skin?", "=Reptile (class Reptilia)", "=Amphibian (class Amphibia)"],
+      i: ["Does it have jointed legs?", "l", "w"], l: ["Does it have 6 legs?", "=Insect (class Insecta)", "=Arachnid or other arthropod"], w: ["Is its body long, soft and segmented?", "=Annelid (segmented worm)", "=Other invertebrate (mollusc, cnidarian ...)"] };
+    el.innerHTML = `<span class="ex-t">Use a dichotomous key: two choices at every step</span><div class="ex-row"><div><p class="big q"></p><div class="btns"><button type="button" data-a="1">Yes</button><button type="button" data-a="2">No</button><button type="button" data-k="r">Start again</button></div></div><p class="out"></p></div>`;
+    let at = "s", path = [];
+    const show = () => { const end = at.startsWith("=");
+      $(".q", el).textContent = end ? "Identified: " + at.slice(1) : K[at][0];
+      $$("[data-a]", el).forEach(b => b.disabled = end);
+      $(".out", el).innerHTML = (path.length ? path.map((p, k) => `${k + 1}. ${p}`).join("<br>") : "Think of an animal (for example a camel, a falcon, a scorpion or an earthworm) and answer each question.") + (end ? "<br><b>Every step split the group in two, so each animal ends at exactly one name.</b>" : ""); };
+    $$("[data-a]", el).forEach(b => b.addEventListener("click", () => { if (at.startsWith("=")) return; const a = +b.dataset.a; path.push(`${K[at][0]} <b>${a === 1 ? "Yes" : "No"}</b>`); at = K[at][a]; show(); }));
+    $('[data-k=r]', el).addEventListener("click", () => { at = "s"; path = []; show(); }); show();
+  },
+  biofission(el) {
+    el.innerHTML = `<span class="ex-t">Binary fission: watch one bacterium become many</span><label>Generation time (minutes) <input type="range" min="10" max="60" step="10" value="20" data-v="g" aria-label="Generation time in minutes"></label><div class="btns"><button type="button" class="play">▶ Grow for 2 hours</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let t = 0, raf = 0;
+    const draw = () => { const g = +$('[data-v=g]', el).value, n = Math.floor(t / g), N = 2 ** n, show = Math.min(N, 64);
+      let s = ""; for (let k = 0; k < show; k++) { const x = 14 + (k % 16) * 13, y = 16 + Math.floor(k / 16) * 18; s += `<rect class="obj" x="${x}" y="${y}" width="10" height="6" rx="3"/>`; }
+      const pts = []; for (let m = 0; m <= 120; m += 2) { const v = Math.log2(2 ** Math.floor(m / g)); pts.push(`${(14 + m * 1.7).toFixed(1)},${(140 - v * 5).toFixed(1)}`); }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 150" role="img" aria-label="Bacteria dividing and a step graph of doublings">${s}<path class="axis" d="M14 140H220M14 140V90"/><polyline class="curve" points="${pts.slice(0, Math.floor(t / 2) + 1).join(" ")}"/><text class="tick" x="218" y="136" text-anchor="end">time</text><text class="tick" x="18" y="98">doublings</text>${N > 64 ? '<text class="lab" x="115" y="86" text-anchor="middle">(only 64 cells drawn)</text>' : ""}</svg>`;
+      $(".out", el).innerHTML = `Time: <b>${t} min</b><br>Doublings: ${t} ÷ ${g} = <b>${n}</b><br>Cells: 2<sup>${n}</sup> = <b>${N.toLocaleString()}</b><br><small class="muted">Each cell copies its single circular chromosome, then splits into two identical cells. No nucleus, no mitosis.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); t = 0; const s0 = simNow(el); const step = n => { t = Math.min(120, Math.floor((n - s0) / 40)); draw(); if (t < 120) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=r]', el).addEventListener("click", () => { simCancel(el, raf); t = 0; draw(); });
+    $('[data-v=g]', el).addEventListener("input", draw); draw();
+  },
+  bioprotist(el) {
+    const P = { amoeba: ["Amoeba", "Animal-like (protozoan)", "Pseudopods: the cytoplasm flows forward into a 'false foot'.", "Surrounds food with pseudopods and forms a food vacuole."],
+      paramecium: ["Paramecium", "Animal-like (ciliate)", "Thousands of cilia beat together like oars.", "Cilia sweep food into the oral groove."],
+      euglena: ["Euglena", "Plant-like, but can also feed", "One long flagellum pulls it forward like a whip.", "Photosynthesises with chloroplasts in light; absorbs food in the dark. Its eyespot senses light."] };
+    el.innerHTML = `<span class="ex-t">How do protists move?</span><div class="btns">${Object.keys(P).map((k, i) => `<button type="button" data-p="${k}" aria-pressed="${i === 0}">${P[k][0]}</button>`).join("")}<button type="button" class="play" aria-pressed="false">▶ Swim</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "amoeba", on = false, raf = 0, ph = 0, last = 0;
+    const draw = () => { const w = Math.sin(ph * 4), x = 40 + (ph * 18) % 140; let s = "";
+      if (cur === "amoeba") { const r = k => 24 + (k === 0 ? 14 * (0.5 + 0.5 * w) : 4 * Math.sin(ph * 2 + k)); const pts = []; for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; pts.push(`${(x + Math.cos(a) * r(k)).toFixed(1)},${(70 + Math.sin(a) * r(k) * 0.7).toFixed(1)}`); } s = `<polygon class="obj" points="${pts.join(" ")}"/><circle class="solid" cx="${x - 4}" cy="70" r="7"/><circle class="thin" cx="${x + 10}" cy="78" r="4"/>`; }
+      if (cur === "paramecium") { s = `<ellipse class="obj" cx="${x}" cy="70" rx="34" ry="14"/><circle class="solid" cx="${x}" cy="70" r="6"/>`; for (let k = 0; k < 18; k++) { const a = k / 18 * 6.283, cx = x + Math.cos(a) * 34, cy = 70 + Math.sin(a) * 14; s += `<path class="thin" d="M${cx.toFixed(1)} ${cy.toFixed(1)}l${(Math.cos(a + w) * 6).toFixed(1)} ${(Math.sin(a + w) * 6).toFixed(1)}"/>`; } }
+      if (cur === "euglena") { s = `<ellipse class="obj" cx="${x}" cy="70" rx="26" ry="10"/><circle class="dot" cx="${x + 18}" cy="66" r="2.5"/><ellipse class="solid" cx="${x - 6}" cy="72" rx="4" ry="2.5"/><ellipse class="solid" cx="${x + 4}" cy="68" rx="4" ry="2.5"/><path class="curve" d="M${x + 26} 70q8 ${10 * w} 16 0t16 0"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="${P[cur][0]} moving">${s}<text class="tick" x="115" y="130" text-anchor="middle">${P[cur][0]} · not to scale</text></svg>`;
+      $(".out", el).innerHTML = `<b>${P[cur][0]}</b> · ${P[cur][1]}<br><b>Moves:</b> ${P[cur][2]}<br><b>Feeds:</b> ${P[cur][3]}<br><small class="muted">Freshwater protists also have a contractile vacuole that pumps out the water entering by osmosis.</small>`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $$("[data-p]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.p; $$("[data-p]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Swim"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); }); draw();
+  },
+  biofungi(el) {
+    const S = ["A spore lands on damp, dead wood.", "It germinates: a single hypha grows out and releases digestive enzymes.", "Hyphae branch into a mycelium that absorbs the digested food.", "Two compatible mycelia meet and fuse (sexual stage).", "A mushroom, the fruiting body, pushes up above the ground.", "Gills under the cap release millions of new spores into the wind."];
+    el.innerHTML = `<span class="ex-t">Life cycle of a mushroom (club fungus)</span><div class="btns"><button type="button" class="play">▶ Play</button><button type="button" data-k="b">◀ Step</button><button type="button" data-k="n">Step ▶</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let k = 0, raf = 0, f = 1;
+    const draw = () => { let s = `<path class="wire" d="M10 100H220"/><rect class="solid" x="20" y="100" width="190" height="34"/>`;
+      if (k === 0) s += `<circle class="dot" cx="${115}" cy="${40 + 58 * f}" r="4"/>`;
+      if (k >= 1) { const L = k === 1 ? 30 * f : 30; s += `<path class="curve" d="M115 100v${(L * 0.6).toFixed(1)}m0 0l${(-L * 0.6).toFixed(1)} ${(L * 0.3).toFixed(1)}"/>`; }
+      if (k >= 2) for (let j = 0; j < 7; j++) { const a = j / 7 * 3.14; s += `<path class="curve" d="M115 108l${(Math.cos(a) * 70 * (k === 2 ? f : 1)).toFixed(1)} ${(Math.sin(a) * 22 * (k === 2 ? f : 1)).toFixed(1)}"/>`; }
+      if (k >= 3) s += `<circle class="obj" cx="160" cy="116" r="${k === 3 ? 6 * f : 6}"/>`;
+      if (k >= 4) { const h = k === 4 ? f : 1; s += `<rect class="obj" x="110" y="${100 - 40 * h}" width="10" height="${40 * h}"/><path class="obj" d="M${115 - 34 * h} ${100 - 40 * h}q${34 * h} ${-30 * h} ${68 * h} 0z"/>`; }
+      if (k >= 5) for (let j = 0; j < 10; j++) s += `<circle class="dot" cx="${(90 + j * 6 + 60 * f * (j % 3)).toFixed(1)}" cy="${(60 - 20 * f + j % 4 * 6).toFixed(1)}" r="2"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Mushroom life cycle stage ${k + 1}">${s}<text class="tick" x="210" y="128" text-anchor="end">soil</text></svg>`;
+      $(".out", el).innerHTML = `<b>Step ${k + 1} of 6</b><br>${S[k]}<br><small class="muted">Most of the fungus is the hidden mycelium. The mushroom is only the part that makes spores.</small>`; };
+    const go = d => { simCancel(el, raf); k = (k + d + 6) % 6; f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 900); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); };
+    $('[data-k=n]', el).addEventListener("click", () => go(1)); $('[data-k=b]', el).addEventListener("click", () => go(-1));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); k = 0; f = 0; const s0 = simNow(el); const step = n => { const t = (n - s0) / 1400; k = Math.min(5, Math.floor(t)); f = Math.min(1, t - k); if (t >= 6) { k = 5; f = 1; } draw(); if (t < 6) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  biosymmetry(el) {
+    const A = { sponge: ["Sponge (Porifera)", "Asymmetry: no plane cuts it into matching halves.", 0], jelly: ["Jellyfish (Cnidaria)", "Radial symmetry: any plane through the centre gives matching halves. It meets food from every side.", 6], worm: ["Flatworm and most animals", "Bilateral symmetry: one plane gives left and right halves. It has a head end (cephalisation) and moves forward.", 1] };
+    el.innerHTML = `<span class="ex-t">Find the planes of symmetry</span><div class="btns">${Object.keys(A).map((k, i) => `<button type="button" data-a="${k}" aria-pressed="${i === 1}">${A[k][0].split(" (")[0]}</button>`).join("")}</div><label>Rotate the cutting plane <input type="range" min="0" max="180" step="15" value="0" data-v="r" aria-label="Plane angle in degrees"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "jelly";
+    const draw = () => { const r = +$('[data-v=r]', el).value, a = r * Math.PI / 180, cx = 115, cy = 70; let s = "";
+      if (cur === "sponge") s = `<path class="obj" d="M90 120q-12-40 4-70q10-20 24-12q6-22 22-10q14 18 4 44q10 20-4 48z"/><circle class="solid" cx="118" cy="60" r="5"/><circle class="solid" cx="132" cy="84" r="4"/>`;
+      if (cur === "jelly") { s = `<circle class="obj" cx="${cx}" cy="${cy}" r="42"/><circle class="solid" cx="${cx}" cy="${cy}" r="10"/>`; for (let k = 0; k < 6; k++) { const b = k / 6 * 6.283; s += `<ellipse class="thin" cx="${(cx + Math.cos(b) * 26).toFixed(1)}" cy="${(cy + Math.sin(b) * 26).toFixed(1)}" rx="7" ry="4" transform="rotate(${k * 60} ${(cx + Math.cos(b) * 26).toFixed(1)} ${(cy + Math.sin(b) * 26).toFixed(1)})"/>`; } }
+      if (cur === "worm") s = `<path class="obj" d="M115 18q22 8 20 40q-2 40-20 66q-18-26-20-66q-2-32 20-40z"/><circle class="dot" cx="108" cy="34" r="3"/><circle class="dot" cx="122" cy="34" r="3"/><text class="tick" x="115" y="12" text-anchor="middle">head</text>`;
+      const ok = cur === "jelly" ? r % 60 === 0 || r % 60 === 30 : cur === "worm" ? r === 90 : false;
+      s += `<path class="ray${ok ? "" : " dash"}" d="M${(cx - Math.cos(a) * 60).toFixed(1)} ${(cy + Math.sin(a) * 60).toFixed(1)}L${(cx + Math.cos(a) * 60).toFixed(1)} ${(cy - Math.sin(a) * 60).toFixed(1)}" style="stroke-width:${ok ? 3 : 1.5}"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="${A[cur][0]} with a cutting plane at ${r} degrees">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${A[cur][0]}</b><br>Plane at ${r}°: <b>${ok ? "matching halves ✓" : "halves do not match"}</b><br>${A[cur][1]}`; };
+    $$("[data-a]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.a; $$("[data-a]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    $('[data-v=r]', el).addEventListener("input", draw); draw();
+  },
+  biocavity(el) {
+    const B = { flat: ["Flatworm", "Acoelomate", "No body cavity: mesoderm fills the space between gut and body wall. Gut has one opening.", 0], round: ["Roundworm", "Pseudocoelomate", "A fluid-filled cavity lined by mesoderm on the outside only. Gut has mouth and anus.", 1], seg: ["Earthworm, snail, human", "Coelomate", "A true coelom, completely lined by mesoderm, so organs hang in fluid and can be supported by mesentery.", 2] };
+    el.innerHTML = `<span class="ex-t">Cut across the body: where is the cavity?</span><div class="btns">${Object.keys(B).map((k, i) => `<button type="button" data-b="${k}" aria-pressed="${i === 0}">${B[k][1]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "flat";
+    const draw = () => { const t = B[cur][3]; let s = `<circle cx="115" cy="70" r="58" style="fill:var(--s-soft);fill-opacity:.25;stroke:var(--s-ink);stroke-width:2"/><text class="tick" x="115" y="8" text-anchor="middle">ectoderm (outer)</text>`;
+      if (t === 0) s += `<circle class="obj" cx="115" cy="70" r="50" style="fill-opacity:.45"/><circle class="solid" cx="115" cy="70" r="14" style="fill-opacity:.6"/>`;
+      if (t === 1) s += `<circle class="obj" cx="115" cy="70" r="50" style="fill-opacity:.45"/><circle cx="115" cy="70" r="40" style="fill:#7dd3fc;fill-opacity:.45;stroke:none"/><circle class="solid" cx="115" cy="70" r="14" style="fill-opacity:.6"/>`;
+      if (t === 2) s += `<circle class="obj" cx="115" cy="70" r="50" style="fill-opacity:.45"/><circle cx="115" cy="70" r="42" style="fill:#7dd3fc;fill-opacity:.45;stroke:none"/><circle class="obj" cx="115" cy="70" r="20" style="fill-opacity:.45"/><circle class="solid" cx="115" cy="70" r="14" style="fill-opacity:.6"/>`;
+      s += `<text class="lab" x="115" y="74" text-anchor="middle">gut</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Cross-section of a ${B[cur][1]} body">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${B[cur][0]}: ${B[cur][1]}</b><br>${B[cur][2]}<br><small class="muted">Key: green = mesoderm, blue = fluid-filled cavity, grey centre = endoderm (gut lining).</small>`; };
+    $$("[data-b]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.b; $$("[data-b]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); })); draw();
+  },
+  biometa(el) {
+    const M = { complete: [["Egg", "Laid on a leaf."], ["Larva", "Caterpillar: eats and grows, molting several times."], ["Pupa", "Inside a case the body is rebuilt."], ["Adult", "Butterfly with wings: reproduces."]],
+      incomplete: [["Egg", "Laid in soil."], ["Nymph", "Looks like a small wingless adult; molts several times."], ["Adult", "Full size, with wings: reproduces."]] };
+    el.innerHTML = `<span class="ex-t">Complete or incomplete metamorphosis?</span><div class="btns"><button type="button" data-m="complete" aria-pressed="true">Butterfly</button><button type="button" data-m="incomplete" aria-pressed="false">Grasshopper</button><button type="button" class="play">▶ Play</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "complete", k = 0, f = 1, raf = 0;
+    const shape = (n, x, s) => ({ Egg: `<circle class="obj" cx="${x}" cy="70" r="${6 * s}"/>`, Larva: `<path class="obj" d="M${x - 20 * s} 74q${20 * s} -16 ${40 * s} 0" style="stroke-width:${8 * s}"/>`, Pupa: `<ellipse class="solid" cx="${x}" cy="70" rx="${9 * s}" ry="${18 * s}"/>`,
+      Nymph: `<ellipse class="obj" cx="${x}" cy="70" rx="${14 * s}" ry="${6 * s}"/><path class="thin" d="M${x - 6 * s} 74l-6 10M${x + 6 * s} 74l6 10"/>`, Adult: cur === "complete" ? `<ellipse class="solid" cx="${x}" cy="70" rx="${3 * s}" ry="${14 * s}"/><path class="obj" d="M${x} 66q${-26 * s} -26 ${-24 * s} 4q${2 * s} 14 ${24 * s} 0zM${x} 66q${26 * s} -26 ${24 * s} 4q${-2 * s} 14 ${-24 * s} 0z"/>` : `<ellipse class="obj" cx="${x}" cy="70" rx="${22 * s}" ry="${7 * s}"/><path class="solid" d="M${x - 14 * s} 66l${30 * s} -6l${-4 * s} 8z"/><path class="thin" d="M${x + 6 * s} 76l10 14M${x - 8 * s} 76l-8 12"/>` })[n];
+    const draw = () => { const st = M[cur], n = st.length; let s = "";
+      st.forEach((p, j) => { const x = 30 + j * (170 / (n - 1)); s += `<g style="opacity:${j <= k ? 1 : .2}">${shape(p[0], x, j === k ? 0.7 + 0.3 * f : 1)}</g><text class="tick" x="${x}" y="112" text-anchor="middle">${p[0]}</text>`; if (j < n - 1) s += `<path class="arrow" d="M${x + 16} 40h${170 / (n - 1) - 32}"/>`; });
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 125" role="img" aria-label="${cur} metamorphosis stages">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${cur === "complete" ? "Complete" : "Incomplete"} metamorphosis</b> · ${n} stages<br>Now: <b>${st[k][0]}</b>. ${st[k][1]}<br><small class="muted">${cur === "complete" ? "Larva and adult look completely different and often eat different food, so they do not compete." : "No pupa: the nymph gradually becomes the adult through molts."}</small>`; };
+    $$("[data-m]", el).forEach(b => b.addEventListener("click", () => { simCancel(el, raf); cur = b.dataset.m; k = 0; f = 1; $$("[data-m]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const n = M[cur].length, s0 = simNow(el); const step = t => { const u = (t - s0) / 1200; k = Math.min(n - 1, Math.floor(u)); f = Math.min(1, u - k); draw(); if (u < n) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  biopyramid(el) {
+    const L = ["Producers", "Primary consumers", "Secondary consumers", "Tertiary consumers"];
+    el.innerHTML = `<span class="ex-t">Energy pyramid: how much gets to the top?</span><label>Energy captured by producers (kJ) <input type="range" min="1000" max="100000" step="1000" value="10000" data-v="E" aria-label="Producer energy in kJ"></label><label>Transfer efficiency (%) <input type="range" min="5" max="20" step="1" value="10" data-v="p" aria-label="Percent passed on"></label><div class="btns"><button type="button" class="play">▶ Send energy up</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 4, raf = 0;
+    const draw = () => { const E = +$('[data-v=E]', el).value, p = +$('[data-v=p]', el).value / 100, v = L.map((_, k) => E * p ** k); let s = "";
+      v.forEach((x, k) => { const w = 200 - k * 44, y = 118 - k * 28, on = k < f; s += `<rect class="${on ? "obj" : "solid"}" x="${115 - w / 2}" y="${y}" width="${w}" height="24" rx="4" style="opacity:${on ? 1 : .3}"/><text class="lab" x="115" y="${y + 16}" text-anchor="middle">${on ? x.toLocaleString(undefined, { maximumFractionDigits: 1 }) + " kJ" : "?"}</text>`; });
+      if (f < 4) s += `<path class="ray" d="M210 ${130 - f * 28}q14 -6 4 -16"/><text class="tick" x="222" y="${118 - f * 28}">heat</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 240 150" role="img" aria-label="Energy pyramid with four trophic levels">${s}</svg>`;
+      $(".out", el).innerHTML = L.map((n, k) => `${n}: <b>${k < f ? v[k].toLocaleString(undefined, { maximumFractionDigits: 1 }) + " kJ" : "…"}</b>`).join("<br>") + `<br><small class="muted">At each step about ${100 - p * 100}% is used for life processes and lost as heat. That is why food chains rarely have more than 4 or 5 links.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); f = 1; const s0 = simNow(el); const step = n => { f = Math.min(4, 1 + Math.floor((n - s0) / 900)); draw(); if (f < 4) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $$("input", el).forEach(i => i.addEventListener("input", () => { f = 4; draw(); })); draw();
+  },
+  biosuccession(el) {
+    const P = [["Bare rock", "No soil. Nothing grows yet."], ["Lichens and mosses", "Pioneer species break rock and add dead matter: the first thin soil."], ["Grasses and small plants", "Deeper soil holds water and seeds."], ["Shrubs", "Taller plants shade out the grasses."], ["Young trees", "Sun-loving trees grow fast."], ["Climax forest", "A stable community that changes little."]];
+    el.innerHTML = `<span class="ex-t">Ecological succession</span><div class="btns"><button type="button" data-t="p" aria-pressed="true">Primary (new lava)</button><button type="button" data-t="s" aria-pressed="false">Secondary (after a fire)</button><button type="button" class="play">▶ Let time pass</button></div><label>Time <input type="range" min="0" max="100" value="0" data-v="t" aria-label="Time"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let typ = "p", raf = 0;
+    const draw = () => { const t = +$('[data-v=t]', el).value / 100, start = typ === "s" ? 2 : 0, k = Math.min(5, start + Math.floor(t * (6 - start) * 0.999)), yrs = Math.round(t * (typ === "s" ? 150 : 1000));
+      let s = `<rect class="solid" x="0" y="112" width="240" height="20"/>`; const soil = typ === "s" ? 8 : Math.min(8, k * 2);
+      s += `<rect class="obj" x="0" y="${112 - soil}" width="240" height="${soil}" style="opacity:.5"/>`;
+      for (let j = 0; j < 12; j++) { const x = 10 + j * 19;
+        if (k >= 1 && k <= 2) s += `<circle class="obj" cx="${x}" cy="${110 - soil}" r="3"/>`;
+        if (k >= 2) s += `<path class="curve" d="M${x} ${112 - soil}v-8"/>`;
+        if (k >= 3 && j % 2 === 0) s += `<circle class="obj" cx="${x + 4}" cy="${96 - soil}" r="8"/>`;
+        if (k >= 4 && j % 3 === 0) s += `<path class="wire" d="M${x + 8} ${112 - soil}v${k === 4 ? -34 : -62}"/><circle class="obj" cx="${x + 8}" cy="${k === 4 ? 70 - soil : 42 - soil}" r="${k === 4 ? 12 : 20}"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 240 135" role="img" aria-label="Succession stage: ${P[k][0]}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${typ === "p" ? "Primary" : "Secondary"} succession</b> · about ${yrs} years<br>Stage: <b>${P[k][0]}</b><br>${P[k][1]}<br><small class="muted">${typ === "p" ? "Starts with no soil, so it is slow and needs pioneers." : "Soil, seeds and roots survived the fire, so it skips the pioneer stage and is much faster."}</small>`; };
+    $$("[data-t]", el).forEach(b => b.addEventListener("click", () => { typ = b.dataset.t; $$("[data-t]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); $('[data-v=t]', el).value = 0; draw(); }));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { const v = Math.min(100, (n - s0) / 60); $('[data-v=t]', el).value = v; draw(); if (v < 100) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-v=t]', el).addEventListener("input", () => { simCancel(el, raf); draw(); }); draw();
+  },
+  biopop(el) {
+    el.innerHTML = `<span class="ex-t">Exponential vs logistic growth</span><label>Growth rate r <input type="range" min="0.1" max="1" step="0.1" value="0.5" data-v="r" aria-label="Growth rate"></label><label>Carrying capacity K <input type="range" min="200" max="800" step="100" value="500" data-v="K" aria-label="Carrying capacity"></label><div class="btns"><button type="button" class="play">▶ Grow</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let T = 20, raf = 0;
+    const draw = () => { const r = +$('[data-v=r]', el).value, K = +$('[data-v=K]', el).value, N0 = 10, X = t => 20 + t * 10, Y = n => 128 - Math.min(n, 1000) / 1000 * 118;
+      const e = [], l = []; let n = N0;
+      for (let t = 0; t <= T; t += 0.25) { e.push(`${X(t).toFixed(1)},${Y(N0 * Math.exp(r * t)).toFixed(1)}`); l.push(`${X(t).toFixed(1)},${Y(K / (1 + (K / N0 - 1) * Math.exp(-r * t))).toFixed(1)}`); }
+      const nl = K / (1 + (K / N0 - 1) * Math.exp(-r * T)), ne = N0 * Math.exp(r * T);
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="J-shaped exponential curve and S-shaped logistic curve levelling at K"><path class="axis" d="M20 128H226M20 128V6"/><path class="thin dash" d="M20 ${Y(K).toFixed(1)}H226"/><text class="tick" x="224" y="${(Y(K) - 4).toFixed(1)}" text-anchor="end">K = ${K}</text><polyline class="curve alt" points="${e.join(" ")}"/><polyline class="curve" points="${l.join(" ")}"/><text class="tick" x="224" y="140" text-anchor="end">time</text></svg>`;
+      $(".out", el).innerHTML = `Time ${T.toFixed(0)}<br><b>Exponential (J):</b> ${ne > 1e6 ? "over a million" : Math.round(ne).toLocaleString()} (unlimited resources)<br><b>Logistic (S):</b> ${Math.round(nl)}, levelling off at K = ${K}<br><small class="muted">As the population nears K, food, space and disease (density-dependent factors) slow growth until births ≈ deaths.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); T = 0; const s0 = simNow(el); const step = n => { T = Math.min(20, (n - s0) / 200); draw(); if (T < 20) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
+  biofragment(el) {
+    el.innerHTML = `<span class="ex-t">Habitat fragmentation and the edge effect</span><label>Roads cutting the forest <input type="range" min="0" max="3" step="1" value="0" data-v="n" aria-label="Number of roads each way"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const n = +$('[data-v=n]', el).value, S = 120, k = n + 1, road = 6, edge = 10, w = (S - n * road) / k; let s = "", core = 0;
+      for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { const x = 55 + i * (w + road), y = 8 + j * (w + road); s += `<rect class="obj" x="${x}" y="${y}" width="${w}" height="${w}" style="fill-opacity:.25"/>`; const c = Math.max(0, w - 2 * edge); if (c > 0) s += `<rect class="obj" x="${x + edge}" y="${y + edge}" width="${c}" height="${c}" style="fill-opacity:.7"/>`; core += c * c; }
+      const pct = core / (S * S) * 100, sp = Math.round(40 * (pct / 69.4) ** 0.25 * (pct > 0 ? 1 : 0));
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 136" role="img" aria-label="Forest split into ${k * k} patches">${s}</svg>`;
+      $(".out", el).innerHTML = `Patches: <b>${k * k}</b><br>Core habitat left (dark): <b>${pct.toFixed(0)}%</b> of the original area<br>Forest-interior species that can survive: about <b>${sp}</b> of 40<br><small class="muted">Near an edge it is lighter, hotter, windier and easier for predators and invasive species to enter. Small patches are almost all edge, so species that need deep forest disappear even though trees remain. Wildlife corridors can join patches again.</small>`; };
+    $('[data-v=n]', el).addEventListener("input", draw); draw();
+  },
+  biocondition(el) {
+    el.innerHTML = `<span class="ex-t">Classical conditioning: Pavlov's experiment</span><div class="btns"><button type="button" data-k="pair">Bell + food</button><button type="button" data-k="bell">Bell only</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let np = 0, pairs = 0, saliva = 0, raf = 0, last = "Ring the bell alone first: the dog ignores it. Then pair the bell with food several times.", hist = [];
+    const strength = () => 1 - Math.exp(-pairs / 3);
+    const draw = () => { const pts = hist.map((v, i) => `${(30 + i * 12).toFixed(0)},${(120 - v * 90).toFixed(1)}`).join(" ");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Dog and a graph of saliva response to the bell"><path class="axis" d="M26 122H226M26 122V20"/><text class="tick" x="30" y="16">saliva to bell alone</text><text class="tick" x="224" y="134" text-anchor="end">trials</text>${pts ? `<polyline class="curve" points="${pts}"/>` : ""}${[...Array(Math.round(saliva * 6))].map((_, i) => `<circle class="dot" cx="${190 + (i % 3) * 8}" cy="${40 + Math.floor(i / 3) * 10 + saliva * 20}" r="3"/>`).join("")}</svg>`;
+      $(".out", el).innerHTML = `${last}<br>Pairings so far: <b>${np}</b><br>Response to the bell alone: <b>${Math.round(strength() * 100)}%</b><br><small class="muted">Food → saliva is innate (a reflex). Bell → saliva is learned: the bell became a conditioned stimulus.</small>`; };
+    const drip = () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { saliva = Math.max(0, 1 - (n - s0) / 1500) * saliva; draw(); if (saliva > 0.02) raf = simRAF(el, step); }; raf = simRAF(el, step); };
+    $('[data-k=pair]', el).addEventListener("click", () => { pairs++; np++; saliva = 1; last = "Bell rings, food arrives: the dog salivates (to the food)."; hist.push(1); if (hist.length > 15) hist.shift(); drip(); });
+    $('[data-k=bell]', el).addEventListener("click", () => { const s = strength(); saliva = s; last = s < 0.2 ? "Bell alone: almost no response yet." : "Bell alone: the dog salivates without any food!"; hist.push(s); if (hist.length > 15) hist.shift(); pairs = Math.max(0, pairs - 0.3); drip(); });
+    $('[data-k=r]', el).addEventListener("click", () => { pairs = 0; np = 0; saliva = 0; hist = []; last = "Reset."; draw(); }); draw();
+  },
+  biochordate(el) {
+    const F = [["n", "Notochord", "A flexible rod that supports the body. In vertebrates it is replaced by the backbone."], ["c", "Dorsal hollow nerve cord", "Runs along the back; becomes the brain and spinal cord."], ["p", "Pharyngeal pouches (gill slits)", "Openings in the throat region: gills in fish, parts of the ear and throat in humans."], ["t", "Postanal tail", "A tail that continues past the anus. Humans have one only as embryos."]];
+    el.innerHTML = `<span class="ex-t">The four chordate features (lancelet)</span><div class="btns">${F.map(f => `<button type="button" data-f="${f[0]}" aria-pressed="false">${f[1]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "";
+    const draw = () => { const h = k => cur === k ? ' style="stroke-width:4"' : ' style="opacity:.45"';
+      const s = `<path class="solid" d="M14 72q20-22 90-24q80 0 116 20q-36 20-116 20q-70-2-90-16z"/><path class="curve"${h("n")} d="M28 70H200"/><path class="curve alt"${h("c")} d="M30 60H196"/><g${h("p")}>${[0, 1, 2, 3, 4].map(i => `<path class="wire" d="M${44 + i * 8} 74v10"/>`).join("")}</g><path class="wire" d="M28 82H150"/><circle class="dot" cx="150" cy="82" r="3"/><text class="tick" x="150" y="100" text-anchor="middle">anus</text><path class="curve"${h("t")} d="M150 70q40 0 70 -2"/><text class="tick" x="14" y="112">head (front)</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 118" role="img" aria-label="Lancelet showing notochord, nerve cord, gill slits and tail">${s}</svg>`;
+      const f = F.find(x => x[0] === cur);
+      $(".out", el).innerHTML = f ? `<b>${f[1]}</b><br>${f[2]}` : "Tap a feature to highlight it. All chordates have all four at some stage of life. Lancelets keep all four as adults; tunicates keep them only as larvae."; };
+    $$("[data-f]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.f; $$("[data-f]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); })); draw();
+  },
+  biofrog(el) {
+    const S = [["Eggs", "Laid in water, covered in jelly, no shell.", "water"], ["Tadpole", "Breathes with gills, swims with a tail, eats algae. A two-chambered heart like a fish.", "gills"], ["Tadpole with legs", "Back legs grow first, then front legs. Lungs start to form.", "gills + lungs"], ["Froglet", "Tail is absorbed, gills disappear. Moves onto land.", "lungs + skin"], ["Adult frog", "Breathes with lungs and moist skin; three-chambered heart; eats insects.", "lungs + skin"]];
+    el.innerHTML = `<span class="ex-t">Frog metamorphosis</span><div class="btns"><button type="button" class="play">▶ Play</button><button type="button" data-k="n">Step ▶</button></div><label>Stage <input type="range" min="0" max="4" step="0.01" value="0" data-v="t" aria-label="Stage"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let raf = 0;
+    const draw = () => { const t = +$('[data-v=t]', el).value, k = Math.min(4, Math.round(t)); let s = `<rect x="0" y="${t < 3 ? 40 : 96}" width="230" height="${t < 3 ? 100 : 44}" style="fill:#7dd3fc;fill-opacity:.25"/>`;
+      if (t < 0.5) s += [0, 1, 2, 3, 4, 5].map(i => `<circle class="obj" cx="${90 + (i % 3) * 18}" cy="${80 + Math.floor(i / 3) * 18}" r="7"/><circle class="solid" cx="${90 + (i % 3) * 18}" cy="${80 + Math.floor(i / 3) * 18}" r="2.5"/>`).join("");
+      else { const body = 14 + t * 4, tail = Math.max(0, 40 * (1 - Math.max(0, t - 2.4) / 1.2)), leg = Math.max(0, Math.min(1, t - 1.6)), y = t < 3 ? 86 : 84;
+        s += `<ellipse class="obj" cx="115" cy="${y}" rx="${body}" ry="${body * 0.7}"/><circle class="dot" cx="${115 + body * 0.5}" cy="${y - body * 0.4}" r="2.5"/>`;
+        if (tail > 0) s += `<path class="curve" d="M${115 - body} ${y}q-${tail / 2} ${Math.sin(t * 9) * 6} -${tail} 0"/>`;
+        if (leg > 0) s += `<path class="wire" d="M${115 - body * 0.5} ${y + body * 0.5}l-${10 * leg} ${12 * leg}l-${8 * leg} 0"/>`;
+        if (t > 2.2) s += `<path class="wire" d="M${115 + body * 0.4} ${y + body * 0.5}l${6} ${10 * Math.min(1, t - 2.2)}"/>`;
+        if (t < 2.8 && t >= 0.5) s += `<path class="ray" d="M${115 + body * 0.2} ${y - body * 0.2}l6 -6m-2 8l7 -4"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Frog life cycle: ${S[k][0]}">${s}<text class="tick" x="6" y="${t < 3 ? 52 : 108}">${t < 3 ? "pond water" : "land / water edge"}</text></svg>`;
+      $(".out", el).innerHTML = `<b>${S[k][0]}</b><br>${S[k][1]}<br>Breathing: <b>${S[k][2]}</b><br><small class="muted">Hormones (thyroxine) trigger this change. "Amphibian" means double life: water first, then land.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { const v = Math.min(4, (n - s0) / 1500); $('[data-v=t]', el).value = v; draw(); if (v < 4) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=n]', el).addEventListener("click", () => { simCancel(el, raf); const i = $('[data-v=t]', el); i.value = (Math.floor(+i.value + 0.01) + 1) % 5; draw(); });
+    $('[data-v=t]', el).addEventListener("input", () => { simCancel(el, raf); draw(); }); draw();
+  },
+  bioheart(el) {
+    const H = { fish: ["Fish", "2 chambers: 1 atrium, 1 ventricle", "Single circulation: heart → gills → body → heart. Only oxygen-poor blood passes through the heart.", 1, 1, 0], frog: ["Amphibian", "3 chambers: 2 atria, 1 ventricle", "Double circulation, but oxygen-rich and oxygen-poor blood partly mix in the single ventricle.", 2, 1, 1], lizard: ["Most reptiles", "3 chambers, ventricle partly divided", "Less mixing than in amphibians, thanks to a partial wall (septum).", 2, 1, 0.5], bird: ["Birds, mammals, crocodiles", "4 chambers: 2 atria, 2 ventricles", "No mixing: the left side pumps only oxygen-rich blood to the body. High pressure supports endothermy.", 2, 2, 0] };
+    el.innerHTML = `<span class="ex-t">Vertebrate hearts compared</span><div class="btns">${Object.keys(H).map((k, i) => `<button type="button" data-h="${k}" aria-pressed="${i === 0}">${H[k][0]}</button>`).join("")}<button type="button" class="play" aria-pressed="false">▶ Pump</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "fish", on = false, raf = 0, ph = 0, last = 0;
+    const draw = () => { const [, , , A, V, mix] = H[cur], beat = 1 + 0.05 * Math.sin(ph * 8); let s = "";
+      const box = (x, y, w, h, c, lab) => `<rect class="obj" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:${c};fill-opacity:.55;stroke:var(--s-ink)"/><text class="tick" x="${x + w / 2}" y="${y + h / 2 + 3}" text-anchor="middle">${lab}</text>`;
+      const red = "#ef4444", blue = "#3b82f6", purple = "#a855f7";
+      s += `<g transform="translate(115 70) scale(${beat}) translate(-115 -70)">`;
+      if (A === 1) s += box(85, 20, 60, 40, blue, "atrium") + box(85, 64, 60, 50, blue, "ventricle");
+      else { s += box(60, 20, 52, 40, blue, "right atrium") + box(118, 20, 52, 40, red, "left atrium");
+        s += V === 2 ? box(60, 64, 52, 50, blue, "R ventricle") + box(118, 64, 52, 50, red, "L ventricle") : box(60, 64, 110, 50, mix === 1 ? purple : `url(#g${cur})`, "ventricle") + (mix < 1 ? `<path class="wire" d="M115 64v28"/>` : ""); }
+      s += `</g><defs><linearGradient id="g${cur}"><stop offset=".3" stop-color="${blue}" stop-opacity=".55"/><stop offset=".5" stop-color="${purple}" stop-opacity=".55"/><stop offset=".7" stop-color="${red}" stop-opacity=".55"/></linearGradient></defs>`;
+      for (let k = 0; k < 6; k++) { const u = (ph * 0.5 + k / 6) % 1, y = 10 + u * 110; s += `<circle class="dot" cx="${A === 1 ? 172 : (k % 2 ? 196 : 34)}" cy="${y.toFixed(1)}" r="3" style="fill:${A === 1 ? blue : k % 2 ? red : blue}"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 130" role="img" aria-label="${H[cur][0]} heart: ${H[cur][1]}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${H[cur][0]}</b><br>${H[cur][1]}<br>${H[cur][2]}<br><small class="muted">Blue = oxygen-poor, red = oxygen-rich, purple = mixed.</small>`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $$("[data-h]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.h; $$("[data-h]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Pump"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); }); draw();
+  },
+
+  biomammal(el) {
+    const A = [["Platypus", "m", "Lays leathery eggs; the young lick milk from patches of skin."], ["Kangaroo", "s", "A tiny young crawls into the pouch and attaches to a teat."], ["Camel", "p", "Calf develops about 13 months inside the uterus, fed by the placenta."], ["Echidna", "m", "Spiny anteater that lays an egg into a pouch-like fold."], ["Koala", "s", "Young spends about 6 months in the pouch."], ["Bat", "p", "Placental mammal that truly flies."], ["Dolphin", "p", "Placental, breathes air, feeds its calf milk."], ["Opossum", "s", "The only marsupials found in the Americas."]];
+    const G = { m: "Monotreme (egg-laying)", s: "Marsupial (pouch)", p: "Placental" };
+    el.innerHTML = `<span class="ex-t">Sort the mammal</span><p class="big q"></p><div class="btns">${Object.keys(G).map(k => `<button type="button" data-g="${k}">${G[k]}</button>`).join("")}<button type="button" data-k="n">Next animal</button></div><p class="out"></p>`;
+    let i = 0, score = 0, tries = 0, done = false;
+    const show = (msg) => { $(".q", el).textContent = A[i][0]; $(".out", el).innerHTML = (msg || "Which group does it belong to?") + `<br><small class="muted">Score ${score} / ${tries}. All mammals have hair and feed their young milk; they differ in how the young develop.</small>`; };
+    $$("[data-g]", el).forEach(b => b.addEventListener("click", () => { if (done) return; done = true; tries++; const ok = b.dataset.g === A[i][1]; if (ok) score++; show(`${ok ? "<b>Correct.</b>" : "<b>Not quite:</b> " + G[A[i][1]] + "."} ${A[i][2]}`); }));
+    $('[data-k=n]', el).addEventListener("click", () => { i = (i + 1) % A.length; done = false; show(); }); show();
+  },
+  bioaltgen(el) {
+    const P = { moss: ["Moss", "gametophyte", "The green moss plant is the haploid gametophyte. The sporophyte is a stalk with a capsule that grows on it and depends on it."], fern: ["Fern", "sporophyte", "The leafy fern is the diploid sporophyte. The gametophyte is a tiny heart-shaped prothallus that lives on its own."], seed: ["Flowering plant", "sporophyte", "The whole plant is the sporophyte. The gametophytes are microscopic: pollen grain (male) and embryo sac (female)."] };
+    const st = [["Sporophyte (2n)", 2], ["Meiosis", 0], ["Spores (n)", 1], ["Gametophyte (n)", 1], ["Gametes (n)", 1], ["Zygote (2n)", 2]];
+    el.innerHTML = `<span class="ex-t">Alternation of generations</span><div class="btns">${Object.keys(P).map((k, i) => `<button type="button" data-p="${k}" aria-pressed="${i === 0}">${P[k][0]}</button>`).join("")}<button type="button" class="play" aria-pressed="false">▶ Run the cycle</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "moss", on = false, raf = 0, ph = 0, last = 0;
+    const draw = () => { const dom = P[cur][1], k = Math.floor(ph) % 6; let s = "";
+      st.forEach((x, j) => { const a = j / 6 * 6.283 - 1.571, cx = 150 + Math.cos(a) * 100, cy = 72 + Math.sin(a) * 54, big = (dom === "sporophyte" && j === 0) || (dom === "gametophyte" && j === 3);
+        s += `<rect class="${x[1] === 2 ? "obj" : "solid"}" x="${cx - 46}" y="${cy - 11}" width="92" height="22" rx="8" style="${j === k ? "stroke-width:3" : ""}${big ? ";fill-opacity:.6" : ""}"/><text class="tick" x="${cx}" y="${cy + 3}" text-anchor="middle">${x[0]}</text>`; });
+      const a = (ph % 6) / 6 * 6.283 - 1.571; s += `<circle class="dot" cx="${(150 + Math.cos(a) * 66).toFixed(1)}" cy="${(72 + Math.sin(a) * 34).toFixed(1)}" r="5"/><text class="lab" x="150" y="76" text-anchor="middle">${P[cur][0]}</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 145" role="img" aria-label="Life cycle alternating between diploid sporophyte and haploid gametophyte">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${P[cur][0]}:</b> the dominant generation is the <b>${dom}</b>.<br>${P[cur][2]}<br>Now: <b>${st[k][0]}</b><br><small class="muted">Green boxes are diploid (2n); grey are haploid (n). Spores are made by meiosis; gametes by mitosis; fertilisation makes the zygote.</small>`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) * 0.8 : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $$("[data-p]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.p; $$("[data-p]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Run the cycle"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); }); draw();
+  },
+
+  biotranspire(el) {
+    el.innerHTML = `<span class="ex-t">What speeds up transpiration?</span><label>Light <input type="range" min="0" max="10" value="6" data-v="l" aria-label="Light"></label><label>Temperature (°C) <input type="range" min="10" max="45" value="30" data-v="T" aria-label="Temperature"></label><label>Humidity (%) <input type="range" min="10" max="95" value="40" data-v="h" aria-label="Humidity"></label><label>Wind <input type="range" min="0" max="10" value="3" data-v="w" aria-label="Wind"></label><label><input type="checkbox" data-v="d"> Drought: abscisic acid released</label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Show water vapour</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, ph = 0, last = 0;
+    const rate = () => { const l = +$('[data-v=l]', el).value, T = +$('[data-v=T]', el).value, h = +$('[data-v=h]', el).value, w = +$('[data-v=w]', el).value, d = $('[data-v=d]', el).checked;
+      const open = d ? 0.05 : Math.min(1, 0.15 + l / 10), r = open * (T / 30) * ((100 - h) / 60) * (1 + w / 6); return [open, Math.max(0, r)]; };
+    const draw = () => { const [open, r] = rate(); let s = `<path class="obj" d="M10 60q100-46 210 0q-100 46-210 0z"/>`;
+      const gap = 2 + 8 * open; s += `<ellipse class="solid" cx="${115 - gap / 2 - 6}" cy="66" rx="7" ry="14"/><ellipse class="solid" cx="${115 + gap / 2 + 6}" cy="66" rx="7" ry="14"/><text class="tick" x="115" y="96" text-anchor="middle">guard cells, stoma ${open > 0.5 ? "open" : open > 0.1 ? "partly open" : "closed"}</text>`;
+      const n = Math.round(r * 6); for (let k = 0; k < n; k++) { const u = (ph * (0.6 + r * 0.3) + k / Math.max(1, n)) % 1; s += `<circle class="dot" cx="${(115 + (k % 3 - 1) * 6 + u * 40 * (+$('[data-v=w]', el).value / 10)).toFixed(1)}" cy="${(60 - u * 52).toFixed(1)}" r="2.5" style="fill:#3b82f6;opacity:${1 - u}"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 104" role="img" aria-label="Leaf surface with a stoma releasing water vapour">${s}</svg>`;
+      $(".out", el).innerHTML = `Transpiration rate: <b>${(r * 10).toFixed(1)}</b> (relative units)<br><small class="muted">Faster: bright light (stomata open), heat, dry air, wind (carries vapour away). Slower: humid air, darkness, drought (abscisic acid closes stomata). Water lost at the top pulls water up the xylem from the roots.</small>`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); $('[data-v=d]', el).addEventListener("change", draw);
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Show water vapour"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); }); draw();
+  },
+  bioflower(el) {
+    const S = ["A bee brings pollen from another flower's anther.", "Pollination: pollen lands on the sticky stigma.", "A pollen tube grows down the style toward the ovule, carrying two sperm nuclei.", "Double fertilisation: sperm 1 + egg → zygote (2n); sperm 2 + two polar nuclei → endosperm (3n).", "The ovule becomes the seed; the ovary swells into the fruit."];
+    el.innerHTML = `<span class="ex-t">From pollen to seed</span><div class="btns"><button type="button" class="play">▶ Play</button><button type="button" data-k="n">Step ▶</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let k = 0, f = 1, raf = 0;
+    const draw = () => { const fruit = k === 4 ? f : 0; let s = `<path class="wire" d="M115 134V112"/><ellipse class="obj" cx="115" cy="${98}" rx="${16 + 18 * fruit}" ry="${14 + 14 * fruit}"/><path class="wire" d="M115 84V30"/><ellipse class="obj" cx="115" cy="26" rx="10" ry="5"/><text class="tick" x="138" y="28">stigma</text><text class="tick" x="138" y="60">style</text><text class="tick" x="${150 + 18 * fruit}" y="100">${k === 4 ? "fruit" : "ovary"}</text>`;
+      s += `<path class="thin" d="M84 110l-30 -40M146 110l30 -40"/><ellipse class="solid" cx="52" cy="66" rx="8" ry="4"/><ellipse class="solid" cx="178" cy="66" rx="8" ry="4"/><text class="tick" x="40" y="56">anther</text>`;
+      s += `<ellipse class="solid" cx="115" cy="100" rx="${6 + 4 * fruit}" ry="${8 + 4 * fruit}"/><text class="tick" x="${70 - 10 * fruit}" y="124">${k === 4 ? "seed" : "ovule"}</text>`;
+      if (k === 0) s += `<ellipse class="obj" cx="${30 + 70 * f}" cy="${10 + 6 * f}" rx="9" ry="6"/><circle class="dot" cx="${34 + 70 * f}" cy="${18 + 6 * f}" r="2"/>`;
+      if (k >= 1 && k < 4) s += `<circle class="dot" cx="113" cy="22" r="3"/>`;
+      if (k === 2) s += `<path class="curve" d="M113 24V${24 + 70 * f}"/>`;
+      if (k === 3) s += `<path class="curve" d="M113 24V94"/><circle class="dot" cx="${113 - 4 * f}" cy="96" r="2.5"/><circle class="dot" cx="${113 + 4 * f}" cy="102" r="2.5"/><text class="lab" x="115" y="148" text-anchor="middle">zygote 2n · endosperm 3n</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 152" role="img" aria-label="Flower pistil: ${S[k]}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>Step ${k + 1} of 5</b><br>${S[k]}`; };
+    const go = j => { simCancel(el, raf); k = j; f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 1200); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); };
+    $('[data-k=n]', el).addEventListener("click", () => go((k + 1) % 5));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { const t = (n - s0) / 1400; k = Math.min(4, Math.floor(t)); f = Math.min(1, t - k); draw(); if (t < 5) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  biocell(el) {
+    const O = { n: ["Nucleus", "Holds DNA; controls the cell. Nucleolus makes ribosome parts.", 1], r: ["Ribosomes", "Make proteins (free, or on rough ER).", 1], er: ["Endoplasmic reticulum", "Rough ER (ribosomes) folds proteins; smooth ER makes lipids.", 1], g: ["Golgi apparatus", "Modifies, sorts and packages proteins into vesicles.", 1], m: ["Mitochondrion", "Aerobic respiration: makes most ATP.", 1], l: ["Lysosome", "Digestive enzymes; breaks down old parts. Mainly animal cells.", 0], ce: ["Centrioles", "Organise the spindle in animal cell division.", 0], cw: ["Cell wall", "Cellulose; support and shape. Plants only (here).", 2], ch: ["Chloroplast", "Photosynthesis. Plants and algae only.", 2], v: ["Central vacuole", "Stores water; keeps the cell firm (turgor). Large in plants.", 2], pm: ["Plasma membrane", "Phospholipid bilayer; controls what enters and leaves.", 1] };
+    el.innerHTML = `<span class="ex-t">Inside a eukaryotic cell</span><div class="btns"><button type="button" data-c="a" aria-pressed="true">Animal cell</button><button type="button" data-c="p" aria-pressed="false">Plant cell</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let typ = "a", cur = "n";
+    const draw = () => { const P = typ === "p", hit = k => `data-o="${k}" style="cursor:pointer${cur === k ? ";stroke-width:3.5" : ""}"`; let s = "";
+      s += P ? `<rect class="solid" x="8" y="8" width="214" height="134" rx="6" ${hit("cw")}/><rect class="obj" x="16" y="16" width="198" height="118" rx="4" style="fill-opacity:.06${cur === "pm" ? ";stroke-width:3.5" : ""}" data-o="pm"/><rect x="90" y="30" width="110" height="90" rx="20" style="fill:#7dd3fc;fill-opacity:.35;stroke:#0ea5e9;cursor:pointer${cur === "v" ? ";stroke-width:3.5" : ""}" data-o="v"/>` + [[30, 110], [60, 30]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="7" style="fill:#22c55e;fill-opacity:.7;stroke:#15803d;cursor:pointer${cur === "ch" ? ";stroke-width:3" : ""}" data-o="ch"/>`).join("")
+        : `<ellipse class="obj" cx="115" cy="75" rx="106" ry="66" style="fill-opacity:.06${cur === "pm" ? ";stroke-width:3.5" : ""}" data-o="pm"/><circle class="solid" cx="160" cy="110" r="8" ${hit("l")}/><g ${hit("ce")}><rect class="wire" x="170" y="40" width="12" height="5"/><rect class="wire" x="174" y="34" width="5" height="12"/></g>`;
+      const nx = P ? 50 : 100, ny = P ? 70 : 72;
+      s += `<circle class="obj" cx="${nx}" cy="${ny}" r="20" style="fill-opacity:.3;cursor:pointer${cur === "n" ? ";stroke-width:3.5" : ""}" data-o="n"/><circle class="solid" cx="${nx}" cy="${ny}" r="6"/>`;
+      s += `<path class="wire" d="M${nx + 24} ${ny - 18}q10 6 0 12q10 6 0 12q10 6 0 12" ${hit("er")}/>`;
+      s += [0, 1, 2, 3, 4].map(i => `<circle class="dot" cx="${nx + 28 + (i % 2) * 6}" cy="${ny - 16 + i * 8}" r="2" ${hit("r")}/>`).join("");
+      s += `<g ${hit("g")}>${[0, 1, 2].map(i => `<path class="wire" d="M${P ? 40 : 140} ${(P ? 104 : 60) + i * 6}q14 -6 28 0"/>`).join("")}</g>`;
+      s += `<ellipse class="obj" cx="${P ? 70 : 60}" cy="${P ? 118 : 104}" rx="14" ry="7" ${hit("m")}/><path class="thin" d="M${P ? 58 : 48} ${P ? 118 : 104}q6 -6 12 0t12 0"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 150" role="img" aria-label="${P ? "Plant" : "Animal"} cell; tap an organelle">${s}</svg>`;
+      const o = O[cur]; $(".out", el).innerHTML = `<b>${o[0]}</b><br>${o[1]}<br><small class="muted">Tap any part of the drawing. ${P ? "Plant extras: cell wall, chloroplasts, large central vacuole." : "Animal extras: centrioles, lysosomes; no wall."}</small>`;
+      $$("[data-o]", el).forEach(x => x.addEventListener("click", () => { cur = x.dataset.o; draw(); })); };
+    $$("[data-c]", el).forEach(b => b.addEventListener("click", () => { typ = b.dataset.c; if (typ === "a" && O[cur][2] === 2) cur = "n"; if (typ === "p" && O[cur][2] === 0) cur = "n"; $$("[data-c]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); })); draw();
+  },
+  bioosmosis(el) {
+    const S = { hypo: ["Pure water (hypotonic)", 1, "Water enters: the animal cell swells and may burst (lysis); the plant cell becomes firm (turgid) because the wall stops it bursting."], iso: ["0.9% salt (isotonic)", 0, "Equal water in and out: no change."], hyper: ["Sea water (hypertonic)", -1, "Water leaves: the animal cell shrinks (crenation); the plant cell's membrane pulls from the wall (plasmolysis)."] };
+    el.innerHTML = `<span class="ex-t">Osmosis: put the cell in a solution</span><div class="btns">${Object.keys(S).map((k, i) => `<button type="button" data-s="${k}" aria-pressed="${i === 1}">${S[k][0]}</button>`).join("")}<button type="button" class="play">▶ Wait 5 minutes</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let cur = "iso", f = 0, raf = 0;
+    const draw = () => { const d = S[cur][1] * f; let s = `<text class="tick" x="60" y="12" text-anchor="middle">red blood cell</text><text class="tick" x="170" y="12" text-anchor="middle">plant cell</text>`;
+      const r = 28 * (1 + 0.3 * d); s += `<ellipse class="obj" cx="60" cy="70" rx="${r}" ry="${r * (d < 0 ? 0.6 : 0.8)}" style="fill:#ef4444;fill-opacity:.35;stroke:#b91c1c${d < -0.3 ? ";stroke-dasharray:3 2" : ""}"/>`;
+      const m = d < 0 ? 22 * (1 + d * 0.5) : 30; s += `<rect class="solid" x="138" y="38" width="64" height="64" rx="4"/><rect class="obj" x="${170 - m}" y="${70 - m}" width="${2 * m}" height="${2 * m}" rx="${8 - d * 4}" style="fill-opacity:.3"/>`;
+      for (let k = 0; k < 6; k++) { const u = (f * 3 + k / 6) % 1, inw = S[cur][1] > 0; if (S[cur][1] && f > 0 && f < 1) s += `<circle class="dot" cx="${(60 + (inw ? 1 - u : u) * 50 * (k % 2 ? 1 : -1)).toFixed(1)}" cy="${(40 + k * 10).toFixed(1)}" r="2.5" style="fill:#3b82f6"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 130" role="img" aria-label="Cells in ${S[cur][0]}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${S[cur][0]}</b><br>${f > 0.9 ? S[cur][2] : "Press Wait to see what happens."}<br><small class="muted">Water moves by osmosis toward the more concentrated (saltier) side, through the selectively permeable membrane.</small>`; };
+    $$("[data-s]", el).forEach(b => b.addEventListener("click", () => { simCancel(el, raf); cur = b.dataset.s; f = 0; $$("[data-s]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 3000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  biophoto(el) {
+    el.innerHTML = `<span class="ex-t">Pondweed lab: what limits photosynthesis?</span><label>Light intensity <input type="range" min="0" max="10" value="5" data-v="L" aria-label="Light"></label><label>CO₂ level <input type="range" min="1" max="10" value="4" data-v="C" aria-label="Carbon dioxide"></label><label>Temperature (°C) <input type="range" min="5" max="50" step="5" value="25" data-v="T" aria-label="Temperature"></label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Count bubbles</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, ph = 0, last = 0;
+    const rate = () => { const L = +$('[data-v=L]', el).value, C = +$('[data-v=C]', el).value, T = +$('[data-v=T]', el).value; const tf = T <= 35 ? T / 35 : Math.max(0, 1 - (T - 35) / 12); const r = Math.min(L, C) * tf; const lim = tf < 0.6 && T > 35 ? "temperature (enzymes denaturing)" : tf < 0.6 ? "temperature (too cold)" : L < C ? "light" : C < L ? "carbon dioxide" : "light and CO₂ equally"; return [r, lim]; };
+    const draw = () => { const [r, lim] = rate(); let s = `<rect class="solid" x="70" y="20" width="90" height="110" rx="6" style="fill-opacity:.08"/><path class="curve" d="M115 126q-10 -30 0 -60q8 -20 -4 -40"/><path class="obj" d="M115 90q-20 -4 -26 -16M115 70q20 -4 24 -18M112 50q-16 -6 -18 -18"/>`;
+      const n = Math.round(r * 1.2); for (let k = 0; k < n; k++) { const u = (ph * (0.3 + r * 0.08) + k / Math.max(1, n)) % 1; s += `<circle style="fill:none;stroke:#0ea5e9;stroke-width:1.2" cx="${(112 + Math.sin(k * 2 + u * 6) * 5).toFixed(1)}" cy="${(90 - u * 66).toFixed(1)}" r="2.5"/>`; }
+      s += `<circle class="obj" cx="30" cy="40" r="${4 + +$('[data-v=L]', el).value * 1.5}" style="fill:#facc15;stroke:#ca8a04;opacity:${0.2 + +$('[data-v=L]', el).value / 12}"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Pondweed giving off oxygen bubbles">${s}</svg>`;
+      $(".out", el).innerHTML = `Rate: about <b>${Math.round(r * 6)}</b> O₂ bubbles per minute<br>Limiting factor now: <b>${lim}</b><br><small class="muted">Raising a factor only helps if it is the one in shortest supply. Above about 35–40 °C enzymes start to denature and the rate falls.</small>`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $$("input", el).forEach(i => i.addEventListener("input", draw));
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Count bubbles"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); }); draw();
+  },
+  biosarcomere(el) {
+    el.innerHTML = `<span class="ex-t">Sliding filaments: one sarcomere contracting</span><label>Contraction <input type="range" min="0" max="100" value="0" data-v="c" aria-label="Contraction percent"></label><label><input type="checkbox" data-v="ca" checked> Ca²⁺ released and ATP available</label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Contract and relax</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, ph = 0, last = 0;
+    const draw = () => { const ok = $('[data-v=ca]', el).checked, c = ok ? +$('[data-v=c]', el).value / 100 : 0, half = 100 - 30 * c, zl = 115 - half, zr = 115 + half; let s = "";
+      s += `<path class="wire" d="M${zl} 20V120M${zr} 20V120" style="stroke-width:3"/><text class="tick" x="${zl}" y="132" text-anchor="middle">Z</text><text class="tick" x="${zr}" y="132" text-anchor="middle">Z</text>`;
+      for (let r = 0; r < 4; r++) { const y = 34 + r * 24; s += `<path class="curve alt" d="M${zl} ${y - 6}h${62}M${zr} ${y - 6}h${-62}M${zl} ${y + 6}h${62}M${zr} ${y + 6}h${-62}"/>`;
+        s += `<path class="curve" d="M80 ${y}H150" style="stroke-width:5"/>`; for (let h = 0; h < 6; h++) { const x = 84 + h * 12; const tilt = ok && c > 0 ? Math.sin(ph * 10 + h) * 3 : 0; s += `<path class="thin" d="M${x} ${y}l${4 + tilt} -5M${x} ${y}l${4 + tilt} 5"/>`; } }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 138" role="img" aria-label="Sarcomere with actin sliding over myosin">${s}<text class="tick" x="115" y="14" text-anchor="middle">sarcomere length ${(2 * half / 100 * 1.25).toFixed(2)} µm (scaled)</text></svg>`;
+      $(".out", el).innerHTML = ok ? `Thin <b>actin</b> (pale) slides toward the centre over thick <b>myosin</b> (green). Z lines move closer; neither filament gets shorter.<br>Sarcomere shortened by <b>${Math.round(30 * c)}%</b>.` : `<b>No contraction.</b> Without Ca²⁺ the binding sites on actin stay covered, and without ATP myosin heads cannot pull and release.`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; $('[data-v=c]', el).value = Math.round(50 - 50 * Math.cos(ph * 1.6)); draw(); raf = simRAF(el, loop); };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); $('[data-v=ca]', el).addEventListener("change", draw);
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Contract and relax"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); }); draw();
+  },
+  bioimpulse(el) {
+    el.innerHTML = `<span class="ex-t">A nerve impulse travelling along an axon</span><label><input type="checkbox" data-v="my"> Myelin sheath</label><div class="btns"><button type="button" class="play">▶ Fire the neuron</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let x = -1, raf = 0;
+    const V = d => d < 0 ? -70 : d < 6 ? -70 + 110 * (d / 6) : d < 14 ? 40 - 120 * ((d - 6) / 8) : d < 24 ? -80 + 10 * ((d - 14) / 10) : -70;
+    const draw = () => { const my = $('[data-v=my]', el).checked; let s = `<rect class="solid" x="10" y="28" width="210" height="20" rx="10" style="fill-opacity:.1"/>`;
+      if (my) for (let k = 0; k < 6; k++) s += `<rect class="obj" x="${14 + k * 35}" y="24" width="28" height="28" rx="12" style="fill-opacity:.4"/>`;
+      if (x >= 0) { const pos = my ? 14 + Math.floor(x / 35) * 35 + 31 : x; s += `<rect x="${pos - 6}" y="26" width="12" height="24" rx="5" style="fill:#f59e0b;fill-opacity:.7"/><text class="tick" x="${pos}" y="20" text-anchor="middle">Na⁺ in</text>`; }
+      s += `<path class="axis" d="M10 130H220M10 70V130"/><text class="tick" x="12" y="68">mV at the dot</text><circle class="dot" cx="115" cy="38" r="3"/>`;
+      const d = x < 0 ? -1 : (x - 115) / (my ? 4 : 1.5) * -1; const pts = []; for (let t = 0; t <= 40; t++) pts.push(`${10 + t * 5},${(110 - V(t - 8) * 0.25).toFixed(1)}`);
+      s += `<polyline class="curve alt" points="${pts.join(" ")}" style="opacity:.35"/><circle class="dot" cx="${10 + (x < 0 ? 0 : Math.max(0, Math.min(40, 8 - d))) * 5}" cy="${(110 - V(x < 0 ? -1 : -d) * 0.25).toFixed(1)}" r="4"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Axon with an impulse and a voltage graph">${s}</svg>`;
+      const v = x < 0 ? -70 : V(-d); $(".out", el).innerHTML = `At the marked point: <b>${Math.round(v)} mV</b><br>${v <= -75 ? "Hyperpolarised: K⁺ still leaving." : v > -60 && d > -6 && -d < 6 ? "<b>Depolarisation:</b> Na⁺ channels open, Na⁺ rushes in." : v > -60 ? "<b>Repolarisation:</b> K⁺ channels open, K⁺ flows out." : "Resting potential: −70 mV (inside negative). The Na⁺/K⁺ pump keeps it."}<br><small class="muted">${my ? "With myelin the impulse jumps from node to node (saltatory conduction): much faster." : "Without myelin the impulse moves along every part of the membrane: slower."}</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const my = $('[data-v=my]', el).checked, s0 = simNow(el); const step = n => { x = Math.min(220, (n - s0) / (my ? 8 : 24)); draw(); if (x < 220) raf = simRAF(el, step); else { x = -1; draw(); } }; raf = simRAF(el, step); });
+    $('[data-v=my]', el).addEventListener("change", draw); draw();
+  },
+  bioblood(el) {
+    const P = [["Vena cava", "Oxygen-poor blood returns from the body.", 40, 20, "b"], ["Right atrium", "Collects it; the SA node (pacemaker) is here.", 80, 50, "b"], ["Right ventricle", "Pumps it through a valve ...", 80, 100, "b"], ["Pulmonary artery", "... to the lungs (the only artery with oxygen-poor blood).", 60, 140, "b"], ["Lungs (alveoli)", "CO₂ out, O₂ in by diffusion.", 115, 160, "r"], ["Pulmonary vein", "Oxygen-rich blood back to the heart.", 170, 140, "r"], ["Left atrium", "Collects it.", 150, 50, "r"], ["Left ventricle", "Thickest wall: pumps hard ...", 150, 100, "r"], ["Aorta", "... to the whole body. Capillaries exchange with cells, then veins return.", 190, 20, "r"]];
+    el.innerHTML = `<span class="ex-t">Follow one blood cell through the heart</span><div class="btns"><button type="button" class="play">▶ Pump</button><button type="button" data-k="n">Step ▶</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let k = 0, f = 1, raf = 0;
+    const draw = () => { let s = `<rect class="solid" x="60" y="34" width="40" height="34" rx="8"/><rect class="solid" x="130" y="34" width="40" height="34" rx="8"/><rect class="obj" x="60" y="74" width="40" height="50" rx="10" style="fill:#3b82f6;fill-opacity:.25"/><rect class="obj" x="130" y="74" width="40" height="50" rx="10" style="fill:#ef4444;fill-opacity:.25;stroke-width:3"/><path class="wire" d="M115 34V124"/><ellipse class="obj" cx="115" cy="160" rx="55" ry="10" style="fill:#f9a8d4;fill-opacity:.4"/><path class="thin" d="M40 6V40H60M80 124V140H60V160M170 160V140H150V124M170 34V6"/>`;
+      const a = P[k], b = P[(k + 1) % P.length], x = a[2] + (b[2] - a[2]) * f, y = a[3] + (b[3] - a[3]) * f;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" style="fill:${(f > 0.5 ? b : a)[4] === "r" ? "#ef4444" : "#3b82f6"};stroke:var(--s-card);stroke-width:2"/>`;
+      s += `<text class="tick" x="80" y="54" text-anchor="middle">RA</text><text class="tick" x="150" y="54" text-anchor="middle">LA</text><text class="tick" x="80" y="102" text-anchor="middle">RV</text><text class="tick" x="150" y="102" text-anchor="middle">LV</text><text class="tick" x="115" y="178" text-anchor="middle">lungs</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 184" role="img" aria-label="Blood flow through the heart: ${a[0]}">${s}</svg>`;
+      const cur = f > 0.5 ? b : a; $(".out", el).innerHTML = `<b>${cur[0]}</b><br>${cur[1]}<br><small class="muted">Right side = oxygen-poor (to lungs). Left side = oxygen-rich (to body). Two circuits: pulmonary and systemic.</small>`; };
+    const go = () => { simCancel(el, raf); f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 900); draw(); if (f < 1) raf = simRAF(el, step); else { k = (k + 1) % P.length; f = 0; draw(); } }; raf = simRAF(el, step); };
+    $('[data-k=n]', el).addEventListener("click", go);
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); k = 0; const s0 = simNow(el); const step = n => { const t = (n - s0) / 900; k = Math.min(P.length - 1, Math.floor(t)); f = Math.min(1, t - k); if (t >= P.length - 1) { k = P.length - 1; f = 0; } draw(); if (t < P.length - 1) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  bioglucose(el) {
+    el.innerHTML = `<span class="ex-t">Negative feedback: blood glucose</span><div class="btns"><button type="button" data-k="meal">🍞 Eat a meal</button><button type="button" data-k="run">🏃 Exercise / fast</button><label><input type="checkbox" data-v="t1"> Type 1 diabetes (no insulin)</label></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let G = 90, ins = 0, glu = 0, h = Array(60).fill(90), raf = 0, last = 0, note = "Normal range is about 70–110 mg/dL.";
+    const tick = n => { const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; const t1 = $('[data-v=t1]', el).checked;
+      ins = t1 ? 0 : Math.max(0, (G - 95) / 40); glu = Math.max(0, (85 - G) / 30);
+      G += dt * (-ins * 60 + glu * 50 + (90 - G) * 0.05); h.push(G); if (h.length > 60) h.shift(); draw(); raf = simRAF(el, tick); };
+    const draw = () => { const pts = h.map((v, i) => `${10 + i * 3.5},${(120 - (Math.min(250, v) - 40) * 0.5).toFixed(1)}`).join(" ");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Blood glucose graph"><rect class="shade" x="10" y="${120 - 70 * 0.5}" width="210" height="${40 * 0.5 * 1}" /><path class="axis" d="M10 120H222M10 10V120"/><polyline class="curve" points="${pts}"/><text class="tick" x="14" y="16">glucose</text><text class="tick" x="218" y="134" text-anchor="end">time</text><rect x="160" y="16" width="${Math.min(50, ins * 40)}" height="8" style="fill:#3b82f6"/><text class="tick" x="158" y="24" text-anchor="end">insulin</text><rect x="160" y="30" width="${Math.min(50, glu * 40)}" height="8" style="fill:#f59e0b"/><text class="tick" x="158" y="38" text-anchor="end">glucagon</text></svg>`;
+      $(".out", el).innerHTML = `Blood glucose: <b>${Math.round(G)} mg/dL</b><br>${note}<br><small class="muted">High glucose → pancreas β-cells release insulin → cells take up glucose, liver stores glycogen. Low glucose → α-cells release glucagon → liver breaks glycogen down. Each hormone reverses the change: negative feedback.</small>`; };
+    $('[data-k=meal]', el).addEventListener("click", () => { G += 70; note = $('[data-v=t1]', el).checked ? "No insulin: glucose stays high (hyperglycaemia)." : "Glucose rises → insulin brings it back down."; });
+    $('[data-k=run]', el).addEventListener("click", () => { G -= 35; note = "Glucose falls → glucagon brings it back up."; });
+    raf = simRAF(el, tick);
+  },
+  biocycle(el) {
+    const FSH = d => 10 + 8 * Math.exp(-((d - 3) ** 2) / 18) + 10 * Math.exp(-((d - 14) ** 2) / 2), LH = d => 8 + 50 * Math.exp(-((d - 14) ** 2) / 1.5), E = d => 10 + 35 * Math.exp(-((d - 12.5) ** 2) / 6) + 15 * Math.exp(-((d - 21) ** 2) / 12), Pg = d => 4 + 40 * Math.exp(-((d - 21) ** 2) / 14);
+    el.innerHTML = `<span class="ex-t">The 28-day menstrual cycle</span><label>Day <input type="range" min="1" max="28" value="1" data-v="d" aria-label="Day of cycle"></label><div class="btns"><button type="button" class="play">▶ Run the month</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let raf = 0;
+    const draw = () => { const d = +$('[data-v=d]', el).value, X = t => 14 + (t - 1) * 7.5, line = (fn, c) => `<polyline points="${Array.from({ length: 28 }, (_, i) => `${X(i + 1)},${(100 - fn(i + 1)).toFixed(1)}`).join(" ")}" style="fill:none;stroke:${c};stroke-width:2"/>`;
+      const lin = d <= 5 ? 6 : d <= 14 ? 6 + (d - 5) * 1.5 : 20; let s = `<path class="axis" d="M12 100H220"/>${line(FSH, "#8b5cf6")}${line(LH, "#ef4444")}${line(E, "#f59e0b")}${line(Pg, "#059669")}<path class="probe" d="M${X(d)} 30V130"/>`;
+      s += `<rect x="14" y="${130 - (d <= 5 ? 6 : 0)}" width="${X(28) - 14}" height="6" style="fill:#f9a8d4"/><rect x="14" y="${124 - lin}" width="${X(28) - 14}" height="${lin}" style="fill:#f9a8d4;fill-opacity:.5"/><text class="tick" x="16" y="142">uterus lining</text>`;
+      s += `<text class="tick" x="150" y="14" style="fill:#8b5cf6">FSH</text><text class="tick" x="178" y="14" style="fill:#ef4444">LH</text><text class="tick" x="150" y="26" style="fill:#f59e0b">oestrogen</text><text class="tick" x="196" y="14" style="fill:#059669">prog.</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 146" role="img" aria-label="Hormone levels and uterine lining on day ${d}">${s}</svg>`;
+      const ph = d <= 5 ? "<b>Menstruation:</b> progesterone is low, so the lining breaks down." : d < 13 ? "<b>Follicular phase:</b> FSH grows a follicle; it releases oestrogen, which rebuilds the lining." : d <= 15 ? "<b>Ovulation (about day 14):</b> an LH surge releases the egg." : "<b>Luteal phase:</b> the corpus luteum makes progesterone, keeping the lining thick. No pregnancy → it breaks down and progesterone falls.";
+      $(".out", el).innerHTML = `Day <b>${d}</b><br>${ph}`; };
+    $('[data-v=d]', el).addEventListener("input", () => { simCancel(el, raf); draw(); });
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { const d = Math.min(28, 1 + Math.floor((n - s0) / 300)); $('[data-v=d]', el).value = d; draw(); if (d < 28) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  bioimmune(el) {
+    el.innerHTML = `<span class="ex-t">Primary and secondary immune response</span><div class="btns"><button type="button" class="play">▶ First exposure, then second exposure</button><button type="button" data-k="v" aria-pressed="false">Vaccinated first</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let t = 0, raf = 0, vac = false;
+    const A = d => { const p = vac ? 15 * Math.max(0, d) ** 2 * Math.exp(-Math.max(0, d) / 3) / 2.5 : 15 * Math.max(0, d - 4) ** 2 * Math.exp(-Math.max(0, d - 4) / 3) / 2.5; const s = d > 30 ? 90 * (1 - Math.exp(-(d - 31) / 1.5)) * Math.exp(-Math.max(0, d - 38) / 12) : 0; return Math.min(100, p + (d > 30 ? s : 0)); };
+    const draw = () => { const pts = []; for (let d = 0; d <= t; d += 0.5) pts.push(`${(12 + d * 3.6).toFixed(1)},${(120 - A(d)).toFixed(1)}`);
+      let s = `<path class="axis" d="M12 120H222M12 10V120"/><text class="tick" x="14" y="12">antibody level</text><text class="tick" x="220" y="134" text-anchor="end">days</text><path class="probe" d="M12 112v12"/><text class="tick" x="14" y="134">${vac ? "vaccine" : "1st"}</text><path class="probe" d="M${12 + 30 * 3.6} 112v12"/><text class="tick" x="${12 + 30 * 3.6}" y="134" text-anchor="middle">${vac ? "real virus" : "2nd"}</text>`;
+      if (pts.length > 1) s += `<polyline class="curve" points="${pts.join(" ")}"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="Antibody levels after first and second exposure">${s}</svg>`;
+      $(".out", el).innerHTML = `Day <b>${Math.round(t)}</b><br>${t < 30 ? `<b>Primary response:</b> slow (lag of about ${vac ? "a week" : "1–2 weeks"}) and small. B cells are selected, plasma cells make antibodies, and <b>memory cells</b> are left behind.${vac ? " The vaccine antigen is harmless, so you do not get ill." : " You may be ill during the lag."}` : `<b>Secondary response:</b> memory cells react at once: faster, bigger and longer-lasting. The pathogen is usually destroyed before you feel ill.`}`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); t = 0; const s0 = simNow(el); const step = n => { t = Math.min(58, (n - s0) / 110); draw(); if (t < 58) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=v]', el).addEventListener("click", e => { vac = !vac; e.currentTarget.setAttribute("aria-pressed", vac); draw(); }); draw();
+  },
+
+  biomitosis(el) {
+    const S = [["Interphase", "The cell grows and copies its DNA (S phase). Chromosomes are long and thin."], ["Prophase", "Chromosomes condense into X shapes (two sister chromatids). The nuclear envelope breaks down; spindle forms."], ["Metaphase", "Chromosomes line up across the middle (metaphase plate), attached to spindle fibres at the centromere."], ["Anaphase", "Sister chromatids separate and are pulled to opposite poles."], ["Telophase + cytokinesis", "Nuclear envelopes re-form; the cytoplasm divides (cleavage furrow in animals, cell plate in plants)."]];
+    el.innerHTML = `<span class="ex-t">Mitosis step by step (2n = 4)</span><div class="btns"><button type="button" class="play">▶ Play</button><button type="button" data-k="n">Step ▶</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let k = 0, f = 1, raf = 0;
+    const C = ["#059669", "#2563eb"], X = (x, y, c, sep = 0) => `<path d="M${x - 5 - sep} ${y - 8}l10 16M${x + 5 + sep} ${y - 8}l-10 16" style="stroke:${c};stroke-width:3.5;stroke-linecap:round;fill:none"/>`;
+    const draw = () => { let s = ""; const pinch = k === 4 ? 30 * f : 0;
+      s += k === 4 ? `<path class="obj" d="M20 70q0-55 95-55q95 0 95 55q0 55-95 55q-95 0-95-55z" style="fill-opacity:.08"/><path class="wire" d="M115 ${15 + pinch}V${125 - pinch}" style="stroke-dasharray:4 3"/>` : `<ellipse class="obj" cx="115" cy="70" rx="95" ry="55" style="fill-opacity:.08"/>`;
+      if (k === 0) s += `<circle class="solid" cx="115" cy="70" r="34"/>` + [0, 1, 2, 3].map(i => `<path d="M${95 + i * 12} 50q8 20 -4 40" style="stroke:${C[i % 2]};stroke-width:2;fill:none"/>`).join("");
+      if (k === 1) s += `<circle cx="115" cy="70" r="34" style="fill:none;stroke:var(--s-soft);stroke-dasharray:4 4;opacity:${1 - f}"/>` + [[90, 55], [135, 55], [95, 88], [138, 86]].map(([x, y], i) => X(x, y, C[i % 2])).join("");
+      if (k >= 2 && k <= 3) { s += `<path class="thin" d="M24 70L${115} 40M24 70L115 100M206 70L115 40M206 70L115 100"/>`; [40, 60, 80, 100].forEach((y, i) => { const sep = k === 3 ? 60 * f : 0; s += k === 2 ? X(115, y, C[i % 2]) : `<path d="M${115 - sep} ${y}l-6 -8m6 8l-6 8" style="stroke:${C[i % 2]};stroke-width:3.5;fill:none"/><path d="M${115 + sep} ${y}l6 -8m-6 8l6 8" style="stroke:${C[i % 2]};stroke-width:3.5;fill:none"/>`; }); }
+      if (k === 4) [62, 168].forEach(cx => { s += `<circle class="solid" cx="${cx}" cy="70" r="28"/>`; [0, 1, 2, 3].forEach(i => { s += `<path d="M${cx - 12 + i * 8} 56l3 28" style="stroke:${C[i % 2]};stroke-width:3;fill:none"/>`; }); });
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 140" role="img" aria-label="${S[k][0]}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${S[k][0]}</b><br>${S[k][1]}<br><small class="muted">Memory: IPMAT. Result: two identical cells, each 2n = 4.</small>`; };
+    const go = j => { simCancel(el, raf); k = j; f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 1100); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); };
+    $('[data-k=n]', el).addEventListener("click", () => go((k + 1) % 5));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { const t = (n - s0) / 1500; k = Math.min(4, Math.floor(t)); f = Math.min(1, t - k); draw(); if (t < 5) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
+  biopunnett(el) {
+    const G = ["TT", "Tt", "tt"], opt = s => G.map(g => `<option${g === s ? " selected" : ""}>${g}</option>`).join("");
+    el.innerHTML = `<span class="ex-t">Punnett square: T = tall (dominant), t = short</span><label>Parent 1 <select data-v="a" aria-label="Parent 1 genotype">${opt("Tt")}</select></label><label>Parent 2 <select data-v="b" aria-label="Parent 2 genotype">${opt("Tt")}</select></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = $('[data-v=a]', el).value, b = $('[data-v=b]', el).value, cells = []; let s = "";
+      [...b].forEach((x, i) => s += `<text class="lab big" x="${96 + i * 60}" y="22" text-anchor="middle">${x}</text>`); [...a].forEach((y, j) => s += `<text class="lab big" x="40" y="${62 + j * 50}" text-anchor="middle">${y}</text>`);
+      [...a].forEach((y, j) => [...b].forEach((x, i) => { const g = [y, x].sort().join(""), dom = g.includes("T"); cells.push(g); s += `<rect class="${dom ? "obj" : "solid"}" x="${66 + i * 60}" y="${32 + j * 50}" width="60" height="50"/><text class="lab big" x="${96 + i * 60}" y="${62 + j * 50}" text-anchor="middle">${g}</text>`; }));
+      const c = g => cells.filter(x => x === g).length, tall = cells.filter(x => x.includes("T")).length;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 200 136" role="img" aria-label="Punnett square for ${a} by ${b}">${s}</svg>`;
+      $(".out", el).innerHTML = `Genotypes: <b>TT ${c("TT")} : Tt ${c("Tt")} : tt ${c("tt")}</b> (out of 4)<br>Phenotypes: <b>${tall} tall : ${4 - tall} short</b><br>Chance of a short plant: <b>${4 - tall}/4</b><br><small class="muted">Each parent gives one allele per gamete (law of segregation). ${a === "tt" || b === "tt" ? "Crossing with tt is a test cross: it reveals the other parent's genotype." : ""}</small>`; };
+    $$("select", el).forEach(x => x.addEventListener("change", draw)); draw();
+  },
+  biocross(el) {
+    const M = { blood: { name: "ABO blood groups (codominance)", p: ["IᴬIᴬ", "Iᴬi", "IᴮIᴮ", "Iᴮi", "IᴬIᴮ", "ii"], split: g => g === "ii" ? ["i", "i"] : g.match(/I[ᴬᴮ]|i/g), ph: g => g.includes("ᴬ") && g.includes("ᴮ") ? "AB" : g.includes("ᴬ") ? "A" : g.includes("ᴮ") ? "B" : "O", def: ["Iᴬi", "Iᴮi"] },
+      x: { name: "Haemophilia (X-linked recessive)", p: ["XᴴXᴴ", "XᴴXʰ", "XʰXʰ", "XᴴY", "XʰY"], split: g => g.match(/X[ᴴʰ]|Y/g), ph: g => { const m = g.includes("Y"), h = (g.match(/Xʰ/g) || []).length; return m ? (h ? "affected son" : "healthy son") : h === 2 ? "affected daughter" : h ? "carrier daughter" : "healthy daughter"; }, def: ["XᴴXʰ", "XᴴY"] } };
+    el.innerHTML = `<span class="ex-t">Crosses beyond Mendel</span><div class="btns"><button type="button" data-m="blood" aria-pressed="true">Blood groups</button><button type="button" data-m="x" aria-pressed="false">Sex-linked</button></div><label>Mother <select data-v="a" aria-label="Mother genotype"></select></label><label>Father <select data-v="b" aria-label="Father genotype"></select></label><p class="out"></p>`;
+    let cur = "blood";
+    const fill = () => { const m = M[cur], fem = cur === "x" ? m.p.filter(g => !g.includes("Y")) : m.p, mal = cur === "x" ? m.p.filter(g => g.includes("Y")) : m.p;
+      $('[data-v=a]', el).innerHTML = fem.map(g => `<option${g === m.def[0] ? " selected" : ""}>${g}</option>`).join(""); $('[data-v=b]', el).innerHTML = mal.map(g => `<option${g === m.def[1] ? " selected" : ""}>${g}</option>`).join(""); draw(); };
+    const draw = () => { const m = M[cur], A = m.split($('[data-v=a]', el).value), B = m.split($('[data-v=b]', el).value), out = {};
+      A.forEach(x => B.forEach(y => { const g = cur === "x" ? (y === "Y" ? x + "Y" : [x, y].sort((p, q) => p === "Xᴴ" ? -1 : 1).join("")) : [x, y].sort((p, q) => (p === "i") - (q === "i") || p.localeCompare(q)).join(""), k = m.ph(g); out[k] = out[k] || []; out[k].push(g); }));
+      $(".out", el).innerHTML = `<b>${m.name}</b><br>` + Object.entries(out).map(([k, v]) => `${k}: <b>${v.length}/4</b> <small class="muted">(${[...new Set(v)].join(", ")})</small>`).join("<br>") + `<br><small class="muted">${cur === "x" ? "Sons get their only X from their mother, so a carrier mother passes haemophilia to half her sons." : "Iᴬ and Iᴮ are codominant; i is recessive. Group O is ii."}</small>`; };
+    $$("[data-m]", el).forEach(b => b.addEventListener("click", () => { cur = b.dataset.m; $$("[data-m]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); fill(); }));
+    $$("select", el).forEach(x => x.addEventListener("change", draw)); fill();
+  },
+  biotranslate(el) {
+    const T = { AUG: "Met", UUU: "Phe", UUC: "Phe", GGA: "Gly", GGC: "Gly", GAA: "Glu", GAG: "Glu", GUA: "Val", GUG: "Val", CAU: "His", CUC: "Leu", CCU: "Pro", ACU: "Thr", UGG: "Trp", AAA: "Lys", UAA: "STOP", UAG: "STOP", UGA: "STOP", GCU: "Ala", UCC: "Ser", CAC: "His", ACC: "Thr", CCG: "Pro", UUG: "Leu", AGG: "Arg", GAC: "Asp", UGC: "Cys", GCC: "Ala", CUU: "Leu", UCU: "Ser", AUC: "Ile", GAU: "Asp" };
+    const BASE = "TACCTCCTTAAAACT", pair = { A: "U", T: "A", G: "C", C: "G" };
+    el.innerHTML = `<span class="ex-t">DNA → mRNA → protein</span><div class="btns"><button type="button" data-k="o">Original gene</button><button type="button" data-k="s">Change base 5</button><button type="button" data-k="d">Delete base 8</button><button type="button" class="play">▶ Translate</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let dna = BASE, f = 1, raf = 0, label = "Original gene";
+    const draw = () => { const m = [...dna].map(b => pair[b]).join(""), cod = m.match(/.{1,3}/g) || [], aa = []; for (const c of cod) { if (c.length < 3) break; const a = T[c] || "?"; aa.push(a); if (a === "STOP") break; }
+      const shown = Math.ceil(aa.length * f); let s = `<text class="tick" x="4" y="22">DNA</text><text class="tick" x="4" y="52">mRNA</text><text class="tick" x="4" y="92">protein</text>`;
+      [...dna].forEach((b, i) => { s += `<text class="lab" x="${44 + i * 12}" y="22" text-anchor="middle">${b}</text><text class="lab" x="${44 + i * 12}" y="52" text-anchor="middle" style="fill:var(--subj)">${pair[b]}</text>`; });
+      cod.forEach((c, i) => { if (c.length === 3) s += `<rect class="thin" x="${38 + i * 36}" y="38" width="35" height="20" rx="4"/>`; });
+      aa.slice(0, shown).forEach((a, i) => { s += `<circle class="${a === "STOP" ? "solid" : "obj"}" cx="${56 + i * 36}" cy="88" r="15"/><text class="tick" x="${56 + i * 36}" y="92" text-anchor="middle">${a}</text>`; if (i) s += `<path class="wire" d="M${56 + i * 36 - 21} 88h6"/>`; });
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 112" role="img" aria-label="Transcription and translation of a short gene">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${label}</b><br>mRNA codons: ${cod.filter(c => c.length === 3).join(" ")}<br>Protein: <b>${aa.join(" – ")}</b><br><small class="muted">Transcription (nucleus): DNA template → mRNA, with U instead of T. Translation (ribosome): each codon is read by a tRNA anticodon and adds one amino acid, from AUG (start) to a stop codon.</small>`; };
+    const set = (d, l) => { simCancel(el, raf); dna = d; label = l; f = 1; draw(); };
+    $('[data-k=o]', el).addEventListener("click", () => set(BASE, "Original gene"));
+    $('[data-k=s]', el).addEventListener("click", () => set(BASE.slice(0, 4) + "A" + BASE.slice(5), "Substitution: one codon changes (GAG → GUG), so one amino acid changes: Glu → Val, as in sickle-cell haemoglobin."));
+    $('[data-k=d]', el).addEventListener("click", () => set(BASE.slice(0, 7) + BASE.slice(8), "Deletion: every codon after it shifts (frameshift), so the rest of the protein changes."));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); f = 0; const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 2500); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); }); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) { f(el); if (/simRAF/.test(f.toString())) simBar(el); } });
 })();
