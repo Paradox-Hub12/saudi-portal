@@ -324,6 +324,14 @@ const EX = {
       $(".out", el).innerHTML = bad ? `θ = ${deg}°: undefined here (cos θ = 0)` : `θ = ${deg}°<br>Left side: <b>${neg(+L.toFixed(4))}</b><br>Right side: <b>${neg(+R.toFixed(4))}</b><br><span class="${ok ? "g" : "b"}">${ok ? "Equal" : "Not equal, so this is not an identity"}</span><br><small class="muted">An identity must hold at every angle. One failure is enough to reject it.</small>`; };
     $$("input,select", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  trigeq(el) {
+    el.innerHTML = `<span class="ex-t">Explore sin x = k for 0° ≤ x &lt; 360°</span><label>k = <input type="range" min="-1.2" max="1.2" step="0.1" value="0.5" aria-label="Value of k"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const k = Math.round(+r.value * 10) / 10, sol = [];
+      if (Math.abs(k) <= 1) { const a = Math.asin(k) * 180 / Math.PI; [a, 180 - a].forEach(v => { v = ((Math.round(v * 10) / 10) + 360) % 360; if (!sol.includes(v)) sol.push(v); }); sol.sort((p, q) => p - q); }
+      $(".pic", el).innerHTML = plane(-0.3, 6.6, -1.5, 1.5, 250, P => ({ under: P.fn(Math.sin, 0, 2 * Math.PI) + P.poly([[0, k], [2 * Math.PI, k]], "probe", true), over: sol.map(v => P.dot(v * Math.PI / 180, k)).join("") }), "Sine curve and a horizontal line", 150);
+      $(".out", el).innerHTML = `sin x = ${neg(k)}<br>${sol.length ? `Solutions: <b>${sol.map(v => neg(v) + "°").join(", ")}</b>` : '<span class="b">No solution: |k| &gt; 1</span>'}<br><small class="muted">${sol.length === 1 ? "The line just touches the top or bottom of the wave." : sol.length ? "Two crossings per turn." : "The line misses the wave."}</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
