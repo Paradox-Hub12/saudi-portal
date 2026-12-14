@@ -578,6 +578,18 @@ const EX = {
       $(".out", el).innerHTML = `y = ${neg(a)}/(${hs})${ks}<br>Vertical asymptote <b>x = ${neg(h)}</b><br>Horizontal asymptote <b>y = ${neg(k)}</b><br>Domain: all x except ${neg(h)}<br>Range: all y except ${neg(k)}<br><small class="muted">${a < 0 ? "a &lt; 0: branches in the other two corners." : "a &gt; 0: branches top-right and bottom-left."}</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  seqplot(el) {
+    el.innerHTML = `<span class="ex-t">Arithmetic or geometric?</span><div class="cells" role="group" aria-label="Type"><button type="button" data-k="a" aria-pressed="true">Arithmetic</button><button type="button" data-k="g" aria-pressed="false">Geometric</button></div><label>first term = <input type="range" min="1" max="8" step="1" value="2" data-v="a" aria-label="First term"></label><label>d or r = <input type="range" min="-3" max="3" step="0.5" value="1.5" data-v="d" aria-label="Common difference or ratio"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let k = "a";
+    const draw = () => { const a = +$('[data-v=a]', el).value, d = +$('[data-v=d]', el).value, f = v => neg(+v.toFixed(3));
+      const t = Array.from({ length: 8 }, (_, i) => k === "a" ? a + i * d : a * d ** i), S = t.reduce((s, v) => s + v, 0);
+      const lo = Math.min(0, ...t), hi = Math.max(1, ...t), pad = (hi - lo) * 0.1 + 0.5;
+      $(".pic", el).innerHTML = plane(0, 9, lo - pad, hi + pad, 250, P => ({ under: "", over: t.map((v, i) => P.dot(i + 1, v)).join("") }), "Dot plot of the first 8 terms", 200);
+      const inf = k === "g" && Math.abs(d) < 1 ? `<br>Infinite sum = a/(1 − r) = <b>${f(a / (1 - d))}</b>` : k === "g" ? `<br><small class="muted">|r| ≥ 1: the infinite series has no sum.</small>` : "";
+      $(".out", el).innerHTML = `${t.slice(0, 5).map(f).join(", ")}, …<br>${k === "a" ? `aₙ = ${a} + (n − 1)(${f(d)})` : `aₙ = ${a} · (${f(d)})ⁿ⁻¹`}<br>Sum of 8 terms = <b>${f(S)}</b>${inf}<br><small class="muted">${k === "a" ? "Arithmetic dots lie on a straight line." : "Geometric dots curve, or flip sign if r &lt; 0."}</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); k = b.dataset.k; draw(); }));
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
