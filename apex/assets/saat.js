@@ -170,6 +170,23 @@ function plane(x0, x1, y0, y1, w, body, alt, h) {
 }
 const neg = v => String(v).replace("-", "−");
 const fl = v => Math.floor(v + 1e-9);
+// Simulation clock (2026-12-14, ParadoX: "wherever there is play or launch, add pause and slow mo").
+// Animated explorers use simRAF/simNow/simCancel instead of requestAnimationFrame/performance.now, so one
+// Pause button and a 1x / 1/2x / 1/4x speed switch (simBar) control every animation in that explorer.
+const simClock = el => el._sim || (el._sim = { v: 0, last: 0, speed: 1, paused: false });
+const simNow = el => simClock(el).v;
+const simTick = (el, real) => { const c = simClock(el); if (c.last && !c.paused) c.v += (real - c.last) * c.speed; c.last = real; };
+const simRAF = (el, cb) => { const tok = { dead: false }; const go = real => { if (tok.dead) return; simTick(el, real); const c = simClock(el); if (c.paused) { requestAnimationFrame(go); return; } cb(c.v); }; requestAnimationFrame(go); return tok; };
+const simCancel = (el, tok) => { if (tok && typeof tok === "object") tok.dead = true; };
+const simSpeed = el => { const c = simClock(el); return c.paused ? 0 : c.speed; };
+const simBar = el => {
+  const c = simClock(el), bar = document.createElement("div"); bar.className = "simbar btns";
+  bar.innerHTML = `<button type="button" class="sim-p" aria-pressed="false">❚❚ Pause</button><span class="sim-l">Speed</span>` + [[1, "1×"], [0.5, "½× slow"], [0.25, "¼× slow"]].map(([s, l]) => `<button type="button" class="sim-s" data-s="${s}" aria-pressed="${s === 1}">${l}</button>`).join("");
+  const keep = () => simTick(el, performance.now());
+  $(".sim-p", bar).addEventListener("click", e => { keep(); c.paused = !c.paused; e.currentTarget.setAttribute("aria-pressed", c.paused); e.currentTarget.textContent = c.paused ? "▶ Resume" : "❚❚ Pause"; });
+  $$(".sim-s", bar).forEach(b => b.addEventListener("click", () => { keep(); c.speed = +b.dataset.s; $$(".sim-s", bar).forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  const row = el.querySelector(".btns"); if (row) row.after(bar); else el.appendChild(bar);
+};
 const EX = {
   floor(el) {
     el.innerHTML = `<span class="ex-t">Explore</span><label>x = <input type="range" min="-3" max="2.9" step="0.1" value="-1.4" aria-label="Value of x"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
@@ -691,8 +708,8 @@ const EX = {
       const g = plane(-0.5, 10.5, -7, 7, 260, P => ({ under: P.fn(x => d(x) / 10, 0, t, 60) + P.poly([[t, -7], [t, 7]], "probe", true), over: P.dot(t, dt / 10) + `<text class="tick" x="${P.X(10.4)}" y="${P.Y(0) - 5}" text-anchor="end">t (s)</text><text class="tick" x="${P.X(0) + 4}" y="${P.Y(6.6)}">d (×10 m)</text>` }), "Position–time graph of the car", 200);
       $(".pic", el).innerHTML = track + g;
       $(".out", el).innerHTML = `t = ${t.toFixed(1)} s · d = <b>${neg(+dt.toFixed(1))} m</b><br>Slope of the graph = velocity = <b>${neg(v)} m/s</b><br>${v === 0 ? "Flat line: at rest." : v > 0 ? "Rising line: moving in the + direction." : "Falling line: moving in the − direction."}<br><small class="muted">The dots above the track are a motion diagram: one dot per second. Equal gaps mean constant velocity.</small>`; };
-    $(".play", el).addEventListener("click", () => { cancelAnimationFrame(raf); const s = performance.now(); const step = n => { t = Math.min(10, (n - s) / 500); draw(); if (t < 10) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
-    $$("input", el).forEach(i => i.addEventListener("input", () => { cancelAnimationFrame(raf); t = 10; draw(); })); draw();
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s = simNow(el); const step = n => { t = Math.min(10, (n - s) / 500); draw(); if (t < 10) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $$("input", el).forEach(i => i.addEventListener("input", () => { simCancel(el, raf); t = 10; draw(); })); draw();
   },
   phyaccel(el) {
     el.innerHTML = `<span class="ex-t">Set v₀ and a, then play: area = displacement, slope = acceleration</span><label>v₀ = <input type="range" min="-10" max="20" step="1" value="0" data-v="v" aria-label="Starting velocity in m/s"></label><label>a = <input type="range" min="-10" max="10" step="1" value="2" data-v="a" aria-label="Acceleration in m/s squared"></label><div class="btns"><button type="button" class="play">▶ Play 4 s</button><button type="button" class="up">Throw up at 20 m/s (a = −g)</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
@@ -701,10 +718,10 @@ const EX = {
       const g = plane(-0.3, 4.3, -6, 6, 240, P => ({ under: P.fill([[0, 0], ...Array.from({ length: 41 }, (_, i) => [t * i / 40, v(t * i / 40) / S]), [t, 0]]) + P.fn(x => v(x) / S, 0, 4, 40, "curve alt", true) + P.fn(x => v(x) / S, 0, t, 40), over: P.dot(t, v(t) / S) + `<text class="tick" x="${P.X(4.3)}" y="${P.Y(0) - 5}" text-anchor="end">t (s)</text><text class="tick" x="${P.X(0) + 4}" y="${P.Y(5.6)}">v (×5 m/s)</text>` }), "Velocity–time graph with the area under it shaded", 200);
       $(".pic", el).innerHTML = g;
       $(".out", el).innerHTML = `t = ${t.toFixed(1)} s<br>v = v₀ + at = <b>${neg(+v(t).toFixed(1))} m/s</b><br>Δd = v₀t + ½at² = <b>${neg(+d(t).toFixed(1))} m</b> (shaded area; below the axis counts as negative)<br><small class="muted">${a === 0 ? "a = 0: flat line, constant velocity." : v0 !== 0 && Math.sign(a) !== Math.sign(v0) ? "a opposes v₀: the object slows down, stops where the line crosses the axis, then speeds up the other way." : "a and v₀ the same way: speeding up."}</small>`; };
-    const play = () => { cancelAnimationFrame(raf); const s = performance.now(); const step = n => { t = Math.min(4, (n - s) / 800); draw(); if (t < 4) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+    const play = () => { simCancel(el, raf); const s = simNow(el); const step = n => { t = Math.min(4, (n - s) / 800); draw(); if (t < 4) raf = simRAF(el, step); }; raf = simRAF(el, step); };
     $(".play", el).addEventListener("click", play);
     $(".up", el).addEventListener("click", () => { $('[data-v=v]', el).value = 20; $('[data-v=a]', el).value = -10; play(); });
-    $$("input", el).forEach(i => i.addEventListener("input", () => { cancelAnimationFrame(raf); t = 4; draw(); })); draw();
+    $$("input", el).forEach(i => i.addEventListener("input", () => { simCancel(el, raf); t = 4; draw(); })); draw();
   },
   phylift(el) {
     el.innerHTML = `<span class="ex-t">Stand on a scale in a lift</span><label>mass m = <input type="range" min="40" max="100" step="10" value="60" data-v="m" aria-label="Mass in kg"></label><label>lift acceleration a (up +) = <input type="range" min="-10" max="5" step="1" value="0" data-v="a" aria-label="Acceleration of the lift in m/s squared, upward positive"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
@@ -736,8 +753,8 @@ const EX = {
         over: P.dot(x / S, Math.max(0, y) / S) + `<line class="vec v2" x1="${P.X(x / S)}" y1="${P.Y(y / S)}" x2="${P.X(x / S) + vx * 1.2}" y2="${P.Y(y / S)}"/><line class="vec v3" x1="${P.X(x / S)}" y1="${P.Y(y / S)}" x2="${P.X(x / S)}" y2="${P.Y(y / S) - (vy - g * t) * 1.2}"/><text class="tick" x="${P.X(9.8)}" y="${P.Y(0) - 5}" text-anchor="end">x (×9 m)</text>` }), "Trajectory of the ball with its horizontal and vertical velocity arrows", 190);
       $(".pic", el).innerHTML = g2;
       $(".out", el).innerHTML = `vx = <b>${r(vx)} m/s</b> (never changes)<br>vy now = <b>${r(vy - g * t)} m/s</b> (changes by −10 m/s each second)<br>Time in air ${r(T)} s · range <b>${r(R)} m</b> · top height ${r(H)} m<br><small class="muted">At the top vy = 0 but vx stays. From level ground, 45° goes farthest; 30° and 60° tie.</small>`; };
-    $(".play", el).addEventListener("click", () => { cancelAnimationFrame(raf); const s = performance.now(); const step = n => { f = Math.min(1, (n - s) / 2200); draw(); if (f < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
-    $$("input", el).forEach(i => i.addEventListener("input", () => { cancelAnimationFrame(raf); f = 1; draw(); })); draw();
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s = simNow(el); const step = n => { f = Math.min(1, (n - s) / 2200); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $$("input", el).forEach(i => i.addEventListener("input", () => { simCancel(el, raf); f = 1; draw(); })); draw();
   },
   phyorbit(el) {
     el.innerHTML = `<span class="ex-t">Kepler's laws: stretch the orbit and watch the planet</span><label>eccentricity e = <input type="range" min="0" max="0.7" step="0.1" value="0.5" data-v="e" aria-label="Orbit eccentricity"></label><label>orbit size a (AU) = <input type="range" min="1" max="9" step="1" value="1" data-v="a" aria-label="Semi-major axis in astronomical units"></label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Run</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
@@ -748,8 +765,8 @@ const EX = {
       let sw = `M${sx} ${cy}`; for (let k = 0; k <= 12; k++) { let Mk = M - 0.5 * k / 12, Ek = Mk; for (let j = 0; j < 20; j++) Ek = Mk + e * Math.sin(Ek); sw += `L${(cx + A * Math.cos(Ek)).toFixed(1)} ${(cy - B * Math.sin(Ek)).toFixed(1)}`; }
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 260 190" role="img" aria-label="Elliptical orbit with the Sun at one focus and the area swept in a fixed time shaded"><ellipse class="oval" cx="${cx}" cy="${cy}" rx="${A}" ry="${B.toFixed(1)}"/><path class="shade" d="${sw}Z"/><circle class="obj" cx="${sx}" cy="${cy}" r="9"/><text class="lab" x="${sx}" y="${cy + 24}" text-anchor="middle">Sun (focus)</text><circle class="dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6"/></svg>`;
       $(".out", el).innerHTML = `Distance now: <b>${(rr * a).toFixed(2)} AU</b><br>Speed: <b>${(sp / Math.sqrt(a)).toFixed(2)}×</b> Earth's average<br>Period T = a<sup>3/2</sup> = <b>${(a ** 1.5).toFixed(1)} years</b><br><small class="muted">1st law: ellipse, Sun at a focus. 2nd: the shaded slice (same time each moment) always has the same area, so the planet is fastest when close. 3rd: T² ∝ a³.</small>`; };
-    const loop = n => { if (!on) return; const dt = last ? (n - last) / 1000 : 0; last = n; M += dt * 1.2; draw(); raf = requestAnimationFrame(loop); };
-    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = requestAnimationFrame(loop); else cancelAnimationFrame(raf); });
+    const loop = n => { if (!on) return; const dt = last ? (n - last) / 1000 : 0; last = n; M += dt * 1.2; draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
   phytorque(el) {
@@ -772,8 +789,8 @@ const EX = {
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 70" role="img" aria-label="Two carts on a track"><line class="wire" x1="0" y1="56" x2="300" y2="56"/><rect class="obj" x="${(cl(pa) - 10 - ma * 4).toFixed(1)}" y="${46 - ma * 4}" width="${10 + ma * 4}" height="${10 + ma * 4}" rx="3"/><text class="lab" x="${(cl(pa) - 5 - ma * 2).toFixed(1)}" y="${40 - ma * 4}" text-anchor="middle">A</text><rect class="solid" x="${cl(pb).toFixed(1)}" y="${46 - mb * 4}" width="${10 + mb * 4}" height="${10 + mb * 4}" rx="3"/><text class="lab" x="${(cl(pb) + 5 + mb * 2).toFixed(1)}" y="${40 - mb * 4}" text-anchor="middle">B</text></svg>`;
       $(".out", el).innerHTML = `Before: p = ${ma}×${neg(va)} + ${mb}×${neg(vb)} = <b>${neg(P)} kg·m/s</b>, KE = ${r(KE0)} J<br>${closing ? `After: vA = ${neg(r(ua))}, vB = ${neg(r(ub))} m/s<br>p = <b>${neg(r(ma * ua + mb * ub))} kg·m/s</b> (conserved), KE = ${r(KE1)} J ${KE1 < KE0 - 1e-9 ? `<span class="b">(${r(KE0 - KE1)} J lost)</span>` : `<span class="g">(kept)</span>`}` : "These carts never meet: A is not catching B."}<br><small class="muted">Momentum is always conserved. Kinetic energy is kept only in an elastic collision.</small>`; };
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); kind = b.dataset.k; f = 0; draw(); }));
-    $(".play", el).addEventListener("click", () => { cancelAnimationFrame(raf); const s = performance.now(); const step = n => { f = Math.min(1, (n - s) / 2500); draw(); if (f < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
-    $$("input", el).forEach(i => i.addEventListener("input", () => { cancelAnimationFrame(raf); f = 0; draw(); })); draw();
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s = simNow(el); const step = n => { f = Math.min(1, (n - s) / 2500); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $$("input", el).forEach(i => i.addEventListener("input", () => { simCancel(el, raf); f = 0; draw(); })); draw();
   },
   phypulley(el) {
     el.innerHTML = `<span class="ex-t">Lift a 200 N load with pulleys</span><label>supporting ropes = <input type="range" min="1" max="4" step="1" value="2" data-v="n" aria-label="Number of rope segments holding the load"></label><label>efficiency = <input type="range" min="50" max="100" step="10" value="100" data-v="e" aria-label="Efficiency in percent"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
@@ -793,8 +810,8 @@ const EX = {
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 270 170" role="img" aria-label="Skater on a U-shaped track with energy bars for KE, PE and thermal energy"><path class="wire" d="${path}"/><circle class="obj" cx="${(90 + s * 80).toFixed(1)}" cy="${(150 - H * 15 - 8).toFixed(1)}" r="8"/>${bar(KE, "obj", 0, "KE")}${bar(PE, "solid", 1, "PE")}${bar(th, "shade", 2, "heat")}<line class="thin" x1="186" y1="30" x2="256" y2="30"/></svg>`;
       $(".out", el).innerHTML = `Height ${H.toFixed(1)} m<br>PE = mgh = <b>${r(PE)} J</b><br>KE = <b>${r(KE)} J</b> · speed ${Math.sqrt(2 * KE / m).toFixed(1)} m/s<br>Heat ${r(th)} J · total ${r(PE + KE + th)} J<br><small class="muted">The bars always add to the starting energy. Friction turns mechanical energy into heat, so each swing is lower.</small>`; };
     const loop = n => { if (!on) return; const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; const KE = E - m * g * y(s), sp = Math.sqrt(Math.max(0, 2 * KE / m)); let ns = s + dir * (sp + 0.3) * dt * 0.12;
-      if (y(ns) * m * g >= E || Math.abs(ns) > 1) { dir = -dir; const lost = E * +$('[data-v=u]', el).value; E -= lost; th += lost; ns = Math.sign(s || 1) * Math.sqrt(E / (m * g * 8)) * 0.999; } s = ns; draw(); raf = requestAnimationFrame(loop); };
-    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = requestAnimationFrame(loop); else cancelAnimationFrame(raf); });
+      if (y(ns) * m * g >= E || Math.abs(ns) > 1) { dir = -dir; const lost = E * +$('[data-v=u]', el).value; E -= lost; th += lost; ns = Math.sign(s || 1) * Math.sqrt(E / (m * g * 8)) * 0.999; } s = ns; draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
     $$("input", el).forEach(i => i.addEventListener("input", () => { reset(); draw(); })); reset(); draw();
   },
   phyheat(el) {
@@ -826,9 +843,9 @@ const EX = {
       body += `<line class="vec v3" x1="${X(0.2)}" y1="108" x2="${X(0.2 + l)}" y2="108"/><text class="lab" x="${X(0.2 + l / 2)}" y="104" text-anchor="middle">λ = ${l} m</text>`;
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 270 116" role="img" aria-label="${kind === "t" ? "Transverse wave on a rope" : "Longitudinal wave: compressions and rarefactions"}">${body}</svg>`;
       $(".out", el).innerHTML = `v = fλ = ${f} × ${l} = <b>${+v.toFixed(2)} m/s</b><br>Period T = 1/f = <b>${+(1 / f).toFixed(2)} s</b><br><small class="muted">${kind === "t" ? "Transverse: each bit of rope (dots) moves up and down, across the wave's direction." : "Longitudinal: each bit moves back and forth along the wave, making compressions and rarefactions (like sound)."} Particles vibrate in place; the wave carries energy, not matter.</small>`; };
-    const loop = n => { if (!on) return; t += last ? (n - last) / 1000 : 0; last = n; draw(); raf = requestAnimationFrame(loop); };
+    const loop = n => { if (!on) return; t += last ? (n - last) / 1000 : 0; last = n; draw(); raf = simRAF(el, loop); };
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); kind = b.dataset.k; draw(); }));
-    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = requestAnimationFrame(loop); else cancelAnimationFrame(raf); });
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
   phydoppler(el) {
@@ -839,8 +856,8 @@ const EX = {
       const fF = f * v / (v - vs), fB = f * v / (v + vs);
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 280 140" role="img" aria-label="Wavefronts from a moving source bunch up ahead and spread out behind">${rings}<circle class="obj" cx="${sx.toFixed(1)}" cy="70" r="7"/><circle class="dot" cx="268" cy="70" r="5"/><text class="lab" x="262" y="94" text-anchor="end">ahead</text><circle class="dot" cx="10" cy="70" r="5"/><text class="lab" x="6" y="94">behind</text></svg>`;
       $(".out", el).innerHTML = `Ahead: f = 500 × 340 ÷ (340 − ${vs}) = <b>${Math.round(fF)} Hz</b> (higher)<br>Behind: f = 500 × 340 ÷ (340 + ${vs}) = <b>${Math.round(fB)} Hz</b> (lower)<br><small class="muted">The source chases its own waves, squeezing them in front. ${vs >= 300 ? "Near the speed of sound the fronts pile into a shock wave (sonic boom)." : ""}</small>`; };
-    const loop = n => { if (!on) return; t += last ? (n - last) / 1000 : 0; last = n; draw(); raf = requestAnimationFrame(loop); };
-    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = requestAnimationFrame(loop); else cancelAnimationFrame(raf); });
+    const loop = n => { if (!on) return; t += last ? (n - last) / 1000 : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
     $('[data-v=v]', el).addEventListener("input", draw); draw();
   },
   phycolour(el) {
@@ -924,8 +941,8 @@ const EX = {
       let dots = ""; for (let k = 0; k < 16; k++) { const [x, y] = at(k * per / 16 + t * I * 40); dots += `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`; }
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 260 160" role="img" aria-label="Circuit with a battery and a resistor; dots show conventional current"><polyline class="wire" points="30,30 230,30 230,130 30,130 30,30"/><rect class="oval" x="100" y="20" width="60" height="20"/><text class="lab" x="130" y="16" text-anchor="middle">R = ${R} Ω</text><rect class="oval" x="20" y="65" width="20" height="30"/><line class="wire" x1="18" y1="72" x2="42" y2="72"/><line class="wire" x1="24" y1="88" x2="36" y2="88"/><text class="lab" x="48" y="84">${V} V</text>${dots}<circle class="${P > 0 ? "obj" : "oval"}" cx="130" cy="30" r="${(2 + Math.min(14, P / 8)).toFixed(1)}" opacity=".35"/></svg>`;
       $(".out", el).innerHTML = `I = V/R = <b>${r(I)} A</b><br>P = VI = I²R = V²/R = <b>${r(P)} W</b><br>In 1 minute: ${r(I * 60)} C pass, ${r(P * 60)} J turn to heat<br><small class="muted">Dots: conventional current (+ to −). Electrons actually drift the other way. Double V → double I, 4× P.</small>`; };
-    const loop = n => { if (!on) return; t += last ? (n - last) / 1000 : 0; last = n; draw(); raf = requestAnimationFrame(loop); };
-    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Show charge flow"; last = 0; if (on) raf = requestAnimationFrame(loop); else cancelAnimationFrame(raf); });
+    const loop = n => { if (!on) return; t += last ? (n - last) / 1000 : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Pause" : "▶ Show charge flow"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
   phycircuit(el) {
@@ -953,7 +970,7 @@ const EX = {
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 270 190" role="img" aria-label="Curved path of a ${q > 0 ? "positive" : "negative"} charge in a magnetic field">${xs}<path class="ray" d="${d}"/><circle class="obj" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6"/><line class="vec" x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px + vx * 26).toFixed(1)}" y2="${(py + vy * 26).toFixed(1)}"/><line class="vec v2" x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px + fx * 22).toFixed(1)}" y2="${(py + fy * 22).toFixed(1)}"/><text class="lab" x="200" y="186">v · F</text></svg>`;
       $(".out", el).innerHTML = `Radius r = mv/(qB) ∝ v/B = <b>${(v / B).toFixed(2)}</b> units<br>The force (second arrow) is always at 90° to v, so it bends the path into a circle and never changes the speed.<br><small class="muted">${q > 0 ? "Positive" : "Negative"} charge curves ${q > 0 ? "up (anticlockwise)" : "down (clockwise)"}: reversing the charge reverses the force.</small>`; };
     $$("[data-q]", el).forEach(b => b.addEventListener("click", () => { $$("[data-q]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); q = +b.dataset.q; draw(); }));
-    $(".play", el).addEventListener("click", () => { cancelAnimationFrame(raf); const s = performance.now(); const step = n => { f = Math.min(1, (n - s) / 2000); draw(); if (f < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s = simNow(el); const step = n => { f = Math.min(1, (n - s) / 2000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
     $$("input", el).forEach(i => i.addEventListener("input", () => { f = 1; draw(); })); draw();
   },
   phyinduct(el) {
@@ -963,8 +980,8 @@ const EX = {
       let coil = ""; for (let k = 0; k < n; k++) coil += `<ellipse class="wire" cx="${160 + k * 10}" cy="70" rx="5" ry="28"/>`;
       $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 270 170" role="img" aria-label="Bar magnet moving relative to a coil connected to a meter">${coil}<rect class="obj" x="${x}" y="58" width="44" height="24" rx="3"/><text class="lab" x="${x + 36}" y="75" text-anchor="middle">N</text><text class="lab" x="${x + 9}" y="75" text-anchor="middle">S</text><polyline class="wire" points="160,98 160,140 200,140"/><polyline class="wire" points="${160 + (n - 1) * 10},98 ${160 + (n - 1) * 10},120 240,120 240,140 230,140"/><circle class="oval" cx="215" cy="140" r="16"/><line class="vec v2" x1="215" y1="148" x2="${(215 + 14 * Math.sin(ang * Math.PI / 180)).toFixed(1)}" y2="${(148 - 14 * Math.cos(ang * Math.PI / 180)).toFixed(1)}"/></svg>`;
       $(".out", el).innerHTML = vel === 0 ? `Magnet still: no change in flux, <b>no current</b>.` : `Flux ${vel > 0 ? "increasing" : "decreasing"}: EMF ∝ N × rate = <b>${Math.abs(emf).toFixed(1)}</b> (needle ${emf < 0 ? "left" : "right"})<br><small class="muted">Lenz: the coil's induced pole ${vel > 0 ? "facing the magnet is N, pushing it away" : "facing the magnet is S, pulling it back"}. Faster or more turns, bigger EMF.</small>`; };
-    const move = dir => { cancelAnimationFrame(raf); const s = +$('[data-v=s]', el).value; vel = dir * s; const step = () => { x += vel * 0.6; if ((dir > 0 && x >= 140) || (dir < 0 && x <= 30)) { x = Math.max(30, Math.min(140, x)); vel = 0; draw(); return; } draw(); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
-    $(".in", el).addEventListener("click", () => move(1)); $(".out2", el).addEventListener("click", () => move(-1)); $(".hold", el).addEventListener("click", () => { cancelAnimationFrame(raf); vel = 0; draw(); });
+    const move = dir => { simCancel(el, raf); const s = +$('[data-v=s]', el).value; vel = dir * s; const step = () => { x += vel * 0.6 * simSpeed(el); if ((dir > 0 && x >= 140) || (dir < 0 && x <= 30)) { x = Math.max(30, Math.min(140, x)); vel = 0; draw(); return; } draw(); raf = simRAF(el, step); }; raf = simRAF(el, step); };
+    $(".in", el).addEventListener("click", () => move(1)); $(".out2", el).addEventListener("click", () => move(-1)); $(".hold", el).addEventListener("click", () => { simCancel(el, raf); vel = 0; draw(); });
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
   physpectrum(el) {
@@ -1025,5 +1042,5 @@ const EX = {
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
 };
-$$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
+$$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) { f(el); if (/simRAF/.test(f.toString())) simBar(el); } });
 })();

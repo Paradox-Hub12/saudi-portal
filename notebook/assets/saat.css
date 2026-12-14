@@ -213,3 +213,5 @@
 .explore .btns button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--subj);background:var(--s-card);color:var(--subj);font:inherit;font-weight:700;cursor:pointer}
 .explore .btns button[aria-pressed=true]{background:var(--subj);color:#fff}
 @media (prefers-reduced-motion:reduce){.explore .anim{animation:none!important}}
+.explore .simbar{align-items:center}.explore .simbar button{min-height:34px;padding:0 11px;font-size:14px}
+.explore .simbar .sim-l{margin-left:8px;font-size:13px;font-weight:700;opacity:.75}
