@@ -609,6 +609,16 @@ const EX = {
       $(".out", el).innerHTML = `Sum ${s}: <b>${n}</b> of 36 outcomes<br>P = ${n}/36${d > 1 ? ` = <b>${n / d}/${36 / d}</b>` : ""}<br>P(not ${s}) = ${36 - n}/36<br><small class="muted">7 is the most likely sum: 6 ways.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  venn2(el) {
+    el.innerHTML = `<span class="ex-t">Two events: overlap and independence</span><label>P(A) = <input type="range" min="0.1" max="0.8" step="0.05" value="0.5" data-v="a" aria-label="P of A"></label><label>P(B) = <input type="range" min="0.1" max="0.8" step="0.05" value="0.4" data-v="b" aria-label="P of B"></label><label>P(A and B) = <input type="range" min="0" max="0.8" step="0.05" value="0.2" data-v="c" aria-label="P of A and B"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value, b = +$('[data-v=b]', el).value; let c = Math.min(+$('[data-v=c]', el).value, a, b); c = Math.max(c, a + b - 1, 0);
+      const f = v => +v.toFixed(3), ra = Math.sqrt(a) * 2.4, rb = Math.sqrt(b) * 2.4, gap = (ra + rb) * (1 - c / Math.min(a, b) * 0.85);
+      const circ = (cx, r) => Array.from({ length: 73 }, (_, i) => [cx + r * Math.cos(i * Math.PI / 36), r * Math.sin(i * Math.PI / 36)]), xa = -gap / 2, xb = gap / 2;
+      $(".pic", el).innerHTML = plane(-4.6, 4.6, -3, 3, 240, P => ({ under: P.fill([[-4.5, -2.9], [4.5, -2.9], [4.5, 2.9], [-4.5, 2.9]], "shade s2") + P.fill(circ(xa, ra)) + P.poly(circ(xa, ra)) + P.fill(circ(xb, rb)) + P.poly(circ(xb, rb), "curve alt"), over: `<text class="lab" x="${P.X(xa - ra * 0.6).toFixed(1)}" y="${P.Y(0).toFixed(1)}">A</text><text class="lab" x="${P.X(xb + rb * 0.4).toFixed(1)}" y="${P.Y(0).toFixed(1)}">B</text>` }), "Venn diagram of events A and B", 160);
+      const ind = Math.abs(a * b - c) < 1e-9;
+      $(".out", el).innerHTML = `P(A and B) = ${f(c)}<br>P(A or B) = ${f(a)} + ${f(b)} − ${f(c)} = <b>${f(a + b - c)}</b><br>P(A | B) = ${f(c)} ÷ ${f(b)} = <b>${f(c / b)}</b><br>P(A) × P(B) = ${f(a * b)}: <span class="${ind ? "g" : "b"}">${ind ? "independent" : "not independent"}</span>${c === 0 ? "<br><span class=\"g\">No overlap: mutually exclusive</span>" : ""}`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
