@@ -590,6 +590,16 @@ const EX = {
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); k = b.dataset.k; draw(); }));
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  pascal(el) {
+    el.innerHTML = `<span class="ex-t">Expand (a + b)ⁿ with Pascal's triangle</span><label>n = <input type="range" min="1" max="8" step="1" value="4" data-v="n" aria-label="Power n"></label><div class="ex-row"><div class="pic pas"></div><p class="out"></p></div>`;
+    const C = (n, r) => { let v = 1; for (let i = 1; i <= r; i++) v = v * (n - i + 1) / i; return Math.round(v); };
+    const sup = s => String(s).replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]), pw = (v, p) => p === 0 ? "" : p === 1 ? v : v + sup(p);
+    const draw = () => { const n = +$('[data-v=n]', el).value;
+      $(".pic", el).innerHTML = `<div style="text-align:center;line-height:1.9;font-variant-numeric:tabular-nums">` + Array.from({ length: n + 1 }, (_, r) => `<div>${Array.from({ length: r + 1 }, (_, k) => `<span style="display:inline-block;min-width:2.2em;${r === n ? "font-weight:700;color:var(--course-accent-text,inherit)" : "opacity:.7"}">${C(r, k)}</span>`).join("")}</div>`).join("") + `</div>`;
+      const terms = Array.from({ length: n + 1 }, (_, k) => { const c = C(n, k); return `${c === 1 ? "" : c}${pw("a", n - k)}${pw("b", k)}`; });
+      $(".out", el).innerHTML = `(a + b)${sup(n)} =<br><b>${terms.join(" + ")}</b><br><small class="muted">${n + 1} terms. Powers of a go down, powers of b go up, and each term's powers add to ${n}. Coefficients sum to 2${sup(n)} = ${2 ** n}.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
