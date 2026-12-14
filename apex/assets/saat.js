@@ -384,11 +384,12 @@ const EX = {
   },
   parallel(el) {
     el.innerHTML = `<span class="ex-t">Explore: tilt the transversal</span><label>Acute angle = <input type="range" min="20" max="90" step="5" value="50" aria-label="Acute angle"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
-    const r = $("input", el), draw = () => { const a = +r.value, t = a * Math.PI / 180, m = Math.tan(t), x0 = 3.5, x1 = a === 90 ? x0 : x0 + 2 / m, sz = [180 - a, a, a, 180 - a];
-      $(".pic", el).innerHTML = plane(0, 8, -1.2, 3.2, 240, P => ({ under: P.poly([[0, 2], [8, 2]]) + P.poly([[0, 0], [8, 0]]) + (a === 90 ? P.poly([[x0, -1.2], [x0, 3.2]], "curve alt") : P.poly([[x0 - 1.2 / m, -1.2], [x1 + 1.2 / m, 3.2]], "curve alt")), over: [[x1, 2, 1], [x0, 0, 5]].map(([cx, cy, b]) => [[-26, -6], [8, -6], [-26, 16], [8, 16]].map(([dx, dy], k) => `<text class="lab" x="${(P.X(cx) + dx).toFixed(1)}" y="${(P.Y(cy) + dy).toFixed(1)}">${sz[k]}°</text>`).join("")).join("") }), "Parallel lines and a transversal with angle sizes", 140);
+    const r = $("input", el), draw = () => { const a = +r.value, t = a * Math.PI / 180, m = Math.tan(t), x0 = 3.5, x1 = a === 90 ? x0 : x0 + 2 / m, Y0 = 1, Y1 = 3, sz = [180 - a, a, a, 180 - a];
+      $(".pic", el).innerHTML = plane(0.5, 8, 0.2, 4.2, 240, P => ({ under: P.poly([[0, Y1], [8, Y1]]) + P.poly([[0, Y0], [8, Y0]]) + (a === 90 ? P.poly([[x0, 0], [x0, 4.2]], "curve alt") : P.poly([[x0 - 1.2 / m, 0], [x1 + 1.2 / m, 4.2]], "curve alt")), over: [[x1, Y1, 1], [x0, Y0, 5]].map(([cx, cy, b]) => [[-34, -6], [16, -6], [-42, 16], [8, 16]].map(([dx, dy], k) => `<text class="lab" x="${(P.X(cx) + dx).toFixed(1)}" y="${(P.Y(cy) + dy).toFixed(1)}">${sz[k]}°</text>`).join("")).join("") }), "Parallel lines and a transversal with angle sizes", 140);
       $(".out", el).innerHTML = `Acute angles: <b>${a}°</b> (∠2, ∠3, ∠6, ∠7)<br>Obtuse angles: <b>${180 - a}°</b> (∠1, ∠4, ∠5, ∠8)<br><small class="muted">${a === 90 ? "A perpendicular transversal makes all eight angles 90°." : "Equal pairs share a size; mixed pairs add to 180°."}</small>`; };
     r.addEventListener("input", draw); draw();
   },
+
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
