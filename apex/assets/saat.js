@@ -448,6 +448,23 @@ const EX = {
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); k = b.dataset.k; draw(); }));
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  triineq(el) {
+    el.innerHTML = `<span class="ex-t">Can these three sides make a triangle?</span><label>base AB = <input type="range" min="2" max="10" step="1" value="8" data-v="c" aria-label="Side AB"></label><label>AC = <input type="range" min="1" max="10" step="1" value="5" data-v="b" aria-label="Side AC"></label><label>BC = <input type="range" min="1" max="10" step="1" value="4" data-v="a" aria-label="Side BC"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const c = +$('[data-v=c]', el).value, b = +$('[data-v=b]', el).value, a = +$('[data-v=a]', el).value;
+      const ok = a + b > c && a + c > b && b + c > a, A = [0, 0], B = [c, 0];
+      let under, over = P => P.dot(...A, false, "A", -14, 14) + P.dot(...B, false, "B", 6, 14);
+      if (ok) { const x = (b * b - a * a + c * c) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x)), C = [x, y];
+        const ang = s => Math.round(Math.acos(s) * 180 / Math.PI), aA = ang((b * b + c * c - a * a) / (2 * b * c)), aB = ang((a * a + c * c - b * b) / (2 * a * c)), aC = 180 - aA - aB;
+        under = P => P.poly([A, B, C, A]); const o0 = over; over = P => o0(P) + P.dot(...C, false, "C");
+        $(".out", el).innerHTML = `${a} + ${b} = ${a + b} > ${c}, and each other pair also beats the third side.<br><span class="g">Triangle!</span><br>∠A ≈ ${aA}°, ∠B ≈ ${aB}°, ∠C ≈ ${aC}°<br><small class="muted">Longest side faces the largest angle.</small>`; }
+      else { const L = [["AB", c], ["AC", b], ["BC", a]].sort((p, q) => q[1] - p[1]), [n0, v0] = L[0], [n1, v1] = L[1], [n2, v2] = L[2];
+        under = P => P.poly([[0, 1], [v0, 1]]) + P.poly([[0, 3], [v1, 3]], "curve alt") + P.poly([[v1, 3], [v1 + v2, 3]], "probe") + P.poly([[v0, 0.4], [v0, 4]], "probe", true);
+        over = P => `<text class="lab" x="${P.X(0).toFixed(1)}" y="${(P.Y(1) + 18).toFixed(1)}">${n0} = ${v0}</text><text class="lab" x="${P.X(0).toFixed(1)}" y="${(P.Y(3) - 8).toFixed(1)}">${n1} + ${n2} = ${v1 + v2}</text>`;
+        const big = Math.max(a, b, c), rest = a + b + c - big;
+        $(".out", el).innerHTML = `The two shorter sides add to ${rest}, which is ${rest === big ? "equal to" : "less than"} ${big}.<br><span class="b">${rest === big ? "They lie flat: no triangle" : "They cannot meet: no triangle"}</span>`; }
+      $(".pic", el).innerHTML = plane(-1.5, 11, -1, 7, 270, P => ({ under: under(P), over: over(P) }), "Three sides trying to form a triangle"); };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
