@@ -536,6 +536,15 @@ const EX = {
       $(".out", el).innerHTML = `Arc AB = <b>${arc}°</b><br>Central ∠AOB = <b>${arc}°</b><br>Inscribed ∠APB = <b>${arc / 2}°</b><br><small class="muted">Move P: the inscribed angle does not change.</small>${arc === 180 ? "<br><span class=\"g\">Semicircle: the angle is 90°.</span>" : ""}`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  circeq(el) {
+    el.innerHTML = `<span class="ex-t">Build a circle's equation</span><label>centre h = <input type="range" min="-4" max="4" step="1" value="2" data-v="h" aria-label="Centre x"></label><label>centre k = <input type="range" min="-4" max="4" step="1" value="-1" data-v="k" aria-label="Centre y"></label><label>radius r = <input type="range" min="1" max="5" step="1" value="3" data-v="r" aria-label="Radius"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const sg = (v, t) => v === 0 ? `${t}²` : `(${t} ${v > 0 ? "−" : "+"} ${Math.abs(v)})²`, tm = (c, t) => c === 0 ? "" : ` ${c > 0 ? "+" : "−"} ${Math.abs(c)}${t}`;
+    const draw = () => { const h = +$('[data-v=h]', el).value, k = +$('[data-v=k]', el).value, r = +$('[data-v=r]', el).value;
+      const pts = Array.from({ length: 121 }, (_, i) => [h + r * Math.cos(i * Math.PI / 60), k + r * Math.sin(i * Math.PI / 60)]), C = h * h + k * k - r * r;
+      $(".pic", el).innerHTML = plane(-9, 9, -9, 9, 230, P => ({ under: P.poly(pts) + P.poly([[h, k], [h + r, k]], "probe", true), over: P.dot(h, k, false, `(${neg(h)}, ${neg(k)})`) }), "Circle with the chosen centre and radius");
+      $(".out", el).innerHTML = `<b>${sg(h, "x")} + ${sg(k, "y")} = ${r * r}</b><br>Centre (${neg(h)}, ${neg(k)}), radius ${r}<br><small class="muted">Expanded: x² + y²${tm(-2 * h, "x")}${tm(-2 * k, "y")}${tm(C, "")} = 0</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
