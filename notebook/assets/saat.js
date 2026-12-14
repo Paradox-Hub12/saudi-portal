@@ -619,6 +619,16 @@ const EX = {
       $(".out", el).innerHTML = `P(A and B) = ${f(c)}<br>P(A or B) = ${f(a)} + ${f(b)} − ${f(c)} = <b>${f(a + b - c)}</b><br>P(A | B) = ${f(c)} ÷ ${f(b)} = <b>${f(c / b)}</b><br>P(A) × P(B) = ${f(a * b)}: <span class="${ind ? "g" : "b"}">${ind ? "independent" : "not independent"}</span>${c === 0 ? "<br><span class=\"g\">No overlap: mutually exclusive</span>" : ""}`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  demoivre(el) {
+    el.innerHTML = `<span class="ex-t">Powers of z = r(cos θ + i sin θ)</span><label>r = <input type="range" min="0.8" max="1.3" step="0.05" value="1.1" data-v="r" aria-label="Modulus"></label><label>θ = <input type="range" min="10" max="90" step="5" value="30" data-v="t" aria-label="Argument in degrees"></label><label>power n = <input type="range" min="1" max="8" step="1" value="4" data-v="n" aria-label="Power"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const r = +$('[data-v=r]', el).value, t = +$('[data-v=t]', el).value, n = +$('[data-v=n]', el).value, rad = d => d * Math.PI / 180, f = v => neg(+v.toFixed(2));
+      const pts = Array.from({ length: n }, (_, k) => { const m = r ** (k + 1), a = rad(t * (k + 1)); return [m * Math.cos(a), m * Math.sin(a)]; });
+      const L = Math.max(1.3, ...pts.map(p => Math.hypot(...p))) * 1.1, unit = Array.from({ length: 73 }, (_, i) => [Math.cos(i * Math.PI / 36), Math.sin(i * Math.PI / 36)]);
+      $(".pic", el).innerHTML = plane(-L, L, -L, L, 240, P => ({ under: P.poly(unit, "probe", true) + pts.map(p => P.poly([[0, 0], p], "curve alt")).join(""), over: pts.map((p, k) => P.dot(...p, k === n - 1, k === 0 ? "z" : k === n - 1 ? `z${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]}` : "")).join("") }), "Complex plane with z and its powers; dashed unit circle", 240);
+      const ang = ((t * n) % 360 + 360) % 360, m = r ** n, z = pts[n - 1];
+      $(".out", el).innerHTML = `z = ${r}(cos ${t}° + i sin ${t}°)<br>z${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]} = ${f(m)}(cos ${t * n}° + i sin ${t * n}°)<br>≈ <b>${f(z[0])} ${z[1] < 0 ? "−" : "+"} ${f(Math.abs(z[1]))}i</b><br><small class="muted">Multiply the modulus by itself n times, multiply the angle by n${t * n >= 360 ? ` (${t * n}° is ${ang}° after full turns)` : ""}.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
