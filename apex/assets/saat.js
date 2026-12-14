@@ -354,6 +354,12 @@ const EX = {
       $(".out", el).innerHTML = `u + v = ⟨${neg(3 + a)}, ${neg(1 + b)}⟩<br>u · v = 3(${neg(a)}) + 1(${neg(b)}) = <b>${neg(d)}</b><br>${L ? `Angle ≈ <b>${Math.round(th)}°</b> <span class="${d === 0 ? "g" : ""}">${d === 0 ? "· perpendicular" : d > 0 ? "· acute" : "· obtuse"}</span>` : "v is the zero vector"}`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  crossp(el) {
+    el.innerHTML = `<span class="ex-t">Explore u = ⟨1, 2, 0⟩ and v = ⟨a, b, c⟩</span><label>a = <input type="range" min="-3" max="3" step="1" value="0" data-v="a" aria-label="a"></label><label>b = <input type="range" min="-3" max="3" step="1" value="1" data-v="b" aria-label="b"></label><label>c = <input type="range" min="-3" max="3" step="1" value="3" data-v="c" aria-label="c"></label><div class="ex-row"><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value, b = +$('[data-v=b]', el).value, c = +$('[data-v=c]', el).value, x = 2 * c - 0 * b, y = -(1 * c - 0 * a), z = 1 * b - 2 * a, area = Math.hypot(x, y, z), d = a + 2 * b;
+      $(".out", el).innerHTML = `u × v = ⟨2·${neg(c)} − 0·${neg(b)}, −(1·${neg(c)} − 0·${neg(a)}), 1·${neg(b)} − 2·${neg(a)}⟩ = <b>⟨${neg(x)}, ${neg(y)}, ${neg(z)}⟩</b><br>Check: (u × v) · u = ${neg(x + 2 * y)}, (u × v) · v = ${neg(x * a + y * b + z * c)} <span class="g">both 0</span><br>Parallelogram area |u × v| = <b>${area ? (Number.isInteger(area) ? area : "√" + (x * x + y * y + z * z)) : 0}</b><br>u · v = ${neg(d)}${area === 0 ? '<br><span class="b">Parallel (or zero) vectors: the cross product is 0.</span>' : ""}`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
