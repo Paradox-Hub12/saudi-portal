@@ -196,3 +196,20 @@
 .synth .sg i:nth-child(n+1){}
 .synth .sg i.rem{background:var(--subj);color:#fff;border-radius:6px}
 .figrow.three{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+/* SAAT Physics (2026-12-14): its own subject colour (blue) on physics units and the physics hub */
+[data-subj="physics"]{--subj:#2563EB;--subj-soft:#EFF6FF}
+:root[data-theme="dark"] [data-subj="physics"]{--subj:#60A5FA;--subj-soft:#0F1B33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-subj="physics"]{--subj:#60A5FA;--subj-soft:#0F1B33}}
+.fig .obj{fill:var(--subj);fill-opacity:.16;stroke:var(--subj);stroke-width:1.6}
+.fig .solid{fill:var(--s-soft);fill-opacity:.18;stroke:var(--s-soft);stroke-width:1.4}
+.fig .wire{stroke:var(--s-ink);stroke-width:2;fill:none;stroke-linejoin:round}
+.fig .vec{stroke:var(--subj);stroke-width:2.6;fill:none;stroke-linecap:round}
+.fig .vec.v2{stroke:var(--s-acct)}
+.fig .vec.v3{stroke:var(--s-soft)}
+.fig .ah{fill:var(--subj)}.fig .ah.v2{fill:var(--s-acct)}.fig .ah.v3{fill:var(--s-soft)}
+.fig .ray{stroke:var(--s-acct);stroke-width:2;fill:none}
+.fig .thin{stroke:var(--s-soft);stroke-width:1.2;fill:none}
+.explore .btns{display:flex;gap:8px;flex-wrap:wrap}
+.explore .btns button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--subj);background:var(--s-card);color:var(--subj);font:inherit;font-weight:700;cursor:pointer}
+.explore .btns button[aria-pressed=true]{background:var(--subj);color:#fff}
+@media (prefers-reduced-motion:reduce){.explore .anim{animation:none!important}}
