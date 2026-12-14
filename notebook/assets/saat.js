@@ -500,6 +500,22 @@ const EX = {
       $(".out", el).innerHTML = `Sides: 3, 4, 5 → <b>${f(3 * k)}, ${f(4 * k)}, ${f(5 * k)}</b><br>Perimeter: 12 → <b>${f(12 * k)}</b> (× ${k})<br>Area: 6 → <b>${f(6 * k * k)}</b> (× ${k}² = ${f(k * k)})<br><small class="muted">Angles do not change.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  rigidmove(el) {
+    const T = [
+      ["Reflect in x-axis", "(x, y) → (x, −y)", ([x, y]) => [x, -y], P => P.poly([[-6, 0], [6, 0]], "probe", true)],
+      ["Reflect in y-axis", "(x, y) → (−x, y)", ([x, y]) => [-x, y], P => P.poly([[0, -6], [0, 6]], "probe", true)],
+      ["Reflect in y = x", "(x, y) → (y, x)", ([x, y]) => [y, x], P => P.poly([[-6, -6], [6, 6]], "probe", true)],
+      ["Translate ⟨−5, −4⟩", "(x, y) → (x − 5, y − 4)", ([x, y]) => [x - 5, y - 4], () => ""],
+      ["Rotate 90° ↺", "(x, y) → (−y, x)", ([x, y]) => [-y, x], () => ""],
+      ["Rotate 180°", "(x, y) → (−x, −y)", ([x, y]) => [-x, -y], () => ""],
+      ["Rotate 90° ↻", "(x, y) → (y, −x)", ([x, y]) => [y, -x], () => ""]];
+    el.innerHTML = `<span class="ex-t">Move triangle ABC</span><div class="cells" role="group" aria-label="Transformation">${T.map((t, n) => `<button type="button" data-k="${n}" aria-pressed="${n === 0}">${t[0]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const S = [[1, 1], [4, 1], [1, 3]], L = ["A", "B", "C"];
+    const draw = k => { const [nm, rule, f, extra] = T[k], I = S.map(f);
+      $(".pic", el).innerHTML = plane(-6, 6, -6, 6, 240, P => ({ under: extra(P) + P.fill([...S, S[0]], "shade s2") + P.poly([...S, S[0]]) + P.fill([...I, I[0]]) + P.poly([...I, I[0]], "curve alt"), over: S.map((p, i) => P.dot(...p, false, L[i])).join("") + I.map((p, i) => P.dot(...p, true, L[i] + "′")).join("") }), "Triangle ABC and its image");
+      $(".out", el).innerHTML = `<b>${nm}</b><br>${rule}<br>` + S.map((p, i) => `${L[i]}(${neg(p[0])}, ${neg(p[1])}) → ${L[i]}′(${neg(I[i][0])}, ${neg(I[i][1])})`).join("<br>") + `<br><small class="muted">${k < 3 ? "A reflection flips the order of the vertices." : "Same size, same shape, same order."}</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.k); })); draw(0);
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
