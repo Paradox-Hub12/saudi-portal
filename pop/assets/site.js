@@ -261,3 +261,10 @@ if (statEls.length) {
 }
 }
 }
+
+/* ---------- remember the last GAT lesson and SAAT unit opened, for "Continue" on the home page ---------- */
+(function(){
+  const m = location.pathname.match(/\/en\/((gat|saat)\/[\w-]+\/[\w-]+\.html)$/);
+  if (!m || /\/index\.html$/.test(m[1]) || /^gat\/(mock-tests|tools)\//.test(m[1])) return;
+  try { const k = "mrp-saudi-last-v1", o = JSON.parse(localStorage.getItem(k) || "{}"); o[m[2]] = { p: m[1], ts: Date.now() }; localStorage.setItem(k, JSON.stringify(o)); } catch(e){}
+})();
