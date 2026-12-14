@@ -545,6 +545,14 @@ const EX = {
       $(".out", el).innerHTML = `<b>${sg(h, "x")} + ${sg(k, "y")} = ${r * r}</b><br>Centre (${neg(h)}, ${neg(k)}), radius ${r}<br><small class="muted">Expanded: x² + y²${tm(-2 * h, "x")}${tm(-2 * k, "y")}${tm(C, "")} = 0</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  sqrtshift(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = a√(x − h) + k</span><label>a = <input type="range" min="-2" max="2" step="0.5" value="1" data-v="a" aria-label="a"></label><label>h = <input type="range" min="-4" max="4" step="1" value="1" data-v="h" aria-label="h"></label><label>k = <input type="range" min="-3" max="3" step="1" value="2" data-v="k" aria-label="k"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value, h = +$('[data-v=h]', el).value, k = +$('[data-v=k]', el).value;
+      $(".pic", el).innerHTML = plane(-5, 9, -5, 7, 250, P => ({ under: P.fn(x => Math.sqrt(Math.max(0, x)), 0, 9, 120, "curve alt", true) + P.fn(x => a * Math.sqrt(Math.max(0, x - h)) + k, h, 9, 160), over: P.dot(h, k, false, `(${neg(h)}, ${neg(k)})`) }), "Graph of a transformed square-root function and the parent y = √x", 215);
+      const hs = h === 0 ? "x" : `x ${h > 0 ? "−" : "+"} ${Math.abs(h)}`, ks = k === 0 ? "" : ` ${k > 0 ? "+" : "−"} ${Math.abs(k)}`, as = a === 1 ? "" : a === -1 ? "−" : a;
+      $(".out", el).innerHTML = `y = ${as}√(${hs})${ks}<br>Starts at (${neg(h)}, ${neg(k)})<br>Domain: <b>x ≥ ${neg(h)}</b><br>Range: <b>${a > 0 ? `y ≥ ${neg(k)}` : a < 0 ? `y ≤ ${neg(k)}` : `y = ${neg(k)}`}</b>${a < 0 ? "<br><small class=\"muted\">a &lt; 0 flips the graph down.</small>" : ""}`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
