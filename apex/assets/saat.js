@@ -516,6 +516,15 @@ const EX = {
       $(".out", el).innerHTML = `<b>${nm}</b><br>${rule}<br>` + S.map((p, i) => `${L[i]}(${neg(p[0])}, ${neg(p[1])}) → ${L[i]}′(${neg(I[i][0])}, ${neg(I[i][1])})`).join("<br>") + `<br><small class="muted">${k < 3 ? "A reflection flips the order of the vertices." : "Same size, same shape, same order."}</small>`; };
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.k); })); draw(0);
   },
+  dilation(el) {
+    el.innerHTML = `<span class="ex-t">Dilate about the origin</span><label>scale factor k = <input type="range" min="-1" max="2.5" step="0.25" value="2" data-v="k" aria-label="Scale factor"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const S = [[1, 1], [3, 1], [1, 2]], L = ["A", "B", "C"];
+    const draw = () => { const k = +$('[data-v=k]', el).value, I = S.map(([x, y]) => [k * x, k * y]), f = v => neg(+v.toFixed(2));
+      $(".pic", el).innerHTML = plane(-4, 8, -3, 6, 250, P => ({ under: S.map((p, i) => P.poly([[0, 0], Math.abs(k) >= 1 ? I[i] : p], "probe", true)).join("") + P.fill([...S, S[0]], "shade s2") + P.poly([...S, S[0]]) + (k ? P.fill([...I, I[0]]) + P.poly([...I, I[0]], "curve alt") : ""), over: P.dot(0, 0, false, "O", -16, 14) + S.map((p, i) => P.dot(...p, false, L[i])).join("") }), "Triangle and its dilation about the origin");
+      const kind = k === 0 ? "every point collapses onto O" : Math.abs(k) > 1 ? "enlargement" : Math.abs(k) < 1 ? "reduction" : k === 1 ? "no change" : "same size, turned 180°";
+      $(".out", el).innerHTML = `(x, y) → (${k}x, ${k}y)<br>` + S.map((p, i) => `${L[i]}(${p[0]}, ${p[1]}) → (${f(I[i][0])}, ${f(I[i][1])})`).join("<br>") + `<br><b>${kind}</b><br>Lengths × ${f(Math.abs(k))}, area × ${f(k * k)}`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
