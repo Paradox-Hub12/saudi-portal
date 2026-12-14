@@ -637,6 +637,16 @@ const EX = {
       $(".out", el).innerHTML = `Data: ${d.map(f).join(", ")}<br>Mean <b>${f(mean)}</b> (solid line), median <b>${f(med)}</b> (dashed)<br>Standard deviation <b>${f(sd)}</b><br><small class="muted">Adding moves the centre only. Multiplying stretches the spread. An outlier pulls the mean, not the median.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  binom(el) {
+    el.innerHTML = `<span class="ex-t">Binomial distribution</span><label>trials n = <input type="range" min="1" max="20" step="1" value="10" data-v="n" aria-label="Number of trials"></label><label>success p = <input type="range" min="0.05" max="0.95" step="0.05" value="0.3" data-v="p" aria-label="Probability of success"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const C = (n, r) => { let v = 1; for (let i = 1; i <= r; i++) v = v * (n - i + 1) / i; return v; };
+    const draw = () => { const n = +$('[data-v=n]', el).value, p = +$('[data-v=p]', el).value, pr = Array.from({ length: n + 1 }, (_, k) => C(n, k) * p ** k * (1 - p) ** (n - k)), mx = Math.max(...pr), f = v => +v.toFixed(3);
+      const H = 4 / mx;
+      $(".pic", el).innerHTML = plane(-0.8, n + 0.8, 0.15, 4.6, 260, P => ({ under: pr.map((q, k) => P.fill([[k - 0.4, 0], [k + 0.4, 0], [k + 0.4, q * H], [k - 0.4, q * H]])).join("") + P.poly([[n * p, 0], [n * p, 4.5]], "curve alt"), over: Array.from({ length: n + 1 }, (_, k) => n <= 10 || k % 2 === 0 ? `<text class="tick" x="${P.X(k).toFixed(1)}" y="${(P.Y(0.15) + 12).toFixed(1)}" text-anchor="middle">${k}</text>` : "").join("") }), "Bar chart of the binomial probabilities, with a line at the mean", 170);
+      const k0 = pr.indexOf(mx);
+      $(".out", el).innerHTML = `Mean np = <b>${f(n * p)}</b> (line)<br>Variance np(1 − p) = <b>${f(n * p * (1 - p))}</b><br>SD = ${f(Math.sqrt(n * p * (1 - p)))}<br>Most likely: X = ${k0}, P ≈ ${f(mx)}<br><small class="muted">p = 0.5 gives a symmetric shape.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
