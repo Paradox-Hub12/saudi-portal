@@ -555,7 +555,7 @@ const EX = {
   },
   radeq(el) {
     el.innerHTML = `<span class="ex-t">Solve √(x + b) = x + c by graph</span><label>b = <input type="range" min="-2" max="6" step="1" value="2" data-v="b" aria-label="b"></label><label>c = <input type="range" min="-3" max="3" step="1" value="0" data-v="c" aria-label="c"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
-    const draw = () => { const b = +$('[data-v=b]', el).value, c = +$('[data-v=c]', el).value, B = 2 * c - 1, C = c * c - b, D = B * B - 4 * C, f = v => +v.toFixed(2);
+    const draw = () => { const b = +$('[data-v=b]', el).value, c = +$('[data-v=c]', el).value, B = 2 * c - 1, C = c * c - b, D = B * B - 4 * C, f = v => neg(+v.toFixed(2));
       const roots = D < 0 ? [] : D === 0 ? [-B / 2] : [(-B - Math.sqrt(D)) / 2, (-B + Math.sqrt(D)) / 2];
       const good = roots.filter(x => x + c >= -1e-9 && x + b >= -1e-9), bad = roots.filter(x => !(x + c >= -1e-9 && x + b >= -1e-9));
       $(".pic", el).innerHTML = plane(-5, 7, -4, 5, 250, P => ({ under: P.fn(x => Math.sqrt(Math.max(0, x + b)), -b, 7, 160) + P.fn(x => x + c, -5, 7, 2, "curve alt"), over: good.map(x => P.dot(x, x + c, false, `x = ${f(x)}`)).join("") + bad.map(x => P.dot(x, x + c, true, `x = ${f(x)} ✗`, -50, 16)).join("") }), "Graph of a square-root curve and a line; their crossing is the solution", 200);
