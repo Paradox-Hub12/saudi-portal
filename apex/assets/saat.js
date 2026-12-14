@@ -408,6 +408,17 @@ const EX = {
       $(".out", el).innerHTML = ok ? `∠C = 180 − ${A} − ${B} = <b>${C}°</b><br>Type: <b>${ty}${is}</b><br>Exterior angle at C = A + B = <b>${A + B}°</b>` : `<span class="b">∠A + ∠B = ${A + B}° ≥ 180°: no triangle</span>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  congcrit(el) {
+    const K = ["SSS", "SAS", "ASA", "AAS", "SSA", "AAA"];
+    el.innerHTML = `<span class="ex-t">Which facts force one triangle?</span><div class="cells" role="group" aria-label="Given parts">${K.map((k, n) => `<button type="button" data-k="${k}" aria-pressed="${n === 0}">${k}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const A = [0, 0], B = [6, 0], C = [2, 3.5], C2 = [0.954, 1.669], S = [[0, 0], [3.6, 0], [1.2, 2.1]];
+    const G = { SSS: [["AB", "BC", "CA"], [], "Three sides fix the triangle."], SAS: [["AB", "CA"], ["A"], "The angle sits between the two sides, so it is fixed."], ASA: [["AB"], ["A", "B"], "The side sits between the two angles, so it is fixed."], AAS: [["BC"], ["A", "B"], "Two angles fix the third, so this becomes ASA."], SSA: [["AB", "BC"], ["A"], "The angle is not between the sides. Side BC can swing to two places: <b>two different triangles</b>."], AAA: [[], ["A", "B", "C"], "Same angles, different sizes: <b>similar, not congruent</b>."] };
+    const P0 = { A, B, C }, side = (P, s) => P.poly([P0[s[0]], P0[s[1]]], "curve alt");
+    const draw = k => { const [ss, aa, why] = G[k], good = k !== "SSA" && k !== "AAA";
+      $(".pic", el).innerHTML = plane(-0.8, 7, -0.8, 4.3, 260, P => ({ under: P.poly([A, B, C, A]) + ss.map(s => side(P, s)).join("") + (k === "SSA" ? P.poly([A, C2, B], "probe", true) : "") + (k === "AAA" ? P.poly([...S, S[0]], "probe", true) : ""), over: P.dot(...A, false, aa.includes("A") ? "A ✓" : "A", -14, 16) + P.dot(...B, false, aa.includes("B") ? "B ✓" : "B", 6, 16) + P.dot(...C, false, aa.includes("C") ? "C ✓" : "C") + (k === "SSA" ? P.dot(...C2, true, "C′", -22, -4) : "") }), "Triangle ABC with the given sides drawn thick and the given angles ticked");
+      $(".out", el).innerHTML = `<b>${k}</b>: thick sides and ticked angles are given.<br>${why}<br><span class="${good ? "g" : "b"}">${good ? "Proves congruence" : "Does not prove congruence"}</span>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.k); })); draw("SSS");
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
