@@ -347,6 +347,13 @@ const EX = {
       $(".out", el).innerHTML = `Vertices (±${a}, 0)<br>c² = ${a * a} + ${b * b} = ${a * a + b * b}, foci (±${cs}, 0)<br>Asymptotes y = ±(${b}/${a})x<br>e = ${(c / a).toFixed(2)}<br><small class="muted">Bigger b/a: steeper asymptotes, wider branches.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  vecdot(el) {
+    el.innerHTML = `<span class="ex-t">Explore u = ⟨3, 1⟩ and v = ⟨a, b⟩</span><label>a = <input type="range" min="-3" max="3" step="1" value="-1" data-v="a" aria-label="a"></label><label>b = <input type="range" min="-3" max="3" step="1" value="3" data-v="b" aria-label="b"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value, b = +$('[data-v=b]', el).value, d = 3 * a + b, L = Math.hypot(a, b), th = L ? Math.acos(Math.max(-1, Math.min(1, d / (Math.sqrt(10) * L)))) * 180 / Math.PI : 0;
+      $(".pic", el).innerHTML = plane(-4, 7, -4, 5, 230, P => ({ under: P.poly([[0, 0], [3, 1]]) + P.poly([[0, 0], [a, b]], "curve alt") + P.poly([[3, 1], [3 + a, 1 + b]], "probe", true) + P.poly([[0, 0], [3 + a, 1 + b]], "probe", true), over: P.dot(3, 1, false, "u") + P.dot(a, b, false, "v") + P.dot(3 + a, 1 + b, true, "u + v") }), "Two vectors and their sum");
+      $(".out", el).innerHTML = `u + v = ⟨${neg(3 + a)}, ${neg(1 + b)}⟩<br>u · v = 3(${neg(a)}) + 1(${neg(b)}) = <b>${neg(d)}</b><br>${L ? `Angle ≈ <b>${Math.round(th)}°</b> <span class="${d === 0 ? "g" : ""}">${d === 0 ? "· perpendicular" : d > 0 ? "· acute" : "· obtuse"}</span>` : "v is the zero vector"}`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
