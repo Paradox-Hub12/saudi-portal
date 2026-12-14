@@ -492,6 +492,14 @@ const EX = {
       $(".out", el).innerHTML = `<b>${k}</b><br>` + F.map((t, i) => `<span class="${f[i] ? "g" : "b"}">${f[i] ? "✓" : "✗"}</span> ${t}`).join("<br>") + (note[k] ? `<br><small class="muted">${note[k]}</small>` : ""); };
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.k); })); draw(K[0]);
   },
+  simscale(el) {
+    el.innerHTML = `<span class="ex-t">Scale a 3-4-5 triangle</span><label>scale factor k = <input type="range" min="0.5" max="2.5" step="0.25" value="2" data-v="k" aria-label="Scale factor"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const k = +$('[data-v=k]', el).value, T = [[0, 0], [4, 0], [0, 3]], U = T.map(([x, y]) => [x * k + 4.6, y * k]);
+      $(".pic", el).innerHTML = plane(-0.5, 15, -0.5, 8, 280, P => ({ under: P.fill([...T, T[0]], "shade s2") + P.poly([...T, T[0]]) + P.fill([...U, U[0]]) + P.poly([...U, U[0]], "curve alt"), over: "" }), "A 3-4-5 triangle and a copy scaled by k");
+      const f = v => +v.toFixed(3);
+      $(".out", el).innerHTML = `Sides: 3, 4, 5 → <b>${f(3 * k)}, ${f(4 * k)}, ${f(5 * k)}</b><br>Perimeter: 12 → <b>${f(12 * k)}</b> (× ${k})<br>Area: 6 → <b>${f(6 * k * k)}</b> (× ${k}² = ${f(k * k)})<br><small class="muted">Angles do not change.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
