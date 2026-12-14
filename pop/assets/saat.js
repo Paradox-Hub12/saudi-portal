@@ -360,6 +360,13 @@ const EX = {
       $(".out", el).innerHTML = `u × v = ⟨2·${neg(c)} − 0·${neg(b)}, −(1·${neg(c)} − 0·${neg(a)}), 1·${neg(b)} − 2·${neg(a)}⟩ = <b>⟨${neg(x)}, ${neg(y)}, ${neg(z)}⟩</b><br>Check: (u × v) · u = ${neg(x + 2 * y)}, (u × v) · v = ${neg(x * a + y * b + z * c)} <span class="g">both 0</span><br>Parallelogram area |u × v| = <b>${area ? (Number.isInteger(area) ? area : "√" + (x * x + y * y + z * z)) : 0}</b><br>u · v = ${neg(d)}${area === 0 ? '<br><span class="b">Parallel (or zero) vectors: the cross product is 0.</span>' : ""}`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  limtable(el) {
+    el.innerHTML = `<span class="ex-t">Explore f(x) = (x² − 9) ÷ (x − 3) near x = 3</span><label>Distance from 3: <input type="range" min="1" max="5" step="1" value="1" aria-label="How close to 3"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), f = x => (x * x - 9) / (x - 3), draw = () => { const h = 10 ** -(+r.value), L = 3 - h, R = 3 + h;
+      $(".pic", el).innerHTML = plane(-1, 6, -1, 9, 200, P => ({ under: P.fn(x => x + 3, -1, 6), over: P.dot(3, 6, true, "(3, 6)") }), "Line y = x + 3 with a hole at (3, 6)", 230);
+      $(".out", el).innerHTML = `f(${L.toFixed(+r.value)}) = <b>${f(L).toFixed(+r.value)}</b><br>f(${R.toFixed(+r.value)}) = <b>${f(R).toFixed(+r.value)}</b><br>f(3) = 0 ÷ 0, undefined<br><small class="muted">Both sides close in on 6, so the limit is 6 even though f(3) does not exist.</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
