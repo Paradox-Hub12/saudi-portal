@@ -419,6 +419,35 @@ const EX = {
       $(".out", el).innerHTML = `<b>${k}</b>: thick sides and ticked angles are given.<br>${why}<br><span class="${good ? "g" : "b"}">${good ? "Proves congruence" : "Does not prove congruence"}</span>`; };
     $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.k); })); draw("SSS");
   },
+  centres(el) {
+    const K = [["g", "Centroid"], ["o", "Circumcenter"], ["i", "Incenter"], ["h", "Orthocenter"]];
+    el.innerHTML = `<span class="ex-t">Move C and watch each centre</span><div class="cells" role="group" aria-label="Centre">${K.map(([k, t], n) => `<button type="button" data-k="${k}" aria-pressed="${n === 0}">${t}</button>`).join("")}</div><label>C across = <input type="range" min="-2" max="8" step="0.5" value="2" data-v="x" aria-label="C across"></label><label>C up = <input type="range" min="1" max="5" step="0.5" value="4" data-v="y" aria-label="C up"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let k = "g";
+    const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], r1 = v => +v.toFixed(1);
+    const circ = (P, c, r) => P.poly(Array.from({ length: 73 }, (_, i) => [c[0] + r * Math.cos(i * Math.PI / 36), c[1] + r * Math.sin(i * Math.PI / 36)]), "probe", true);
+    const foot = (p, a, b) => { const vx = b[0] - a[0], vy = b[1] - a[1], t = ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (vx * vx + vy * vy); return [a[0] + t * vx, a[1] + t * vy]; };
+    const draw = () => { const A = [0, 0], B = [6, 0], C = [+$('[data-v=x]', el).value, +$('[data-v=y]', el).value], V = [A, B, C];
+      const a = d(B, C), b = d(A, C), c = d(A, B), D = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1]));
+      const sq = p => p[0] * p[0] + p[1] * p[1];
+      const O = [(sq(A) * (B[1] - C[1]) + sq(B) * (C[1] - A[1]) + sq(C) * (A[1] - B[1])) / D, (sq(A) * (C[0] - B[0]) + sq(B) * (A[0] - C[0]) + sq(C) * (B[0] - A[0])) / D];
+      const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], s = a + b + c, I = [(a * A[0] + b * B[0] + c * C[0]) / s, (a * A[1] + b * B[1] + c * C[1]) / s];
+      const H = [A[0] + B[0] + C[0] - 2 * O[0], A[1] + B[1] + C[1] - 2 * O[1]], ar = Math.abs(D) / 4, r = ar / (s / 2);
+      const pt = { g: G, o: O, i: I, h: H }[k], E = [[A, B, C], [B, C, A], [C, A, B]];
+      $(".pic", el).innerHTML = plane(-3, 9, -2.5, 6.5, 270, P => {
+        let u = P.poly([A, B, C, A]);
+        if (k === "g") u += E.map(([p, q, w]) => P.poly([p, mid(q, w)], "curve alt")).join("");
+        if (k === "o") u += E.map(([p, q]) => P.poly([mid(p, q), O], "curve alt", true)).join("") + circ(P, O, d(O, A));
+        if (k === "i") u += V.map(p => P.poly([p, I], "curve alt")).join("") + circ(P, I, r);
+        if (k === "h") u += E.map(([p, q, w]) => { const f = foot(p, q, w); return P.poly([p, f], "curve alt") + P.poly([q, f], "probe", true) + P.poly([p, H], "probe", true); }).join("");
+        const inBox = pt[0] > -3 && pt[0] < 9 && pt[1] > -2.5 && pt[1] < 6.5;
+        return { under: u, over: P.dot(...A, false, "A", -14, 14) + P.dot(...B, false, "B", 6, 14) + P.dot(...C, false, "C") + (inBox ? P.dot(...pt, true, k.toUpperCase(), 8, 14) : "") }; }, "Triangle ABC with the chosen centre and its construction lines");
+      const ins = (p => { const cr = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]); const s1 = cr(A, B, p), s2 = cr(B, C, p), s3 = cr(C, A, p); return (s1 > 1e-9 && s2 > 1e-9 && s3 > 1e-9) || (s1 < -1e-9 && s2 < -1e-9 && s3 < -1e-9); })(pt);
+      const ang = Math.max(a, b, c) ** 2 - (a * a + b * b + c * c - Math.max(a, b, c) ** 2), ty = Math.abs(ang) < 1e-6 ? "right" : ang > 0 ? "obtuse" : "acute";
+      const msg = { g: `Medians meet at G(${r1(G[0])}, ${r1(G[1])}).<br>G is 2/3 of the way down each median.`, o: `Perpendicular bisectors meet at O.<br>OA = OB = OC = <b>${r1(d(O, A))}</b>`, i: `Angle bisectors meet at I.<br>Distance to each side = <b>${r1(r)}</b>`, h: `Altitudes meet at H.` }[k];
+      $(".out", el).innerHTML = `${msg}<br>This triangle is <b>${ty}</b>; the point is <span class="${ins ? "g" : "b"}">${ins ? "inside" : "on or outside"}</span> it.`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); k = b.dataset.k; draw(); }));
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
