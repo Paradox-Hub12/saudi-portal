@@ -332,6 +332,13 @@ const EX = {
       $(".out", el).innerHTML = `sin x = ${neg(k)}<br>${sol.length ? `Solutions: <b>${sol.map(v => neg(v) + "°").join(", ")}</b>` : '<span class="b">No solution: |k| &gt; 1</span>'}<br><small class="muted">${sol.length === 1 ? "The line just touches the top or bottom of the wave." : sol.length ? "Two crossings per turn." : "The line misses the wave."}</small>`; };
     r.addEventListener("input", draw); draw();
   },
+  parabfd(el) {
+    el.innerHTML = `<span class="ex-t">Explore x² = 4py</span><label>p = <input type="range" min="0.5" max="2" step="0.5" value="1" data-v="p" aria-label="p"></label><label>Point x = <input type="range" min="-4" max="4" step="1" value="2" data-v="x" aria-label="x of the point"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const p = +$('[data-v=p]', el).value, x = +$('[data-v=x]', el).value, y = x * x / (4 * p), d = y + p;
+      $(".pic", el).innerHTML = plane(-5, 5, -3, 6, 220, P => ({ under: P.fn(t => t * t / (4 * p), -5, 5) + P.poly([[-6, -p], [6, -p]], "probe", true) + P.poly([[0, p], [x, y]], "curve alt") + P.poly([[x, y], [x, -p]], "curve alt"), over: P.dot(0, p, false, "F") + P.dot(x, Math.min(y, 6), false, `(${neg(x)}, ${+y.toFixed(2)})`) }), "Parabola with focus and directrix");
+      $(".out", el).innerHTML = `Focus (0, ${p}), directrix y = ${neg(-p)}<br>Distance to focus = <b>${+d.toFixed(2)}</b><br>Distance to line = <b>${+d.toFixed(2)}</b><br><small class="muted">Every point on the parabola is the same distance from both.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
