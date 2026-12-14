@@ -647,6 +647,16 @@ const EX = {
       $(".out", el).innerHTML = `Mean np = <b>${f(n * p)}</b> (line)<br>Variance np(1 − p) = <b>${f(n * p * (1 - p))}</b><br>SD = ${f(Math.sqrt(n * p * (1 - p)))}<br>Most likely: X = ${k0}, P ≈ ${f(mx)}<br><small class="muted">p = 0.5 gives a symmetric shape.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  truthtab(el) {
+    const F = { and: ["p and q", (p, q) => p && q], or: ["p or q", (p, q) => p || q], imp: ["if p, then q", (p, q) => !p || q], conv: ["if q, then p", (p, q) => !q || p], inv: ["if not p, then not q", (p, q) => p || !q], contra: ["if not q, then not p", (p, q) => q || !p], iff: ["p if and only if q", (p, q) => p === q] };
+    el.innerHTML = `<span class="ex-t">Truth table: pick a statement</span><div class="cells" role="group" aria-label="Statement">${Object.entries(F).map(([k, v], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 2}">${v[0]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const T = b => b ? "T" : "F";
+    const draw = k => { const [name, f] = F[k], rows = [[true, true], [true, false], [false, true], [false, false]], col = rows.map(([p, q]) => f(p, q));
+      $(".pic", el).innerHTML = `<table class="tt" style="border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums"><tr><th style="padding:4px 12px">p</th><th style="padding:4px 12px">q</th><th style="padding:4px 12px">${name}</th></tr>` + rows.map(([p, q], i) => `<tr><td>${T(p)}</td><td>${T(q)}</td><td style="font-weight:700;${col[i] ? "" : "color:#DC2626"}">${T(col[i])}</td></tr>`).join("") + `</table>`;
+      const same = Object.entries(F).filter(([j, g]) => j !== k && rows.every(([p, q], i) => g[1](p, q) === col[i])).map(([, g]) => g[0]);
+      $(".out", el).innerHTML = `False in ${col.filter(c => !c).length} of 4 rows.` + (same.length ? `<br><b>Same column as: ${same.join(", ")}</b>, so they are equivalent.` : `<br><small class="muted">No other statement here has the same column.</small>`); };
+    $$("[data-f]", el).forEach(b => b.addEventListener("click", () => { $$("[data-f]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.f); })); draw("imp");
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
