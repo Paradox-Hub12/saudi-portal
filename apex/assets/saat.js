@@ -317,6 +317,13 @@ const EX = {
       $(".out", el).innerHTML = `Amplitude <b>${Math.abs(a)}</b>${a < 0 ? " (flipped)" : ""}<br>Period <b>${b === 1 ? "2π" : "2π/" + b}</b><br>Range <b>[${neg(d - Math.abs(a))}, ${neg(d + Math.abs(a))}]</b><br><small class="muted">The pale curve is y = sin x.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  idcheck(el) {
+    const ID = [["sin²θ + cos²θ", "1", t => Math.sin(t) ** 2 + Math.cos(t) ** 2, t => 1], ["sin 2θ", "2 sin θ cos θ", t => Math.sin(2 * t), t => 2 * Math.sin(t) * Math.cos(t)], ["cos 2θ", "1 − 2sin²θ", t => Math.cos(2 * t), t => 1 - 2 * Math.sin(t) ** 2], ["1 + tan²θ", "sec²θ", t => 1 + Math.tan(t) ** 2, t => 1 / Math.cos(t) ** 2], ["sin 2θ (a wrong guess)", "2 sin θ", t => Math.sin(2 * t), t => 2 * Math.sin(t)]];
+    el.innerHTML = `<span class="ex-t">Explore: is it an identity?</span><label>Identity <select aria-label="Identity">${ID.map((d, i) => `<option value="${i}">${d[0]} = ${d[1]}</option>`).join("")}</select></label><label>θ = <input type="range" min="0" max="345" step="15" value="30" aria-label="Angle in degrees"></label><div class="ex-row"><p class="out"></p></div>`;
+    const draw = () => { const d = ID[+$("select", el).value], deg = +$("input", el).value, t = deg * Math.PI / 180, L = d[2](t), R = d[3](t), bad = !isFinite(L) || Math.abs(L) > 1e6, ok = Math.abs(L - R) < 1e-9;
+      $(".out", el).innerHTML = bad ? `θ = ${deg}°: undefined here (cos θ = 0)` : `θ = ${deg}°<br>Left side: <b>${neg(+L.toFixed(4))}</b><br>Right side: <b>${neg(+R.toFixed(4))}</b><br><span class="${ok ? "g" : "b"}">${ok ? "Equal" : "Not equal, so this is not an identity"}</span><br><small class="muted">An identity must hold at every angle. One failure is enough to reject it.</small>`; };
+    $$("input,select", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
