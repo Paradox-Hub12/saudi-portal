@@ -1041,6 +1041,509 @@ const EX = {
       $(".out", el).innerHTML = `${t} days = ${Number.isInteger(k) ? k : k.toFixed(2)} half-lives<br>Left: 80 × (½)<sup>${Number.isInteger(k) ? k : k.toFixed(2)}</sup> = <b>${n < 10 ? n.toFixed(2) : n.toFixed(1)} g</b><br><small class="muted">The sample never quite reaches zero.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  chefair(el) {
+    el.innerHTML = `<span class="ex-t">Run a fair test: does warmer water dissolve sugar faster?</span><label>Water temperature = <input type="range" min="10" max="70" step="10" value="20" data-v="t" aria-label="Water temperature in degrees Celsius"> <span data-o="t"></span> °C</label><label>Water volume = <input type="range" min="100" max="300" step="100" value="100" data-v="v" aria-label="Water volume in millilitres"> <span data-o="v"></span> mL</label><label><input type="checkbox" data-v="s"> Stir the water</label><div class="btns"><button type="button" class="play">▶ Run trial</button><button type="button" data-k="clear">Clear table</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let rows = [], f = 0, raf = 0;
+    const v = k => +$(`[data-v=${k}]`, el).value, st = () => $('[data-v=s]', el).checked;
+    const time = (t, vol, s) => Math.round(240 * Math.pow(0.8, (t - 10) / 10) * (vol / 100) * (s ? 0.5 : 1));
+    const draw = () => { const t = v("t"), vol = v("v"), s = st(), T = time(t, vol, s);
+      $('[data-o=t]', el).textContent = t; $('[data-o=v]', el).textContent = vol;
+      const r = 22 * (1 - f), h = 40 + vol / 10;
+      const dots = Array.from({ length: Math.round(f * 18) }, (_, k) => `<circle cx="${60 + (k * 37) % 100}" cy="${140 - h + 12 + (k * 23) % (h - 18)}" r="2.5" class="obj"/>`).join("");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 160" role="img" aria-label="A beaker of water with a sugar cube dissolving"><path class="wire" d="M45 30V145H165V30"/><rect class="solid" x="46" y="${145 - h}" width="118" height="${h - 1}"/>${r > 1 ? `<rect class="obj" x="${105 - r / 2}" y="${143 - r}" width="${r}" height="${r}" rx="2"/>` : ""}${dots}<text class="tick" x="180" y="${150 - h}">${vol} mL</text><text class="tick" x="105" y="22" text-anchor="middle">${t} °C${s ? " · stirred" : ""}</text></svg>`;
+      const base = rows[0], changed = base ? [base.t !== t && "temperature", base.vol !== vol && "volume", base.s !== s && "stirring"].filter(Boolean) : [];
+      const fair = changed.length <= 1 && (!changed.length || changed[0] === "temperature");
+      $(".out", el).innerHTML = (rows.length ? `<table class="mini"><tr><th>°C</th><th>mL</th><th>stir</th><th>time (s)</th></tr>${rows.map(x => `<tr><td>${x.t}</td><td>${x.vol}</td><td>${x.s ? "yes" : "no"}</td><td>${x.T}</td></tr>`).join("")}</table>` : "Press Run trial to record a result.") +
+        `<br>Independent: <b>temperature</b> · Dependent: <b>dissolving time</b><br>${base && !fair ? `<span class="b">Unfair test: you also changed ${changed.filter(c => c !== "temperature").join(" and ")}. Keep it the same as trial 1.</span>` : `<span class="g">Fair so far: only temperature changes.</span>`}`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 1800); draw(); if (f < 1) raf = simRAF(el, step); else { rows.push({ t: v("t"), vol: v("v"), s: st(), T: time(v("t"), v("v"), st()) }); if (rows.length > 6) rows.shift(); draw(); } }; raf = simRAF(el, step); });
+    $('[data-k=clear]', el).addEventListener("click", () => { rows = []; f = 0; draw(); });
+    $$("input", el).forEach(i => i.addEventListener(i.type === "checkbox" ? "change" : "input", () => { simCancel(el, raf); f = 0; draw(); })); draw();
+  },
+  chestates(el) {
+    el.innerHTML = `<span class="ex-t">Heat water and watch the particles</span><label>Temperature = <input type="range" min="-40" max="140" step="10" value="20" data-v="t" aria-label="Temperature in degrees Celsius"> <span data-o="t"></span> °C</label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Move particles</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const N = 16, P = Array.from({ length: N }, (_, k) => ({ gx: 70 + (k % 4) * 22, gy: 60 + Math.floor(k / 4) * 22, x: 0, y: 0, vx: Math.cos(k * 2.3), vy: Math.sin(k * 1.7) }));
+    let on = false, raf = 0, last = 0, ph = 0;
+    const state = t => t < 0 ? "solid" : t < 100 ? "liquid" : "gas";
+    const place = () => { const s = state(+$('[data-v=t]', el).value);
+      P.forEach((p, k) => { if (s === "solid") { p.x = p.gx; p.y = p.gy; } else if (s === "liquid") { p.x = 50 + (k % 6) * 22 + (k * 7) % 9; p.y = 100 + Math.floor(k / 6) * 18 + (k * 5) % 7; } else { p.x = 30 + (k * 53) % 160; p.y = 25 + (k * 37) % 115; } }); };
+    const draw = () => { const t = +$('[data-v=t]', el).value, s = state(t), amp = s === "solid" ? 2 : 0;
+      $('[data-o=t]', el).textContent = t;
+      const dots = P.map((p, k) => `<circle class="obj" cx="${(p.x + amp * Math.sin(ph * 9 + k)).toFixed(1)}" cy="${(p.y + amp * Math.cos(ph * 11 + k)).toFixed(1)}" r="8"/>`).join("");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 220 160" role="img" aria-label="Particles of water as a ${s}"><rect class="wire" x="18" y="12" width="184" height="140" rx="6" fill="none"/>${dots}<text class="tick" x="110" y="8" text-anchor="middle">${s}</text></svg>`;
+      $(".out", el).innerHTML = `${t} °C = ${t + 273} K → <b>${s}</b><br>${s === "solid" ? "Particles packed in fixed places; they only vibrate. Definite shape and volume." : s === "liquid" ? "Particles touch but slide past each other. Definite volume, no fixed shape." : "Particles far apart, moving fast in all directions. No fixed shape or volume; easy to compress."}<br><small class="muted">Melting (0 °C) and boiling (100 °C) are physical changes: still H₂O.</small>`; };
+    const move = dt => { const s = state(+$('[data-v=t]', el).value), sp = s === "gas" ? 90 : s === "liquid" ? 18 : 0; ph += dt;
+      P.forEach(p => { if (!sp) return; p.x += p.vx * sp * dt; p.y += p.vy * sp * dt; const top = s === "gas" ? 22 : 92;
+        if (p.x < 28 || p.x > 192) { p.vx *= -1; p.x = Math.max(28, Math.min(192, p.x)); } if (p.y < top || p.y > 142) { p.vy *= -1; p.y = Math.max(top, Math.min(142, p.y)); } }); };
+    const loop = n => { if (!on) return; const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; move(dt); draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop particles" : "▶ Move particles"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    $('[data-v=t]', el).addEventListener("input", () => { place(); draw(); }); place(); draw();
+  },
+  cheseparate(el) {
+    const M = [
+      ["Sand + water", "heterogeneous", "Filtration", "Sand particles are too big to pass through the filter paper; water passes.", "filter"],
+      ["Salt water", "homogeneous (solution)", "Distillation (or evaporation for the salt)", "Water boils at 100 °C; salt does not. Condense the vapour to get pure water.", "distil"],
+      ["Black ink", "homogeneous", "Chromatography", "Each dye sticks to the paper differently, so they travel different distances.", "chrom"],
+      ["Iron + sulfur powder", "heterogeneous", "Magnet", "Iron is magnetic; sulfur is not. (After heating they react to make FeS, a compound a magnet cannot split.)", "mag"],
+      ["Copper sulfate solution", "homogeneous (solution)", "Crystallisation", "Evaporate some water and cool: pure crystals form.", "cryst"]];
+    el.innerHTML = `<span class="ex-t">Pick a mixture and see how to separate it</span><div class="btns" role="group" aria-label="Mixture">${M.map((m, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${m[0]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const pic = { filter: `<path class="wire" d="M60 30L110 90L160 30Z"/><path class="obj" d="M80 50L110 85L140 50Z"/><rect class="solid" x="85" y="110" width="50" height="35"/><text class="tick" x="110" y="24" text-anchor="middle">filter paper</text><text class="tick" x="110" y="157" text-anchor="middle">filtrate (water)</text>`,
+      distil: `<rect class="solid" x="20" y="90" width="50" height="50"/><path class="wire" d="M45 90V60H170V120"/><rect class="obj" x="150" y="120" width="40" height="25"/><text class="tick" x="45" y="155" text-anchor="middle">heat</text><text class="tick" x="110" y="52" text-anchor="middle">condenser</text><text class="tick" x="170" y="157" text-anchor="middle">pure water</text>`,
+      chrom: `<rect class="wire" x="85" y="15" width="50" height="130" fill="none"/><line class="thin" x1="85" y1="130" x2="135" y2="130"/><circle class="obj" cx="110" cy="40" r="6"/><circle class="solid" cx="110" cy="70" r="6"/><circle class="obj" cx="110" cy="100" r="6"/><text class="tick" x="145" y="133">start line</text><text class="tick" x="145" y="44">dye that moves most</text>`,
+      mag: `<path class="vec" d="M90 30V70a20 20 0 0 0 40 0V30"/><text class="tick" x="110" y="22" text-anchor="middle">magnet</text>${Array.from({ length: 8 }, (_, k) => `<circle class="obj" cx="${96 + (k % 4) * 9}" cy="${96 + Math.floor(k / 4) * 6}" r="2.5"/>`).join("")}${Array.from({ length: 10 }, (_, k) => `<circle class="solid" cx="${60 + k * 11}" cy="140" r="4"/>`).join("")}<text class="tick" x="110" y="157" text-anchor="middle">sulfur stays behind</text>`,
+      cryst: `<path class="wire" d="M60 70V140H160V70"/><rect class="solid" x="61" y="110" width="98" height="29"/>${[75, 100, 125, 145].map(x => `<polygon class="obj" points="${x},125 ${x + 6},115 ${x + 12},125 ${x + 6},135"/>`).join("")}<text class="tick" x="110" y="60" text-anchor="middle">cool slowly</text>` };
+    const draw = k => { const m = M[k]; $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 220 165" role="img" aria-label="${m[2]} apparatus">${pic[m[4]]}</svg>`;
+      $(".out", el).innerHTML = `<b>${m[0]}</b>: ${m[1]} mixture<br>Method: <span class="g">${m[2]}</span><br><small class="muted">${m[3]}</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.k); })); draw(0);
+  },
+  cheatom(el) {
+    const EL = ["", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca"];
+    el.innerHTML = `<span class="ex-t">Build an atom</span><label>protons = <input type="range" min="1" max="20" step="1" value="6" data-v="p" aria-label="Number of protons"> <span data-o="p"></span></label><label>neutrons = <input type="range" min="0" max="24" step="1" value="6" data-v="n" aria-label="Number of neutrons"> <span data-o="n"></span></label><label>electrons = <input type="range" min="0" max="22" step="1" value="6" data-v="e" aria-label="Number of electrons"> <span data-o="e"></span></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const v = k => +$(`[data-v=${k}]`, el).value, p = v("p"), n = v("n"), e = v("e"), A = p + n, q = p - e, sym = EL[p];
+      ["p", "n", "e"].forEach(k => $(`[data-o=${k}]`, el).textContent = v(k));
+      const shells = [2, 8, 8, 8]; let left = e, ring = "", r = 26;
+      shells.forEach((cap, s) => { const k = Math.min(cap, left); left -= k; if (s < 3 || k) { const R = r + s * 16; ring += `<circle class="thin" cx="110" cy="80" r="${R}" fill="none"/>`; for (let j = 0; j < k; j++) { const a = j / k * 2 * Math.PI - Math.PI / 2; ring += `<circle class="dot" cx="${(110 + R * Math.cos(a)).toFixed(1)}" cy="${(80 + R * Math.sin(a)).toFixed(1)}" r="3"/>`; } } });
+      let nuc = "", pp = 0; const tot = Math.min(p + n, 44); for (let j = 0; j < tot; j++) { const isP = pp < p && (pp + 0.5) / (j + 1) <= p / (p + n) + 1e-9 || j - pp >= n; if (isP) pp++; const a = j * 2.4, rr = 2.2 * Math.sqrt(j); nuc += `<circle class="${isP ? "obj" : "solid"}" cx="${(110 + rr * Math.cos(a)).toFixed(1)}" cy="${(80 + rr * Math.sin(a)).toFixed(1)}" r="3.2"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 220 160" role="img" aria-label="Atom with ${p} protons, ${n} neutrons and ${e} electrons">${ring}${nuc}</svg>`;
+      const stable = n >= p && n <= Math.round(p * 1.35) + 1 || p === 1 && n <= 2;
+      $(".out", el).innerHTML = `Element: <b>${sym}</b> (atomic number Z = ${p})<br>Mass number A = ${p} + ${n} = <b>${A}</b> → <b><sup>${A}</sup>${sym}${q ? `<sup>${Math.abs(q) > 1 ? Math.abs(q) : ""}${q > 0 ? "+" : "−"}</sup>` : ""}</b><br>Charge: ${q === 0 ? `<span class="g">neutral atom</span>` : q > 0 ? `<span class="b">+${q}: a positive ion (lost electrons)</span>` : `<span class="b">${neg(q)}: a negative ion (gained electrons)</span>`}<br><small class="muted">Change neutrons: same element, new isotope. Change protons: a different element.${stable ? "" : " (This isotope would be very unstable.)"}</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
+  cherutherford(el) {
+    el.innerHTML = `<span class="ex-t">Fire alpha particles at gold foil</span><div class="btns" role="group" aria-label="Atom model"><button type="button" data-k="nuc" aria-pressed="true">Nuclear atom (Rutherford)</button><button type="button" data-k="pud" aria-pressed="false">Plum pudding (Thomson)</button><button type="button" class="play">▶ Fire 20 particles</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let model = "nuc", f = 0, raf = 0, shots = [];
+    const make = () => { shots = Array.from({ length: 20 }, (_, k) => { const b = (k - 9.5) * 6.5 + ((k * 37) % 7 - 3) * 0.6, close = Math.abs(b) < 5;
+      return { b, defl: model === "pud" ? 0 : close ? (Math.abs(b) < 2 ? Math.PI - 0.3 : Math.sign(b || 1) * 1.1) : Math.abs(b) < 14 ? Math.sign(b) * 0.18 : 0 }; }); };
+    const pos = (s, t) => { const x0 = 10, cx = 150; const tt = t * 280; if (x0 + tt < cx || !s.defl) return [x0 + tt, 80 + s.b]; const d = x0 + tt - cx; return [cx + d * Math.cos(s.defl), 80 + s.b + d * Math.sin(s.defl)]; };
+    const draw = () => { let s = `<rect class="solid" x="146" y="10" width="8" height="140"/>`;
+      s += model === "nuc" ? `<circle class="obj" cx="150" cy="80" r="3"/>` : `<circle class="obj" cx="150" cy="80" r="30" fill-opacity=".08"/>`;
+      shots.forEach(sh => { const [x, y] = pos(sh, f); if (f > 0) s += `<line class="ray" x1="10" y1="${80 + sh.b}" x2="${Math.min(x, 150).toFixed(1)}" y2="${80 + sh.b}" stroke-opacity=".35"/>`; s += `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`; });
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 160" role="img" aria-label="Alpha particles fired at gold foil"><text class="tick" x="150" y="8" text-anchor="middle">gold foil</text>${s}</svg>`;
+      const back = shots.filter(x => Math.abs(x.defl) > 1.5).length, bent = shots.filter(x => x.defl && Math.abs(x.defl) <= 1.5).length;
+      $(".out", el).innerHTML = model === "nuc" ? `Straight through: <b>${20 - back - bent}</b> · bent: <b>${bent}</b> · bounced back: <b>${back}</b><br><span class="g">This matches the real result.</span><br><small class="muted">Most of the atom is empty space; a tiny, dense, positive nucleus repels the few alphas that come close.</small>` : `All 20 go almost straight through.<br><span class="b">But real alphas sometimes bounced back.</span><br><small class="muted">Spread-out positive charge is too weak to turn an alpha round, so Thomson's model had to go.</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); model = b.dataset.k; simCancel(el, raf); f = 0; make(); draw(); }));
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); make(); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 2600); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    make(); draw();
+  },
+  chenuclear(el) {
+    const EL = { 82: "Pb", 83: "Bi", 84: "Po", 85: "At", 86: "Rn", 87: "Fr", 88: "Ra", 89: "Ac", 90: "Th", 91: "Pa", 92: "U", 93: "Np", 5: "B", 6: "C", 7: "N", 4: "Be", 53: "I", 54: "Xe", 55: "Cs", 52: "Te", 51: "Sb" };
+    const START = [[238, 92], [226, 88], [14, 6], [131, 53]];
+    el.innerHTML = `<span class="ex-t">Decay a nucleus step by step</span><label>Start with <select data-v="s" aria-label="Starting isotope">${START.map(([a, z], k) => `<option value="${k}">${EL[z]}-${a}</option>`).join("")}</select></label><div class="btns" role="group" aria-label="Decay type"><button type="button" class="play" data-d="a">α emit</button><button type="button" class="play" data-d="b">β emit</button><button type="button" class="play" data-d="g">γ emit</button><button type="button" data-d="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let A, Z, hist = [], f = 1, last = "", raf = 0;
+    const sym = (a, z) => `<sup>${a}</sup><sub>${z}</sub>${EL[z] || "X"}`;
+    const reset = () => { const [a, z] = START[+$('[data-v=s]', el).value]; A = a; Z = z; hist = []; last = ""; f = 1; };
+    const draw = () => { const lab = { a: "α ⁴₂He", b: "β ⁰₋₁e", g: "γ" }[last] || "", x = 110 + f * 90;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 110" role="img" aria-label="Nucleus emitting radiation"><circle class="obj" cx="70" cy="55" r="30"/><text class="lab" x="70" y="60" text-anchor="middle">${EL[Z] || "X"}-${A}</text>${last && f < 1 ? (last === "g" ? `<path class="ray" d="M${x - 30},55 q5,-10 10,0 t10,0 t10,0"/>` : `<circle class="${last === "a" ? "solid" : "dot"}" cx="${x}" cy="55" r="${last === "a" ? 9 : 4}"/>`) : ""}${last ? `<text class="tick" x="200" y="30" text-anchor="middle">${lab}</text>` : ""}</svg>`;
+      $(".out", el).innerHTML = `Now: <b>${sym(A, Z)}</b> (Z = ${Z}, A = ${A}, n = ${A - Z})<br>${hist.length ? hist.map(h => `<small>${h}</small>`).join("<br>") : `<small class="muted">α: A − 4, Z − 2 · β: Z + 1 · γ: no change in A or Z</small>`}`; };
+    const go = d => { if (d === "r") { simCancel(el, raf); reset(); draw(); return; }
+      const a0 = A, z0 = Z; if (d === "a") { A -= 4; Z -= 2; } else if (d === "b") { Z += 1; }
+      hist.unshift(`${sym(a0, z0)} → ${sym(A, Z)} + ${d === "a" ? "⁴₂He" : d === "b" ? "⁰₋₁e" : "γ"}`); if (hist.length > 4) hist.pop();
+      last = d; simCancel(el, raf); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 1200); draw(); if (f < 1) raf = simRAF(el, step); }; f = 0; raf = simRAF(el, step); };
+    $$("[data-d]", el).forEach(b => b.addEventListener("click", () => go(b.dataset.d)));
+    $('[data-v=s]', el).addEventListener("change", () => { simCancel(el, raf); reset(); draw(); }); reset(); draw();
+  },
+  chebalance(el) {
+    const EQ = [
+      { n: "Water", L: [["H₂", { H: 2 }], ["O₂", { O: 2 }]], R: [["H₂O", { H: 2, O: 1 }]], ans: [2, 1, 2] },
+      { n: "Methane burning", L: [["CH₄", { C: 1, H: 4 }], ["O₂", { O: 2 }]], R: [["CO₂", { C: 1, O: 2 }], ["H₂O", { H: 2, O: 1 }]], ans: [1, 2, 1, 2] },
+      { n: "Rusting aluminium", L: [["Al", { Al: 1 }], ["O₂", { O: 2 }]], R: [["Al₂O₃", { Al: 2, O: 3 }]], ans: [4, 3, 2] },
+      { n: "Iron(III) chloride", L: [["Fe", { Fe: 1 }], ["Cl₂", { Cl: 2 }]], R: [["FeCl₃", { Fe: 1, Cl: 3 }]], ans: [2, 3, 2] },
+      { n: "Propane burning", L: [["C₃H₈", { C: 3, H: 8 }], ["O₂", { O: 2 }]], R: [["CO₂", { C: 1, O: 2 }], ["H₂O", { H: 2, O: 1 }]], ans: [1, 5, 3, 4] }];
+    el.innerHTML = `<span class="ex-t">Balance the equation: change only the coefficients</span><label>Equation <select data-v="q" aria-label="Equation">${EQ.map((q, k) => `<option value="${k}">${q.n}</option>`).join("")}</select></label><div class="bal"></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let q, c;
+    const build = () => { q = EQ[+$('[data-v=q]', el).value]; c = q.ans.map(() => 1);
+      const sp = [...q.L, ...q.R];
+      $(".bal", el).innerHTML = `<div class="btns" style="align-items:center">${sp.map((s, k) => `${k === q.L.length ? "<b>→</b>" : k ? "<b>+</b>" : ""}<button type="button" data-c="${k}" aria-label="Increase coefficient of ${s[0]}">1</button><span>${s[0]}</span>`).join(" ")}<button type="button" data-c="r">Reset</button></div>`;
+      $$("[data-c]", el).forEach(b => b.addEventListener("click", () => { if (b.dataset.c === "r") c = c.map(() => 1); else { const k = +b.dataset.c; c[k] = c[k] >= 6 ? 1 : c[k] + 1; } draw(); })); draw(); };
+    const draw = () => { const sp = [...q.L, ...q.R], nl = q.L.length, tally = side => { const t = {}; side.forEach(([_, a], k) => Object.entries(a).forEach(([e, m]) => t[e] = (t[e] || 0) + m * c[side === q.L ? k : k + nl])); return t; };
+      $$("[data-c]", el).forEach(b => { if (b.dataset.c !== "r") b.textContent = c[+b.dataset.c]; });
+      const tl = tally(q.L), tr = tally(q.R), els = Object.keys(tl), ok = els.every(e => tl[e] === tr[e]);
+      const W = 60, bar = (e, k) => `<text class="tick" x="10" y="${28 + k * 26}">${e}</text><rect class="obj" x="40" y="${16 + k * 26}" width="${tl[e] * 8}" height="10"/><rect class="${tl[e] === tr[e] ? "obj" : "solid"}" x="140" y="${16 + k * 26}" width="${tr[e] * 8}" height="10"/><text class="tick" x="${44 + tl[e] * 8}" y="${25 + k * 26}">${tl[e]}</text><text class="tick" x="${144 + tr[e] * 8}" y="${25 + k * 26}">${tr[e]}</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 250 ${30 + els.length * 26}" role="img" aria-label="Atom counts on each side"><text class="tick" x="40" y="10">reactants</text><text class="tick" x="140" y="10">products</text>${els.map(bar).join("")}</svg>`;
+      $(".out", el).innerHTML = `${els.map(e => `${e}: ${tl[e]} → ${tr[e]} ${tl[e] === tr[e] ? "✓" : "✗"}`).join("<br>")}<br>${ok ? `<span class="g">Balanced!${c.join() === q.ans.join() ? " Smallest whole numbers." : " Can you make the numbers smaller?"}</span>` : `<small class="muted">Tap a coefficient to raise it. Balance the element that appears in only one substance on each side first; leave O₂ till last.</small>`}`; };
+    $('[data-v=q]', el).addEventListener("change", build); build();
+  },
+  chemole(el) {
+    const S = [["H₂O", 18, 3], ["CO₂", 44, 3], ["NaCl", 58.5, 2], ["O₂", 32, 2], ["C (carbon)", 12, 1], ["CH₄", 16, 5]];
+    el.innerHTML = `<span class="ex-t">The mole map: mass ⇄ moles ⇄ particles</span><label>Substance <select data-v="s" aria-label="Substance">${S.map((s, k) => `<option value="${k}">${s[0]} (${s[1]} g/mol)</option>`).join("")}</select></label><label>Mass = <input type="range" min="1" max="120" step="1" value="36" data-v="m" aria-label="Mass in grams"> <span data-o="m"></span> g</label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const sci = x => { if (!x) return "0"; const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return `${m.toFixed(2)} × 10<sup>${e}</sup>`; }, r = x => +x.toFixed(3);
+    const draw = () => { const [nm, M, at] = S[+$('[data-v=s]', el).value], m = +$('[data-v=m]', el).value, n = m / M, N = n * 6.02e23;
+      $('[data-o=m]', el).textContent = m;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 110" role="img" aria-label="Mole map: mass divided by molar mass gives moles; moles times Avogadro's number gives particles"><rect class="obj" x="5" y="35" width="80" height="40" rx="8"/><text class="lab" x="45" y="60" text-anchor="middle">${m} g</text><rect class="obj" x="110" y="35" width="80" height="40" rx="8"/><text class="lab" x="150" y="60" text-anchor="middle">${r(n)} mol</text><rect class="obj" x="215" y="35" width="80" height="40" rx="8"/><text class="lab" x="255" y="60" text-anchor="middle">particles</text><line class="vec" x1="86" y1="45" x2="104" y2="45"/><polygon class="ah" points="109,45 102,41 102,49"/><line class="vec" x1="191" y1="45" x2="209" y2="45"/><polygon class="ah" points="214,45 207,41 207,49"/><text class="tick" x="98" y="28" text-anchor="middle">÷ ${M}</text><text class="tick" x="202" y="28" text-anchor="middle">× 6.02×10²³</text><text class="tick" x="98" y="92" text-anchor="middle">× ${M}</text><text class="tick" x="202" y="92" text-anchor="middle">÷ 6.02×10²³</text></svg>`;
+      $(".out", el).innerHTML = `${m} g ÷ ${M} g/mol = <b>${r(n)} mol</b> of ${nm}<br>× 6.02 × 10²³ = <b>${sci(N)}</b> ${at === 1 ? "atoms" : nm === "NaCl" ? "formula units" : "molecules"}${at > 1 ? `<br>= ${sci(N * at)} atoms in total (${at} per ${nm === "NaCl" ? "unit" : "molecule"})` : ""}<br><small class="muted">${Math.abs(n - Math.round(n)) < 1e-9 || Math.abs(n * 2 - Math.round(n * 2)) < 1e-9 ? "A tidy number of moles, like an exam question." : "Try a mass that gives a whole or half mole."}</small>`; };
+    $('[data-v=s]', el).addEventListener("change", draw); $('[data-v=m]', el).addEventListener("input", draw); draw();
+  },
+  checonfig(el) {
+    const SYM = ["", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr"];
+    const ORD = [["1s", 1], ["2s", 1], ["2p", 3], ["3s", 1], ["3p", 3], ["4s", 1], ["3d", 5], ["4p", 3]];
+    el.innerHTML = `<span class="ex-t">Fill the orbitals (aufbau, Pauli, Hund)</span><label>Atomic number Z = <input type="range" min="1" max="36" step="1" value="8" data-v="z" aria-label="Atomic number"> <span data-o="z"></span></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const Z = +$('[data-v=z]', el).value; $('[data-o=z]', el).textContent = `${Z} (${SYM[Z]})`;
+      let left = Z, s = "", cfg = []; const exc = Z === 24 || Z === 29;
+      const E = ORD.map(([sub, no]) => { const e = Math.min(no * 2, left); left -= e; return e; }); if (exc) { E[5] -= 1; E[6] += 1; }
+      ORD.forEach(([sub, no], k) => { const e = E[k];
+        const y = 150 - k * 17; s += `<text class="tick" x="4" y="${y + 4}">${sub}</text>`;
+        for (let o = 0; o < no; o++) { const bx = 30 + o * 26; s += `<rect class="${e ? "obj" : "thin"}" x="${bx}" y="${y - 7}" width="22" height="14" rx="2" fill="none"/>`;
+          const up = e >= o + 1, dn = e >= no + o + 1; if (up) s += `<text class="lab" x="${bx + 7}" y="${y + 5}" text-anchor="middle">↑</text>`; if (dn) s += `<text class="lab" x="${bx + 15}" y="${y + 5}" text-anchor="middle">↓</text>`; }
+        if (e) cfg.push(`${sub}<sup>${e}</sup>`); });
+      const val = (() => { let n = 0, hi = 0; cfg.forEach(c => { const lv = +c[0]; if (lv > hi) hi = lv; }); cfg.forEach(c => { if (+c[0] === hi && !/d/.test(c)) n += +c.match(/<sup>(\d+)/)[1]; }); return n; })();
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 170 160" role="img" aria-label="Orbital diagram for ${SYM[Z]}">${s}<text class="tick" x="166" y="12" text-anchor="end">energy ↑</text></svg>`;
+      $(".out", el).innerHTML = `<b>${SYM[Z]}</b>: ${cfg.join(" ")}<br>Valence electrons: <b>${val}</b>${exc ? `<br><span class="b">Exception: a half-full or full 3d is extra stable, so one 4s electron moves to 3d.</span>` : ""}<br><small class="muted">Each box is one orbital: two electrons at most, opposite spins (Pauli). In p and d, one electron goes in each box before any pair up (Hund). 4s fills before 3d.</small>`; };
+    $('[data-v=z]', el).addEventListener("input", draw); draw();
+  },
+  chetrend(el) {
+    const S = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca".split(" ");
+    const D = { r: [37, 31, 152, 112, 85, 77, 75, 73, 72, 71, 186, 160, 143, 118, 110, 103, 100, 98, 227, 197], ie: [1312, 2372, 520, 900, 801, 1086, 1402, 1314, 1681, 2081, 496, 738, 578, 787, 1012, 1000, 1251, 1521, 419, 590], en: [2.2, null, 0.98, 1.57, 2.04, 2.55, 3.04, 3.44, 3.98, null, 0.93, 1.31, 1.61, 1.9, 2.19, 2.58, 3.16, null, 0.82, 1.0] };
+    const U = { r: ["Atomic radius", "pm"], ie: ["First ionisation energy", "kJ/mol"], en: ["Electronegativity", "(Pauling)"] };
+    const pos = z => { if (z === 1) return [0, 0]; if (z === 2) return [7, 0]; if (z <= 10) return [z <= 4 ? z - 3 : z - 3, 1]; if (z <= 18) return [z <= 12 ? z - 11 : z - 11, 2]; return [z - 19, 3]; };
+    el.innerHTML = `<span class="ex-t">See the trends: tap a property, then an element</span><div class="btns" role="group" aria-label="Property">${Object.keys(U).map((k, i) => `<button type="button" data-p="${k}" aria-pressed="${i === 0}">${U[k][0]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let p = "r", sel = 11;
+    const draw = () => { const vals = D[p].filter(v => v !== null), lo = Math.min(...vals), hi = Math.max(...vals);
+      let s = ""; S.forEach((sy, k) => { const z = k + 1, [cx, cy] = pos(z), v = D[p][k], f = v === null ? 0 : (v - lo) / (hi - lo), x = 6 + cx * 36, y = 18 + cy * 36;
+        s += `<g data-z="${z}" style="cursor:pointer"><rect x="${x}" y="${y}" width="33" height="33" rx="4" class="obj" style="fill-opacity:${v === null ? 0 : (0.08 + 0.8 * f).toFixed(2)};stroke-width:${z === sel ? 3 : 1}"/><text class="tick" x="${x + 16.5}" y="${y + 21}" text-anchor="middle">${sy}</text></g>`; });
+      s += `<text class="tick" x="6" y="12">group 1</text><text class="tick" x="294" y="12" text-anchor="end">18</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 166" role="img" aria-label="First 20 elements shaded by ${U[p][0]}">${s}</svg>`;
+      $$("[data-z]", el).forEach(g => g.addEventListener("click", () => { sel = +g.dataset.z; draw(); }));
+      const v = D[p][sel - 1];
+      $(".out", el).innerHTML = `<b>${S[sel - 1]}</b> (Z = ${sel}): ${U[p][0].toLowerCase()} = <b>${v === null ? "not usually given (noble gas)" : v + " " + U[p][1]}</b><br>${p === "r" ? "Across a period: <b>smaller</b> (more protons pull the same shell in). Down a group: <b>larger</b> (more shells)." : p === "ie" ? "Across a period: <b>higher</b>. Down a group: <b>lower</b> (outer electron farther away and shielded)." : "Across a period: <b>higher</b>. Down a group: <b>lower</b>. Fluorine is the most electronegative element."}<br><small class="muted">Darker = larger value.</small>`; };
+    $$("[data-p]", el).forEach(b => b.addEventListener("click", () => { $$("[data-p]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); p = b.dataset.p; draw(); })); draw();
+  },
+  cheionic(el) {
+    const C = [["Na", 1, "sodium"], ["K", 1, "potassium"], ["NH₄", 1, "ammonium"], ["Mg", 2, "magnesium"], ["Ca", 2, "calcium"], ["Fe", 2, "iron(II)"], ["Fe", 3, "iron(III)"], ["Al", 3, "aluminium"], ["Cu", 2, "copper(II)"]];
+    const A = [["Cl", 1, "chloride"], ["O", 2, "oxide"], ["S", 2, "sulfide"], ["N", 3, "nitride"], ["OH", 1, "hydroxide"], ["NO₃", 1, "nitrate"], ["SO₄", 2, "sulfate"], ["CO₃", 2, "carbonate"], ["PO₄", 3, "phosphate"]];
+    const poly = s => s.length > 2 || /[₀-₉]/.test(s) || s === "OH";
+    el.innerHTML = `<span class="ex-t">Make an ionic compound: balance the charges</span><label>Cation <select data-v="c" aria-label="Cation">${C.map((c, k) => `<option value="${k}">${c[0]}${c[1] > 1 ? c[1] : ""}+ (${c[2]})</option>`).join("")}</select></label> <label>Anion <select data-v="a" aria-label="Anion">${A.map((a, k) => `<option value="${k}">${a[0]}${a[1] > 1 ? a[1] : ""}− (${a[2]})</option>`).join("")}</select></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const g = (a, b) => b ? g(b, a % b) : a, sub = n => n > 1 ? String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]) : "";
+    const draw = () => { const c = C[+$('[data-v=c]', el).value], a = A[+$('[data-v=a]', el).value], l = c[1] * a[1] / g(c[1], a[1]), nc = l / c[1], na = l / a[1];
+      const part = (s, n) => n > 1 && poly(s) ? `(${s})${sub(n)}` : s + sub(n), f = part(c[0], nc) + part(a[0], na);
+      let s = ""; for (let k = 0; k < nc; k++) s += `<rect class="obj" x="${20 + k * 34}" y="20" width="${28}" height="${14 * c[1]}" rx="3"/><text class="tick" x="${34 + k * 34}" y="16" text-anchor="middle">+${c[1]}</text>`;
+      for (let k = 0; k < na; k++) s += `<rect class="solid" x="${20 + k * 34}" y="${100 - 14 * a[1]}" width="28" height="${14 * a[1]}" rx="3"/><text class="tick" x="${34 + k * 34}" y="112" text-anchor="middle">−${a[1]}</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 230 118" role="img" aria-label="${nc} cations and ${na} anions with equal total charge">${s}<text class="tick" x="225" y="40" text-anchor="end">+${l}</text><text class="tick" x="225" y="95" text-anchor="end">−${l}</text></svg>`;
+      $(".out", el).innerHTML = `${nc} × (+${c[1]}) + ${na} × (−${a[1]}) = 0<br>Formula: <b>${f}</b><br>Name: <b>${c[2]} ${a[2]}</b><br><small class="muted">Write the cation first. Brackets only around a polyatomic ion that needs a subscript. Roman numerals give the charge of metals like iron and copper.</small>`; };
+    $$("select", el).forEach(s => s.addEventListener("change", draw)); draw();
+  },
+  chemetal(el) {
+    el.innerHTML = `<span class="ex-t">The electron sea in a metal</span><div class="btns" role="group" aria-label="What to do"><button type="button" data-k="free" aria-pressed="true">Just sit</button><button type="button" data-k="volt" aria-pressed="false">Connect a battery</button><button type="button" data-k="hammer" aria-pressed="false">Hit with a hammer</button><button type="button" data-k="ionic" aria-pressed="false">Compare: hit an ionic crystal</button><button type="button" class="play" aria-pressed="false">▶ Run</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let mode = "free", on = false, raf = 0, last = 0, t = 0;
+    const E = Array.from({ length: 22 }, (_, k) => ({ x: (k * 47) % 230 + 15, y: (k * 29) % 100 + 20, a: k * 1.3 }));
+    const draw = () => { const shift = (mode === "hammer" || mode === "ionic") ? Math.min(1, t / 1.5) * 26 : 0; let s = "";
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const x = 30 + c * 40 + (r < 2 ? shift : 0), y = 28 + r * 30;
+        const cls = mode === "ionic" ? ((r + c) % 2 ? "solid" : "obj") : "obj", lab = mode === "ionic" ? ((r + c) % 2 ? "−" : "+") : "+";
+        s += `<circle class="${cls}" cx="${x}" cy="${y}" r="12"/><text class="tick" x="${x}" y="${y + 4}" text-anchor="middle">${lab}</text>`; }
+      if (mode !== "ionic") E.forEach(e => s += `<circle class="dot" cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="3"/>`);
+      if (mode === "volt") s += `<text class="tick" x="5" y="138">−</text><text class="tick" x="268" y="138">+ battery</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 145" role="img" aria-label="Metal cations in a sea of electrons">${s}</svg>`;
+      const msg = { free: "Metal cations sit in a sea of <b>delocalised electrons</b> that belong to the whole metal. The attraction between them is the <b>metallic bond</b>.", volt: "The free electrons drift toward the + terminal: <b>metals conduct electricity</b> (and heat) as solids.", hammer: "The layers slide, but the electron sea moves with them and keeps holding the cations: the metal <b>bends</b> (malleable, ductile).", ionic: `${shift > 20 ? `<span class="b">Like charges now line up and repel: the crystal shatters.</span>` : "Run it: the layer slides…"} Ionic solids are <b>brittle</b>.` }[mode];
+      $(".out", el).innerHTML = `${msg}<br><small class="muted">Press Run to animate. Pause and slow motion are below.</small>`; };
+    const step = dt => { t += dt; E.forEach(e => { if (mode === "volt") { e.x += 60 * dt; if (e.x > 285) e.x = 15; e.y += Math.sin(t * 5 + e.a) * 0.4; } else { e.a += dt * 3; e.x += Math.cos(e.a) * 40 * dt; e.y += Math.sin(e.a * 1.3) * 40 * dt; e.x = Math.max(12, Math.min(288, e.x)); e.y = Math.max(15, Math.min(130, e.y)); } }); };
+    const loop = n => { if (!on) return; const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; step(dt); draw(); raf = simRAF(el, loop); };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); mode = b.dataset.k; t = 0; draw(); }));
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    draw();
+  },
+  chebond(el) {
+    const B = [["H–H", "H₂", 1, 74, 436, "H", "H", 0, 0], ["F–F", "F₂", 1, 142, 159, "F", "F", 3, 3], ["O=O", "O₂", 2, 121, 498, "O", "O", 2, 2], ["N≡N", "N₂", 3, 110, 945, "N", "N", 1, 1], ["C–C", "ethane", 1, 154, 347, "C", "C", 0, 0], ["C=C", "ethene", 2, 134, 614, "C", "C", 0, 0], ["C≡C", "ethyne", 3, 120, 839, "C", "C", 0, 0]];
+    el.innerHTML = `<span class="ex-t">Single, double, triple: share more, pull closer</span><div class="btns" role="group" aria-label="Bond">${B.map((b, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 3}">${b[0]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = k => { const [lab, mol, n, len, en, a1, a2, lp1, lp2] = B[k], d = len * 0.45, x1 = 110 - d / 2 - 22, x2 = 110 + d / 2 + 22;
+      let s = `<circle class="obj" cx="${x1}" cy="55" r="24"/><circle class="obj" cx="${x2}" cy="55" r="24"/><text class="lab" x="${x1}" y="60" text-anchor="middle">${a1}</text><text class="lab" x="${x2}" y="60" text-anchor="middle">${a2}</text>`;
+      for (let p = 0; p < n; p++) { const y = 55 + (p - (n - 1) / 2) * 12; s += `<circle class="dot" cx="${110 - 4}" cy="${y}" r="3"/><circle class="dot" cx="${110 + 4}" cy="${y}" r="3"/>`; }
+      const lone = (x, m, side) => { let o = ""; for (let j = 0; j < m; j++) { const a = (side < 0 ? Math.PI : 0) + (j - (m - 1) / 2) * 0.9; o += `<circle class="thin" cx="${(x + 34 * Math.cos(a)).toFixed(1)}" cy="${(55 + 34 * Math.sin(a)).toFixed(1)}" r="3"/>`; } return o; };
+      s += lone(x1, lp1, -1) + lone(x2, lp2, 1);
+      s += `<rect class="obj" x="10" y="100" width="${len * 1.2}" height="9"/><text class="tick" x="${14 + len * 1.2}" y="108">${len} pm</text><rect class="solid" x="10" y="116" width="${en / 6}" height="9"/><text class="tick" x="${14 + en / 6}" y="124">${en} kJ/mol</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 250 132" role="img" aria-label="${mol}: ${n} shared pair${n > 1 ? "s" : ""}, bond length ${len} pm">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${lab}</b> in ${mol}: ${n} shared pair${n > 1 ? "s" : ""} = ${2 * n} electrons<br>${n === 1 ? "1 σ bond" : `1 σ + ${n - 1} π bond${n > 2 ? "s" : ""}`}<br>Length <b>${len} pm</b> · bond energy <b>${en} kJ/mol</b><br><small class="muted">Top bar: length. Bottom bar: energy to break. More shared pairs → shorter and stronger. Open circles: lone pairs.</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.k); })); draw(3);
+  },
+  chevsepr(el) {
+    // [formula, centre, outer, bonding groups, lone pairs, shape, angle, hybrid, polar, outer angles (deg, 2D drawing)]
+    const M = [["BeCl₂", "Be", "Cl", 2, 0, "linear", "180°", "sp", false, [180, 0]], ["CO₂", "C", "O", 2, 0, "linear", "180°", "sp", false, [180, 0]],
+      ["BF₃", "B", "F", 3, 0, "trigonal planar", "120°", "sp²", false, [90, 210, 330]], ["CH₄", "C", "H", 4, 0, "tetrahedral", "109.5°", "sp³", false, [90, 200, 270, 340]],
+      ["NH₃", "N", "H", 3, 1, "trigonal pyramidal", "107°", "sp³", true, [215, 270, 325]], ["H₂O", "O", "H", 2, 2, "bent", "104.5°", "sp³", true, [232, 308]], ["CCl₄", "C", "Cl", 4, 0, "tetrahedral", "109.5°", "sp³", false, [90, 200, 270, 340]], ["HCl", "H", "Cl", 1, 0, "linear", "—", "—", true, [0]]];
+    el.innerHTML = `<span class="ex-t">VSEPR: electron pairs push apart</span><div class="btns" role="group" aria-label="Molecule">${M.map((m, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 5}">${m[0]}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = k => { const [f, c, o, b, lp, shape, ang, hyb, polar, A] = M[k], R = 58; let s = "";
+      A.forEach(d => { const r = d * Math.PI / 180, x = 120 + R * Math.cos(r), y = 75 - R * Math.sin(r); s += `<line class="wire" x1="${(120 + 17 * Math.cos(r)).toFixed(1)}" y1="${(75 - 17 * Math.sin(r)).toFixed(1)}" x2="${(120 + (R - 15) * Math.cos(r)).toFixed(1)}" y2="${(75 - (R - 15) * Math.sin(r)).toFixed(1)}"/><circle class="solid" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/><text class="tick" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${o}</text>`; });
+      const lpA = lp === 1 ? [90] : lp === 2 ? [60, 120] : []; lpA.forEach(d => { const r = d * Math.PI / 180; s += `<ellipse class="thin" cx="${(120 + 34 * Math.cos(r)).toFixed(1)}" cy="${(75 - 34 * Math.sin(r)).toFixed(1)}" rx="10" ry="6" transform="rotate(${-d} ${(120 + 34 * Math.cos(r)).toFixed(1)} ${(75 - 34 * Math.sin(r)).toFixed(1)})"/><circle class="dot" cx="${(120 + 31 * Math.cos(r) - 3 * Math.sin(r)).toFixed(1)}" cy="${(75 - 31 * Math.sin(r) - 3 * Math.cos(r)).toFixed(1)}" r="2"/><circle class="dot" cx="${(120 + 37 * Math.cos(r) + 3 * Math.sin(r)).toFixed(1)}" cy="${(75 - 37 * Math.sin(r) + 3 * Math.cos(r)).toFixed(1)}" r="2"/>`; });
+      s += `<circle class="obj" cx="120" cy="75" r="17"/><text class="lab" x="120" y="80" text-anchor="middle">${c}</text>`;
+      if (polar) s += `<line class="vec v2" x1="225" y1="${lp ? 120 : 75}" x2="225" y2="${lp ? 40 : 75}"/>${lp ? `<polygon class="ah v2" points="225,34 220,44 230,44"/><text class="tick" x="232" y="80">net dipole</text>` : ""}`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 280 150" role="img" aria-label="${f}: ${shape}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${f}</b>: ${b} bonding group${b > 1 ? "s" : ""}, ${lp} lone pair${lp === 1 ? "" : "s"} on ${c}<br>Shape: <b>${shape}</b> · angle ${ang} · hybrid ${hyb}<br>${polar ? `<span class="b">Polar molecule</span>: the bond dipoles do not cancel.` : `<span class="g">Non-polar molecule</span>: ${f === "HCl" ? "" : "symmetrical, so the bond dipoles cancel."}`}<br><small class="muted">Lone pairs push harder than bonding pairs, squeezing the angle below 109.5°.</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.k); })); draw(5);
+  },
+  cheempirical(el) {
+    const P = [["Glucose-like", 40, 6.7, 53.3, 180], ["Ethene-like", 85.7, 14.3, 0, 28], ["Benzene-like", 92.3, 7.7, 0, 78], ["Ethanol-like", 52.2, 13.0, 34.8, 46], ["Acetic acid", 40, 6.7, 53.3, 60]];
+    el.innerHTML = `<span class="ex-t">From percent by mass to empirical and molecular formula</span><label>Sample <select data-v="s" aria-label="Sample compound">${P.map((p, k) => `<option value="${k}">${p[0]}: ${p[1]}% C, ${p[2]}% H${p[3] ? `, ${p[3]}% O` : ""}</option>`).join("")}</select></label><label>Molar mass = <input type="range" min="20" max="200" step="1" value="180" data-v="m" aria-label="Molar mass in g per mol"> <span data-o="m"></span> g/mol</label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const sub = n => n > 1 ? String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]) : "";
+    const draw = () => { const [, c, h, o] = P[+$('[data-v=s]', el).value], M = +$('[data-v=m]', el).value; $('[data-o=m]', el).textContent = M;
+      const mol = [c / 12, h / 1, o / 16], mn = Math.min(...mol.filter(x => x > 0)), rat = mol.map(x => x / mn);
+      let k = 1; for (const t of [1, 2, 3, 4]) { if (rat.every(r => Math.abs(r * t - Math.round(r * t)) < 0.12)) { k = t; break; } }
+      const w = rat.map(r => Math.round(r * k)), ef = `C${sub(w[0])}H${sub(w[1])}${w[2] ? "O" + sub(w[2]) : ""}`, em = w[0] * 12 + w[1] + w[2] * 16, n = M / em, ok = Math.abs(n - Math.round(n)) < 0.02 && Math.round(n) >= 1, N = Math.round(n);
+      const mf = ok ? `C${sub(w[0] * N)}H${sub(w[1] * N)}${w[2] ? "O" + sub(w[2] * N) : ""}` : "—";
+      $(".pic", el).innerHTML = `<table class="mini"><tr><th></th><th>C</th><th>H</th>${o ? "<th>O</th>" : ""}</tr><tr><td>g in 100 g</td><td>${c}</td><td>${h}</td>${o ? `<td>${o}</td>` : ""}</tr><tr><td>÷ molar mass</td><td>${mol[0].toFixed(2)}</td><td>${mol[1].toFixed(2)}</td>${o ? `<td>${mol[2].toFixed(2)}</td>` : ""}</tr><tr><td>÷ smallest</td><td>${rat[0].toFixed(2)}</td><td>${rat[1].toFixed(2)}</td>${o ? `<td>${rat[2].toFixed(2)}</td>` : ""}</tr>${k > 1 ? `<tr><td>× ${k}</td><td>${w[0]}</td><td>${w[1]}</td>${o ? `<td>${w[2]}</td>` : ""}</tr>` : ""}</table>`;
+      $(".out", el).innerHTML = `Empirical formula: <b>${ef}</b> (mass ${em})<br>${M} ÷ ${em} = ${n.toFixed(2)}${ok ? ` → molecular formula <b>${mf}</b>` : `<br><span class="b">Not a whole number: this molar mass does not fit. Try ${em}, ${2 * em}, ${3 * em}…</span>`}<br><small class="muted">Assume 100 g so percent = grams. Moles, divide by the smallest, then clear any .5 or .33 by multiplying.</small>`; };
+    $('[data-v=s]', el).addEventListener("change", draw); $('[data-v=m]', el).addEventListener("input", draw); draw();
+  },
+  chehydrate(el) {
+    el.innerHTML = `<span class="ex-t">Heat 25.0 g of blue copper sulfate hydrate</span><div class="btns"><button type="button" class="play">▶ Heat</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 0, raf = 0; const H = 25.0, A = 16.0;
+    const draw = () => { const m = H - (H - A) * f, blue = Math.round(255 * (1 - f));
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 220 130" role="img" aria-label="Crucible of copper sulfate turning from blue to white as water is driven off"><path class="wire" d="M60 40h100l-12 50h-76z"/><path d="M66 48h88l-9 38h-70z" style="fill:rgb(${255 - blue * 0.6},${255 - blue * 0.25},255)"/>${f > 0 && f < 1 ? [0, 1, 2].map(k => `<circle class="thin" cx="${90 + k * 20}" cy="${30 - ((f * 300 + k * 15) % 25)}" r="3"/>`).join("") : ""}<path class="ray" d="M95 118q5-14 10 0q5-14 10 0q5-14 10 0" style="opacity:${f < 1 && f > 0 ? 1 : .2}"/><text class="lab" x="110" y="108" text-anchor="middle">${m.toFixed(1)} g</text></svg>`;
+      const w = H - m, nw = w / 18, ns = (m - (H - A) * (1 - f) * 0) / 160;
+      $(".out", el).innerHTML = f < 1 ? `Water escaping as steam… mass ${m.toFixed(1)} g` : `Anhydrous CuSO₄ (white): <b>16.0 g</b> → 16.0 ÷ 160 = <b>0.100 mol</b><br>Water lost: 25.0 − 16.0 = <b>9.0 g</b> → 9.0 ÷ 18 = <b>0.500 mol</b><br>Ratio 0.500 : 0.100 = 5 → <b>CuSO₄·5H₂O</b>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el), f0 = f; const step = n => { f = Math.min(1, f0 + (n - s0) / 4000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=r]', el).addEventListener("click", () => { simCancel(el, raf); f = 0; draw(); }); draw();
+  },
+  chestoich(el) {
+    const R = [{ n: "N₂ + 3H₂ → 2NH₃", s: [["N₂", 1, 28], ["H₂", 3, 2], ["NH₃", 2, 17]] }, { n: "2H₂ + O₂ → 2H₂O", s: [["H₂", 2, 2], ["O₂", 1, 32], ["H₂O", 2, 18]] }, { n: "CaCO₃ → CaO + CO₂", s: [["CaCO₃", 1, 100], ["CaO", 1, 56], ["CO₂", 1, 44]] }, { n: "CH₄ + 2O₂ → CO₂ + 2H₂O", s: [["CH₄", 1, 16], ["O₂", 2, 32], ["CO₂", 1, 44], ["H₂O", 2, 18]] }];
+    el.innerHTML = `<span class="ex-t">Mass to mass: always through moles</span><label>Reaction <select data-v="r" aria-label="Reaction">${R.map((r, k) => `<option value="${k}">${r.n}</option>`).join("")}</select></label><div class="sel2"></div><label>Given mass = <input type="range" min="1" max="200" step="1" value="28" data-v="m" aria-label="Given mass in grams"> <span data-o="m"></span> g</label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let r;
+    const opts = () => { r = R[+$('[data-v=r]', el).value]; $(".sel2", el).innerHTML = `<label>Given <select data-v="a" aria-label="Given substance">${r.s.map((x, k) => `<option value="${k}">${x[0]}</option>`).join("")}</select></label> <label>Find <select data-v="b" aria-label="Wanted substance">${r.s.map((x, k) => `<option value="${k}"${k === r.s.length - 1 ? " selected" : ""}>${x[0]}</option>`).join("")}</select></label>`; $$(".sel2 select", el).forEach(s => s.addEventListener("change", draw)); draw(); };
+    const draw = () => { const a = r.s[+$('[data-v=a]', el).value], b = r.s[+$('[data-v=b]', el).value], m = +$('[data-v=m]', el).value; $('[data-o=m]', el).textContent = m;
+      const na = m / a[2], nb = na * b[1] / a[1], mb = nb * b[2], f = x => +x.toFixed(2);
+      const box = (x, t1, t2) => `<rect class="obj" x="${x}" y="30" width="62" height="40" rx="8"/><text class="tick" x="${x + 31}" y="47" text-anchor="middle">${t1}</text><text class="lab" x="${x + 31}" y="63" text-anchor="middle">${t2}</text>`, ar = (x, t) => `<line class="vec" x1="${x}" y1="50" x2="${x + 12}" y2="50"/><polygon class="ah" points="${x + 17},50 ${x + 10},46 ${x + 10},54"/><text class="tick" x="${x + 8}" y="${t.length > 6 ? 92 : 22}" text-anchor="middle">${t}</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 100" role="img" aria-label="Mass of given to moles to moles of wanted to mass">${box(0, a[0], f(m) + " g")}${ar(63, "÷" + a[2])}${box(80, a[0], f(na) + " mol")}${ar(143, `×${b[1]}/${a[1]}`)}${box(160, b[0], f(nb) + " mol")}${ar(223, "×" + b[2])}${box(238, b[0], f(mb) + " g")}</svg>`;
+      $(".out", el).innerHTML = `${m} g ${a[0]} ÷ ${a[2]} = ${f(na)} mol<br>× (${b[1]} ${b[0]} / ${a[1]} ${a[0]}) = ${f(nb)} mol ${b[0]}<br>× ${b[2]} g/mol = <b>${f(mb)} g ${b[0]}</b><br><small class="muted">The mole ratio comes from the coefficients. Never compare grams directly.</small>`; };
+    $('[data-v=r]', el).addEventListener("change", opts); $('[data-v=m]', el).addEventListener("input", draw); opts();
+  },
+  chelimiting(el) {
+    el.innerHTML = `<span class="ex-t">2H₂ + O₂ → 2H₂O: which runs out first?</span><label>H₂ molecules = <input type="range" min="0" max="10" step="1" value="6" data-v="h" aria-label="Number of hydrogen molecules"> <span data-o="h"></span></label><label>O₂ molecules = <input type="range" min="0" max="8" step="1" value="5" data-v="o" aria-label="Number of oxygen molecules"> <span data-o="o"></span></label><div class="btns"><button type="button" class="play">▶ React</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 0, raf = 0;
+    const draw = () => { const h = +$('[data-v=h]', el).value, o = +$('[data-v=o]', el).value; $('[data-o=h]', el).textContent = h; $('[data-o=o]', el).textContent = o;
+      const w = Math.min(h, 2 * o), uh = w, uo = w / 2, done = Math.round(f * w);
+      let s = `<line class="thin" x1="150" y1="5" x2="150" y2="125"/><text class="tick" x="75" y="12" text-anchor="middle">before</text><text class="tick" x="225" y="12" text-anchor="middle">after</text>`;
+      const mol = (x, y, a, b, la, lb) => `<circle class="${a}" cx="${x}" cy="${y}" r="6"/><circle class="${b}" cx="${x + 10}" cy="${y}" r="${lb ? 8 : 6}"/>`;
+      for (let k = 0; k < h; k++) if (k >= done) s += mol(12 + (k % 5) * 26, 30 + Math.floor(k / 5) * 18, "solid", "solid");
+      for (let k = 0; k < o; k++) if (k >= Math.ceil(done / 2)) s += mol(12 + (k % 5) * 26, 75 + Math.floor(k / 5) * 18, "obj", "obj");
+      for (let k = 0; k < done; k++) s += `<circle class="obj" cx="${170 + (k % 5) * 26}" cy="${30 + Math.floor(k / 5) * 20}" r="8"/><circle class="solid" cx="${163 + (k % 5) * 26}" cy="${38 + Math.floor(k / 5) * 20}" r="4.5"/><circle class="solid" cx="${177 + (k % 5) * 26}" cy="${38 + Math.floor(k / 5) * 20}" r="4.5"/>`;
+      if (f >= 1) { for (let k = 0; k < h - uh; k++) s += mol(165 + (k % 5) * 26, 90 + Math.floor(k / 5) * 14, "solid", "solid"); for (let k = 0; k < o - uo; k++) s += mol(165 + (k % 5) * 26, 105 + Math.floor(k / 5) * 14, "obj", "obj"); }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 130" role="img" aria-label="${h} hydrogen and ${o} oxygen molecules reacting">${s}</svg>`;
+      const lim = h === 2 * o ? "neither: exact ratio" : h < 2 * o ? "H₂" : "O₂";
+      $(".out", el).innerHTML = `Needed ratio H₂ : O₂ = 2 : 1<br>Limiting reactant: <b>${lim}</b><br>Water formed: <b>${w}</b> molecules${f >= 1 ? `<br>Left over: ${h - uh} H₂, ${o - uo} O₂` : ""}<br><small class="muted">Divide each amount by its coefficient: the smaller result is limiting (H₂: ${h}/2 = ${h / 2}, O₂: ${o}/1 = ${o}).</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 3000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $$("input", el).forEach(i => i.addEventListener("input", () => { simCancel(el, raf); f = 0; draw(); })); draw();
+  },
+  cheheat(el) {
+    el.innerHTML = `<span class="ex-t">Heat ice from −20 °C to steam at 120 °C</span><div class="btns"><button type="button" class="play">▶ Heat steadily</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    // time segments (arbitrary units): warm ice, melt, warm water, boil, warm steam
+    const SEG = [[0, 10, -20, 0, "solid warming"], [10, 25, 0, 0, "melting: solid + liquid"], [25, 45, 0, 100, "liquid warming"], [45, 95, 100, 100, "boiling: liquid + gas"], [95, 105, 100, 120, "gas warming"]], TT = 105;
+    let f = 0, raf = 0;
+    const at = t => { for (const s of SEG) if (t <= s[1]) return [s[2] + (s[3] - s[2]) * (t - s[0]) / (s[1] - s[0]), s[4]]; return [120, "gas warming"]; };
+    const X = t => 30 + t * 2.4, Y = T => 120 - (T + 20) * 0.75;
+    const draw = () => { const t = f * TT, [T, ph] = at(t);
+      let d = ""; for (let k = 0; k <= 210; k++) { const tt = Math.min(t, k / 2); const [Tk] = at(tt); d += `${k ? "L" : "M"}${X(tt).toFixed(1)},${Y(Tk).toFixed(1)}`; if (k / 2 >= t) break; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 140" role="img" aria-label="Heating curve of water with flat steps at 0 and 100 degrees"><line class="thin" x1="30" y1="128" x2="290" y2="128"/><line class="thin" x1="30" y1="10" x2="30" y2="128"/><line class="thin" x1="30" y1="${Y(0)}" x2="290" y2="${Y(0)}" stroke-dasharray="3 3"/><line class="thin" x1="30" y1="${Y(100)}" x2="290" y2="${Y(100)}" stroke-dasharray="3 3"/><text class="tick" x="26" y="${Y(0) + 4}" text-anchor="end">0</text><text class="tick" x="26" y="${Y(100) + 4}" text-anchor="end">100</text><text class="tick" x="290" y="138" text-anchor="end">heat added →</text><text class="tick" x="34" y="10">T (°C)</text><path class="ray" d="${d}" fill="none"/><circle class="dot" cx="${X(t).toFixed(1)}" cy="${Y(T).toFixed(1)}" r="4"/></svg>`;
+      $(".out", el).innerHTML = `T = <b>${T.toFixed(0)} °C</b> · ${ph}<br>${/ing:/.test(ph) ? `<span class="b">Flat: heat is breaking attractions, not speeding particles up.</span>` : "Sloped: heat raises the kinetic energy, so the temperature rises."}<br><small class="muted">Boiling takes far longer than melting: separating molecules completely needs much more energy (heat of vaporisation > heat of fusion).</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el), f0 = f >= 1 ? 0 : f; const step = n => { f = Math.min(1, f0 + (n - s0) / 9000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=r]', el).addEventListener("click", () => { simCancel(el, raf); f = 0; draw(); }); draw();
+  },
+  chegas(el) {
+    el.innerHTML = `<span class="ex-t">A gas in a cylinder with a free piston: PV = nRT</span><label>Temperature = <input type="range" min="150" max="600" step="50" value="300" data-v="t" aria-label="Temperature in kelvin"> <span data-o="t"></span> K</label><label>Pressure on piston = <input type="range" min="50" max="300" step="25" value="100" data-v="p" aria-label="Pressure in kilopascals"> <span data-o="p"></span> kPa</label><label>Amount = <input type="range" min="0.5" max="2" step="0.5" value="1" data-v="n" aria-label="Amount in moles"> <span data-o="n"></span> mol</label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Move particles</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, last = 0;
+    const P = Array.from({ length: 30 }, (_, k) => ({ x: 20 + (k * 67) % 150, y: ((k * 41 + 17) % 97) / 97, vx: Math.cos(k * 2.1), vy: Math.sin(k * 1.3) }));
+    const st = () => { const v = k => +$(`[data-v=${k}]`, el).value; return { T: v("t"), Pk: v("p"), n: v("n") }; };
+    const draw = () => { const { T, Pk, n } = st(), V = n * 8.314 * T / Pk, H = Math.min(125, V * 2.2);
+      $('[data-o=t]', el).textContent = T; $('[data-o=p]', el).textContent = Pk; $('[data-o=n]', el).textContent = n;
+      const top = 135 - H, cnt = Math.round(n * 15);
+      let s = `<path class="wire" d="M15 5V135H175V5"/><rect class="solid" x="16" y="${(top - 8).toFixed(1)}" width="158" height="8"/><line class="vec v2" x1="95" y1="${(top - 30).toFixed(1)}" x2="95" y2="${(top - 12).toFixed(1)}"/><polygon class="ah v2" points="95,${(top - 9).toFixed(1)} 90,${(top - 16).toFixed(1)} 100,${(top - 16).toFixed(1)}"/>`;
+      P.slice(0, cnt).forEach(p => s += `<circle class="dot" cx="${p.x.toFixed(1)}" cy="${(top + 4 + p.y * (H - 8)).toFixed(1)}" r="3"/>`);
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 190 140" role="img" aria-label="Gas cylinder: volume ${V.toFixed(1)} litres">${s}</svg>`;
+      $(".out", el).innerHTML = `V = nRT ÷ P = ${n} × 8.314 × ${T} ÷ ${Pk}<br>= <b>${V.toFixed(1)} L</b><br><small class="muted">Double T (kelvin) → V doubles (Charles). Double P → V halves (Boyle). Double n → V doubles (Avogadro). At 273 K and 101.3 kPa, 1 mol fills 22.4 L.</small>`; };
+    const loop = n => { if (!on) return; const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; const sp = Math.sqrt(st().T / 300) * 120;
+      P.forEach(p => { p.x += p.vx * sp * dt; p.y += p.vy * sp * dt / 100; if (p.x < 19 || p.x > 171) { p.vx *= -1; p.x = Math.max(19, Math.min(171, p.x)); } if (p.y < 0 || p.y > 1) { p.vy *= -1; p.y = Math.max(0, Math.min(1, p.y)); } });
+      draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop particles" : "▶ Move particles"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
+  cheprofile(el) {
+    el.innerHTML = `<span class="ex-t">Energy profile of a reaction</span><div class="btns" role="group" aria-label="Reaction type"><button type="button" data-k="exo" aria-pressed="true">Exothermic</button><button type="button" data-k="endo" aria-pressed="false">Endothermic</button><button type="button" data-c="1" aria-pressed="false">Add catalyst</button><button type="button" class="play">▶ React</button></div><label>Activation energy = <input type="range" min="20" max="120" step="10" value="80" data-v="ea" aria-label="Activation energy in kilojoules"> <span data-o="ea"></span> kJ</label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let kind = "exo", cat = false, f = -1, raf = 0;
+    const draw = () => { const Ea = +$('[data-v=ea]', el).value, Eu = cat ? Ea * 0.5 : Ea, R = 60, dH = kind === "exo" ? -50 : 40, Pn = R + dH, top = R + Eu;
+      $('[data-o=ea]', el).textContent = Ea;
+      const Y = e => 140 - e * 0.85, curve = h => { let d = ""; for (let k = 0; k <= 60; k++) { const x = k / 60, base = R + (Pn - R) * (3 * x * x - 2 * x * x * x), bump = (h - Math.max(R, Pn) + (Math.max(R, Pn) - base)) * Math.exp(-((x - 0.5) ** 2) / 0.02); d += `${k ? "L" : "M"}${(30 + x * 240).toFixed(1)},${Y(base + bump).toFixed(1)}`; } return d; };
+      let s = `<line class="thin" x1="30" y1="${Y(0)}" x2="280" y2="${Y(0)}"/><line class="thin" x1="30" y1="10" x2="30" y2="${Y(0)}"/><text class="tick" x="34" y="12">energy</text><text class="tick" x="280" y="${Y(0) + 12}" text-anchor="end">reaction progress →</text>`;
+      if (cat) s += `<path class="curve" d="${curve(R + Ea)}" fill="none" stroke-dasharray="4 4" style="opacity:.5"/>`;
+      s += `<path class="ray" d="${curve(top)}" fill="none"/><text class="tick" x="40" y="${Y(R) - 6}">reactants</text><text class="tick" x="270" y="${Y(Pn) - 6}" text-anchor="end">products</text>`;
+      s += `<line class="vec" x1="150" y1="${Y(R)}" x2="150" y2="${Y(top) + 4}"/><text class="tick" x="154" y="${(Y(R) + Y(top)) / 2}">Eₐ ${Eu}</text><line class="vec v2" x1="250" y1="${Y(R)}" x2="250" y2="${Y(Pn)}"/><text class="tick" x="236" y="${(Y(R) + Y(Pn)) / 2}" text-anchor="end">ΔH ${dH > 0 ? "+" : "−"}${Math.abs(dH)}</text>`;
+      if (f >= 0) { const x = Math.min(1, f), base = R + (Pn - R) * (3 * x * x - 2 * x * x * x), bump = (top - Math.max(R, Pn) + (Math.max(R, Pn) - base)) * Math.exp(-((x - 0.5) ** 2) / 0.02); s += `<circle class="dot" cx="${(30 + x * 240).toFixed(1)}" cy="${(Y(base + bump) - 6).toFixed(1)}" r="6"/>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 290 160" role="img" aria-label="${kind}thermic energy profile">${s}</svg>`;
+      $(".out", el).innerHTML = `${kind === "exo" ? `<b>Exothermic</b>: products lower, ΔH = −50 kJ (heat released, surroundings warm up)` : `<b>Endothermic</b>: products higher, ΔH = +40 kJ (heat absorbed, surroundings cool)`}<br>Activation energy: <b>${Eu} kJ</b>${cat ? ` <span class="g">(catalyst halves it; ΔH is unchanged)</span>` : ""}<br><small class="muted">Eₐ is the hill every collision must climb. Lower hill → more collisions succeed → faster reaction.</small>`; };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); kind = b.dataset.k; f = -1; draw(); }));
+    $("[data-c]", el).addEventListener("click", e => { cat = !cat; e.currentTarget.setAttribute("aria-pressed", cat); f = -1; draw(); });
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 2500); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-v=ea]', el).addEventListener("input", () => { f = -1; draw(); }); draw();
+  },
+  checollide(el) {
+    el.innerHTML = `<span class="ex-t">Collision theory: count the successful collisions</span><label>Temperature = <input type="range" min="200" max="600" step="50" value="300" data-v="t" aria-label="Temperature in kelvin"> <span data-o="t"></span> K</label><label>Particles of each reactant = <input type="range" min="4" max="16" step="2" value="8" data-v="n" aria-label="Number of particles of each reactant"> <span data-o="n"></span></label><label><input type="checkbox" data-v="c"> Add a catalyst (lower Eₐ)</label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Run</button><button type="button" data-k="r">Reset count</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, last = 0, hits = 0, good = 0, made = 0, P = [];
+    const v = k => +$(`[data-v=${k}]`, el).value, cat = () => $('[data-v=c]', el).checked;
+    const make = () => { const n = v("n"); P = []; for (let k = 0; k < 2 * n; k++) P.push({ x: 15 + (k * 61) % 250, y: 15 + (k * 37) % 110, a: k * 2.39, t: k % 2, p: false }); };
+    const draw = () => { $('[data-o=t]', el).textContent = v("t"); $('[data-o=n]', el).textContent = v("n");
+      const s = P.map(p => `<circle class="${p.p ? "dot" : p.t ? "solid" : "obj"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.p ? 7 : 6}"/>`).join("");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 280 140" role="img" aria-label="Particles moving and colliding in a box"><rect class="wire" x="4" y="4" width="272" height="132" rx="6" fill="none"/>${s}</svg>`;
+      $(".out", el).innerHTML = `Collisions: <b>${hits}</b> · successful: <b>${good}</b> (${hits ? Math.round(100 * good / hits) : 0}%)<br>Product particles: <b>${made}</b><br><small class="muted">A collision only reacts if it has at least Eₐ (and the right orientation). Hotter → more energetic collisions. More particles → more collisions. Catalyst → lower Eₐ, so more succeed.</small>`; };
+    const step = dt => { const sp = 40 * Math.sqrt(v("t") / 300), Ea = cat() ? 0.6 : 1.4;
+      P.forEach(p => { p.x += Math.cos(p.a) * sp * dt; p.y += Math.sin(p.a) * sp * dt; if (p.x < 10 || p.x > 270) { p.a = Math.PI - p.a; p.x = Math.max(10, Math.min(270, p.x)); } if (p.y < 10 || p.y > 130) { p.a = -p.a; p.y = Math.max(10, Math.min(130, p.y)); } });
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; if (a.p || b.p || a.t === b.t) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 12 && !a.cool && !b.cool) { hits++;
+        const e = (v("t") / 300) * (0.5 + ((hits * 7919) % 100) / 100); if (e > Ea) { good++; made++; a.p = true; b.x = 15 + (hits * 53) % 250; b.y = 15 + (hits * 31) % 110; b.p = true; } a.a += 2; b.a -= 2; a.cool = b.cool = 0.3; } }
+      P.forEach(p => { if (p.cool) p.cool = Math.max(0, p.cool - dt); }); };
+    const loop = n => { if (!on) return; const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; step(dt); draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    $('[data-k=r]', el).addEventListener("click", () => { hits = good = made = 0; make(); draw(); });
+    $$("input", el).forEach(i => i.addEventListener(i.type === "checkbox" ? "change" : "input", () => { hits = good = made = 0; make(); draw(); })); make(); draw();
+  },
+  cheequil(el) {
+    el.innerHTML = `<span class="ex-t">A ⇌ B: watch equilibrium form, then disturb it</span><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Run</button><button type="button" data-k="addA">Add A</button><button type="button" data-k="remB">Remove B</button><button type="button" data-k="heat">Heat (forward is exothermic)</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, last = 0, A, B, kf, kr, hist, t, msg;
+    const reset = () => { A = 40; B = 0; kf = 0.6; kr = 0.3; hist = []; t = 0; msg = "Only A at the start. Press Run."; };
+    const draw = () => { const W = 150, X = k => 140 + k / 60 * W;
+      let p = "", q = ""; hist.forEach((h, k) => { p += `${k ? "L" : "M"}${X(h[0]).toFixed(1)},${(120 - h[1] * 2).toFixed(1)}`; q += `${k ? "L" : "M"}${X(h[0]).toFixed(1)},${(120 - h[2] * 2).toFixed(1)}`; });
+      let dots = ""; for (let k = 0; k < Math.round(A); k++) dots += `<circle class="obj" cx="${10 + (k % 8) * 14}" cy="${12 + Math.floor(k / 8) * 13}" r="5"/>`;
+      for (let k = 0; k < Math.round(B); k++) dots += `<circle class="dot" cx="${10 + (k % 8) * 14}" cy="${128 - Math.floor(k / 8) * 13}" r="5"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 135" role="img" aria-label="Amounts of A and B over time">${dots}<line class="thin" x1="140" y1="120" x2="295" y2="120"/><line class="thin" x1="140" y1="20" x2="140" y2="120"/><path class="ray" d="${p}" fill="none"/><path class="wire" d="${q}" fill="none"/><text class="tick" x="292" y="132" text-anchor="end">time</text><text class="tick" x="144" y="16">A (orange) · B (dark)</text></svg>`;
+      const rf = kf * A, rr = kr * B, K = A > 0.01 ? B / A : 0;
+      $(".out", el).innerHTML = `[A] = ${A.toFixed(1)} · [B] = ${B.toFixed(1)}<br>Forward rate ${rf.toFixed(1)} · reverse rate ${rr.toFixed(1)} ${Math.abs(rf - rr) < 0.4 && t > 2 ? `<span class="g">(equal: equilibrium)</span>` : ""}<br>[B]/[A] = <b>${K.toFixed(2)}</b> (K<sub>eq</sub> = k<sub>f</sub>/k<sub>r</sub> = ${(kf / kr).toFixed(2)})<br><small class="muted">${msg}</small>`; };
+    const step = dt => { const d = (kf * A - kr * B) * dt * 0.8; A -= d; B += d; t += dt; if (!hist.length || t - hist[hist.length - 1][0] > 0.25) hist.push([t, A, B]); if (t > 60) { hist = hist.map(h => [h[0] - 0.25, h[1], h[2]]).slice(1); t -= 0.25; } };
+    const loop = n => { if (!on) return; const dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; step(dt * 2); draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Run"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { const k = b.dataset.k;
+      if (k === "r") reset(); else if (k === "addA") { A += 15; msg = "Le Chatelier: extra A is used up; the position shifts right, making more B. K is unchanged."; }
+      else if (k === "remB") { B = Math.max(0, B - 10); msg = "Le Chatelier: removing B shifts the position right to replace it. K is unchanged."; }
+      else { kr *= 1.8; msg = "Heating favours the endothermic (reverse) direction: the position shifts left and K gets smaller."; }
+      draw(); }));
+    reset(); draw();
+  },
+  chealkane(el) {
+    const PRE = ["", "meth", "eth", "prop", "but", "pent", "hex", "hept", "oct"], sub = n => String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
+    el.innerHTML = `<span class="ex-t">Build a hydrocarbon and name it</span><label>Carbon atoms = <input type="range" min="1" max="8" step="1" value="4" data-v="n" aria-label="Number of carbon atoms"> <span data-o="n"></span></label><div class="btns" role="group" aria-label="Bond type"><button type="button" data-b="1" aria-pressed="true">Single bonds only</button><button type="button" data-b="2" aria-pressed="false">One C=C</button><button type="button" data-b="3" aria-pressed="false">One C≡C</button></div><label>Multiple bond after carbon = <input type="range" min="1" max="4" step="1" value="1" data-v="p" aria-label="Position of the multiple bond"> <span data-o="p"></span></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let b = 1;
+    const draw = () => { let n = +$('[data-v=n]', el).value, p = +$('[data-v=p]', el).value; if (b > 1 && n < 2) n = 2;
+      const maxp = Math.max(1, Math.floor(n / 2)); if (p > maxp) p = maxp; $('[data-o=n]', el).textContent = n; $('[data-o=p]', el).textContent = b > 1 ? p : "–";
+      const H = b === 1 ? 2 * n + 2 : b === 2 ? 2 * n : 2 * n - 2, fam = ["", "alkane", "alkene", "alkyne"][b], suf = ["", "ane", "ene", "yne"][b];
+      const name = (b > 1 && n > 3 ? `${p}-` : "") + PRE[n] + suf, gen = ["", "CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₋₂"][b];
+      let s = ""; const X = k => 20 + k * 36, Y = k => 50 + (k % 2 ? 14 : -14);
+      for (let k = 0; k < n - 1; k++) { const bt = b > 1 && k === p - 1 ? b : 1; for (let j = 0; j < bt; j++) { const o = (j - (bt - 1) / 2) * 5; s += `<line class="wire" x1="${X(k)}" y1="${Y(k) + o}" x2="${X(k + 1)}" y2="${Y(k + 1) + o}"/>`; } }
+      for (let k = 0; k < n; k++) s += `<circle class="obj" cx="${X(k)}" cy="${Y(k)}" r="11"/><text class="tick" x="${X(k)}" y="${Y(k) + 4}" text-anchor="middle">C${k + 1}</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 ${Math.max(120, X(n - 1) + 24)} 100" role="img" aria-label="Carbon chain of ${name}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${name}</b> · C${sub(n)}H${sub(H)}<br>Family: ${fam} (${gen}) · ${b === 1 ? "saturated" : "unsaturated"}<br><small class="muted">Number the chain from the end nearest the multiple bond and give the lower number. Prefixes: meth 1, eth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8.</small>`; };
+    $$("[data-b]", el).forEach(x => x.addEventListener("click", () => { $$("[data-b]", el).forEach(y => y.setAttribute("aria-pressed", y === x)); b = +x.dataset.b; draw(); }));
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
+  chebenzene(el) {
+    el.innerHTML = `<span class="ex-t">Benzene: where are the double bonds?</span><div class="btns" role="group" aria-label="View"><button type="button" data-k="kek" aria-pressed="true">Kekulé structures</button><button type="button" data-k="del" aria-pressed="false">Delocalised ring</button><button type="button" data-k="br" aria-pressed="false">Add bromine</button><button type="button" class="play" aria-pressed="false">▶ Animate</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let mode = "kek", on = false, raf = 0, t = 0, last = 0;
+    const V = Array.from({ length: 6 }, (_, k) => [110 + 45 * Math.cos(Math.PI / 6 + k * Math.PI / 3), 70 + 45 * Math.sin(Math.PI / 6 + k * Math.PI / 3)]);
+    const draw = () => { let s = ""; const alt = Math.floor(t) % 2;
+      V.forEach((p, k) => { const q = V[(k + 1) % 6]; s += `<line class="wire" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`;
+        if (mode === "kek" && k % 2 === alt) { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, f = 0.82; s += `<line class="wire" x1="${(110 + (p[0] - 110) * f).toFixed(1)}" y1="${(70 + (p[1] - 70) * f).toFixed(1)}" x2="${(110 + (q[0] - 110) * f).toFixed(1)}" y2="${(70 + (q[1] - 70) * f).toFixed(1)}"/>`; }
+        const hx = 110 + (p[0] - 110) * 1.45, hy = 70 + (p[1] - 70) * 1.45; s += `<line class="thin" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}"/><text class="tick" x="${hx.toFixed(1)}" y="${(hy + 4).toFixed(1)}" text-anchor="middle">${mode === "br" && k === 4 && t > 1 ? "Br" : "H"}</text>`; });
+      if (mode !== "kek") s += `<circle class="ray" cx="110" cy="70" r="${(27 + (on ? Math.sin(t * 3) : 0)).toFixed(1)}" fill="none"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 220 140" role="img" aria-label="Benzene ring">${s}</svg>`;
+      $(".out", el).innerHTML = mode === "kek" ? `Two Kekulé structures, flipping. <b>Neither is real</b>: all six C–C bonds are the same length (between single and double).` : mode === "del" ? `The 6 π electrons spread round the whole ring (delocalised). This makes benzene <b>extra stable</b>.` : `${t > 1 ? `C₆H₆ + Br₂ → C₆H₅Br + HBr: <b>substitution</b>. One H is swapped, and the stable ring survives.` : "Press Animate…"}<br><small class="muted">An alkene would do addition (Br₂ adds across C=C). Benzene needs a catalyst (FeBr₃) and keeps its ring.</small>`; };
+    const loop = n => { if (!on) return; t += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); mode = b.dataset.k; t = 0; draw(); }));
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Animate"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    draw();
+  },
+  chefgroup(el) {
+    const G = [["Alkyl halide", "R–X", "–F, –Cl, –Br, –I", "chloromethane CH₃Cl", "prefix: fluoro-, chloro-, bromo-, iodo-", "Used in refrigerants and solvents."],
+      ["Alcohol", "R–OH", "hydroxyl", "ethanol CH₃CH₂OH", "suffix: -ol", "O–H allows hydrogen bonding: higher b.p., mixes with water."],
+      ["Ether", "R–O–R′", "ether oxygen", "diethyl ether C₂H₅OC₂H₅", "name both groups + ether", "No O–H, so lower b.p. than alcohols of similar size."],
+      ["Amine", "R–NH₂", "amino", "methylamine CH₃NH₂", "suffix: -amine", "Weak bases; smell of fish."],
+      ["Aldehyde", "R–CHO", "carbonyl at the chain end", "methanal HCHO", "suffix: -al", "Methanal (formaldehyde) preserves specimens."],
+      ["Ketone", "R–CO–R′", "carbonyl inside the chain", "propanone CH₃COCH₃", "suffix: -one", "Propanone (acetone) is a common solvent."],
+      ["Carboxylic acid", "R–COOH", "carboxyl", "ethanoic acid CH₃COOH", "suffix: -oic acid", "Weak acids: vinegar is ethanoic acid."],
+      ["Ester", "R–COO–R′", "ester", "ethyl ethanoate CH₃COOC₂H₅", "alkyl + -oate", "Fruity smells; made from acid + alcohol."],
+      ["Amide", "R–CONH₂", "amide", "ethanamide CH₃CONH₂", "suffix: -amide", "The peptide bond in proteins is an amide link."]];
+    el.innerHTML = `<span class="ex-t">Functional groups: the part that reacts</span><label>Group <select data-v="g" aria-label="Functional group">${G.map((g, k) => `<option value="${k}">${g[0]}</option>`).join("")}</select></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const g = G[+$('[data-v=g]', el).value];
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 220 80" role="img" aria-label="General formula ${g[1]}"><rect class="solid" x="10" y="20" width="60" height="40" rx="8"/><text class="lab" x="40" y="45" text-anchor="middle">R</text><line class="wire" x1="70" y1="40" x2="92" y2="40"/><rect class="obj" x="92" y="20" width="118" height="40" rx="8"/><text class="lab" x="151" y="45" text-anchor="middle">${g[1].replace(/^R–?/, "")}</text><text class="tick" x="40" y="74" text-anchor="middle">carbon chain</text><text class="tick" x="151" y="74" text-anchor="middle">${g[2]}</text></svg>`;
+      $(".out", el).innerHTML = `<b>${g[0]}</b>: ${g[1]}<br>Example: <b>${g[3]}</b><br>Naming: ${g[4]}<br><small class="muted">${g[5]}</small>`; };
+    $('[data-v=g]', el).addEventListener("change", draw); draw();
+  },
+  chepolymer(el) {
+    const M = [["Ethene → polyethene", "add", "CH₂=CH₂", "–CH₂–CH₂–", "bags, bottles"], ["Chloroethene → PVC", "add", "CH₂=CHCl", "–CH₂–CHCl–", "pipes"], ["Styrene → polystyrene", "add", "CH₂=CH–C₆H₅", "–CH₂–CH(C₆H₅)–", "foam cups"], ["Diacid + diamine → nylon", "cond", "HOOC–R–COOH + H₂N–R′–NH₂", "–CO–R–CO–NH–R′–NH–", "fibres, ropes"], ["Diacid + diol → polyester", "cond", "HOOC–R–COOH + HO–R′–OH", "–CO–R–CO–O–R′–O–", "clothing, PET bottles"]];
+    el.innerHTML = `<span class="ex-t">Link monomers into a polymer</span><label>Polymer <select data-v="m" aria-label="Polymer">${M.map((m, k) => `<option value="${k}">${m[0]}</option>`).join("")}</select></label><div class="btns"><button type="button" class="play">▶ Polymerise</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 0, raf = 0;
+    const draw = () => { const m = M[+$('[data-v=m]', el).value], n = 6, linked = Math.round(f * (n - 1)); let s = "";
+      for (let k = 0; k < n; k++) { const x = 20 + k * 40 - (k <= linked ? k * 6 * f : 0), y = 40 + (k > linked ? (k % 2 ? 22 : -8) : 0), cls = m[1] === "cond" ? (k % 2 ? "solid" : "obj") : "obj"; s += `<rect class="${cls}" x="${x.toFixed(1)}" y="${y}" width="30" height="20" rx="5"/>`; if (k && k <= linked) s += `<line class="wire" x1="${(x - 4 - 6 * f).toFixed(1)}" y1="50" x2="${x.toFixed(1)}" y2="50"/>`; if (m[1] === "cond" && k && k <= linked) s += `<text class="tick" x="${(x - 8).toFixed(1)}" y="${92 + (k % 2) * 10}" text-anchor="middle">H₂O</text>`; }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 270 110" role="img" aria-label="Monomers joining into a chain">${s}</svg>`;
+      $(".out", el).innerHTML = `${m[1] === "add" ? "<b>Addition polymer</b>: the C=C opens and monomers link; nothing is lost." : "<b>Condensation polymer</b>: two different monomers join and a small molecule (water) is lost at each link."}<br>Monomer: ${m[2]}<br>Repeating unit: <b>${m[3]}</b><br><small class="muted">Used for ${m[4]}. Thermoplastics soften when heated and can be reshaped; thermosets set hard for good.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 3000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-v=m]', el).addEventListener("change", () => { simCancel(el, raf); f = 0; draw(); }); draw();
+  },
+  chebiomol(el) {
+    const B = [["Protein", "amino acid", "peptide (amide)", "–CO–NH–", "enzymes, muscle, hormones, transport", "obj"], ["Carbohydrate", "monosaccharide (glucose)", "glycosidic", "–O–", "energy (starch, glycogen), structure (cellulose)", "solid"], ["Lipid (triglyceride)", "glycerol + 3 fatty acids", "ester", "–CO–O–", "long-term energy store, membranes, insulation", "obj"], ["Nucleic acid", "nucleotide", "phosphodiester", "sugar–phosphate", "stores and copies genetic information (DNA, RNA)", "solid"]];
+    el.innerHTML = `<span class="ex-t">The four biomolecules: build and break</span><label>Molecule <select data-v="b" aria-label="Biomolecule">${B.map((b, k) => `<option value="${k}">${b[0]}</option>`).join("")}</select></label><label>Units joined = <input type="range" min="2" max="8" step="1" value="4" data-v="n" aria-label="Number of units"> <span data-o="n"></span></label><div class="btns" role="group" aria-label="Reaction"><button type="button" data-k="join" aria-pressed="true">Join (condensation)</button><button type="button" data-k="split" aria-pressed="false">Split (hydrolysis)</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let mode = "join";
+    const draw = () => { const b = B[+$('[data-v=b]', el).value], tri = b[0].startsWith("Lipid"), n = tri ? 3 : +$('[data-v=n]', el).value; $('[data-o=n]', el).textContent = tri ? "3 (fixed)" : n;
+      const gap = mode === "join" ? 0 : 10, links = tri ? 3 : n - 1; let s = "";
+      if (tri) { s += `<rect class="solid" x="10" y="15" width="40" height="90" rx="6"/><text class="tick" x="30" y="64" text-anchor="middle">glycerol</text>`; for (let k = 0; k < 3; k++) s += `<rect class="obj" x="${54 + gap}" y="${18 + k * 30}" width="160" height="22" rx="6"/><text class="tick" x="${134 + gap}" y="${33 + k * 30}" text-anchor="middle">fatty acid</text>`; }
+      else for (let k = 0; k < n; k++) s += `<rect class="${b[5]}" x="${8 + k * (30 + gap)}" y="45" width="28" height="28" rx="${b[0] === "Carbohydrate" ? 4 : 14}"/>`;
+      s += `<text class="tick" x="135" y="125" text-anchor="middle">${mode === "join" ? `${links} × H₂O released` : `${links} × H₂O used`}</text>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 270 132" role="img" aria-label="${b[0]} made of ${tri ? "glycerol and three fatty acids" : n + " units"}">${s}</svg>`;
+      $(".out", el).innerHTML = `<b>${b[0]}</b><br>Building block: ${b[1]}<br>Link: ${b[2]} bond (${b[3]})<br>Job: ${b[4]}<br><small class="muted">${mode === "join" ? "Condensation: each new link releases one water." : "Hydrolysis (digestion): water splits each link. Enzymes speed it up."}</small>`; };
+    $$("[data-k]", el).forEach(x => x.addEventListener("click", () => { $$("[data-k]", el).forEach(y => y.setAttribute("aria-pressed", y === x)); mode = x.dataset.k; draw(); }));
+    $('[data-v=b]', el).addEventListener("change", draw); $('[data-v=n]', el).addEventListener("input", draw); draw();
+  },
+  chesolubility(el) {
+    const S = { "KNO₃": [13, 21, 32, 46, 64, 85, 106, 138, 169, 202, 246], "NaCl": [35.7, 35.8, 36, 36.3, 36.6, 37, 37.3, 37.8, 38.4, 39, 39.8], "KCl": [28, 31, 34, 37, 40, 43, 45.5, 48, 51, 54, 56] };
+    el.innerHTML = `<span class="ex-t">Solubility curves (grams per 100 g of water)</span><label>Salt <select data-v="s" aria-label="Salt">${Object.keys(S).map(k => `<option>${k}</option>`).join("")}</select></label><label>Temperature = <input type="range" min="0" max="100" step="10" value="40" data-v="t" aria-label="Temperature in degrees Celsius"> <span data-o="t"></span> °C</label><label>Salt added = <input type="range" min="10" max="200" step="5" value="50" data-v="m" aria-label="Mass added in grams"> <span data-o="m"></span> g</label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const nm = $('[data-v=s]', el).value, t = +$('[data-v=t]', el).value, m = +$('[data-v=m]', el).value, sol = S[nm][t / 10];
+      $('[data-o=t]', el).textContent = t; $('[data-o=m]', el).textContent = m;
+      const X = c => 30 + c * 2.5, Y = g => 125 - g * 0.45; let s = `<line class="thin" x1="30" y1="125" x2="285" y2="125"/><line class="thin" x1="30" y1="10" x2="30" y2="125"/><text class="tick" x="285" y="137" text-anchor="end">T (°C)</text><text class="tick" x="34" y="10">g / 100 g water</text>`;
+      Object.entries(S).forEach(([k, v]) => { s += `<path class="${k === nm ? "ray" : "thin"}" d="${v.map((g, i) => `${i ? "L" : "M"}${X(i * 10)},${Y(g).toFixed(1)}`).join("")}" fill="none"/><text class="tick" x="${X(100) - 2}" y="${Y(v[10]) - 4}" text-anchor="end">${k}</text>`; });
+      s += `<circle class="dot" cx="${X(t)}" cy="${Y(m).toFixed(1)}" r="5"/>`;
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 295 140" role="img" aria-label="Solubility curves with a point for your solution">${s}</svg>`;
+      const st = m < sol - 0.5 ? ["unsaturated", "g", `It could dissolve ${(sol - m).toFixed(1)} g more.`] : m <= sol + 0.5 ? ["saturated", "g", "Exactly on the curve: no more will dissolve."] : ["saturated with solid left over", "b", `${(m - sol).toFixed(1)} g stays undissolved (or the solution is supersaturated if it was cooled carefully).`];
+      $(".out", el).innerHTML = `Solubility of ${nm} at ${t} °C: <b>${sol} g</b> per 100 g water<br>You added ${m} g → <span class="${st[1]}">${st[0]}</span><br><small class="muted">${st[2]} Point below the curve: unsaturated. On it: saturated. Above it: excess solid or supersaturated.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); $('[data-v=s]', el).addEventListener("change", draw); draw();
+  },
+  cheph(el) {
+    const EX = [[1, "stomach acid"], [2.5, "lemon juice"], [3, "vinegar"], [5.5, "black coffee"], [7, "pure water"], [8, "sea water"], [9, "baking soda"], [11, "ammonia cleaner"], [13, "oven cleaner (NaOH)"]];
+    el.innerHTML = `<span class="ex-t">The pH scale: each step is ten times</span><label>pH = <input type="range" min="0" max="14" step="1" value="3" data-v="p" aria-label="pH"> <span data-o="p"></span></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const p = +$('[data-v=p]', el).value; $('[data-o=p]', el).textContent = p;
+      let s = ""; for (let k = 0; k <= 14; k++) { const hue = k < 7 ? 0 + k * 8 : k === 7 ? 120 : 180 + (k - 7) * 12; s += `<rect x="${8 + k * 19}" y="20" width="18" height="26" style="fill:hsl(${hue},70%,${k === p ? 45 : 70}%)"/><text class="tick" x="${17 + k * 19}" y="60" text-anchor="middle">${k}</text>`; }
+      s += `<polygon class="ah" points="${17 + p * 19},18 ${12 + p * 19},8 ${22 + p * 19},8"/>`;
+      const ex = EX.filter(e => Math.abs(e[0] - p) <= 0.6).map(e => e[1]).join(", ");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 70" role="img" aria-label="pH scale from 0 to 14 with pH ${p} marked">${s}</svg>`;
+      $(".out", el).innerHTML = `[H⁺] = 1 × 10<sup>−${p}</sup> M · [OH⁻] = 1 × 10<sup>−${14 - p}</sup> M<br>pOH = ${14 - p} · <b>${p < 7 ? "acidic" : p === 7 ? "neutral" : "basic"}</b>${ex ? ` (like ${ex})` : ""}<br><small class="muted">pH = −log[H⁺]; pH + pOH = 14; [H⁺][OH⁻] = 1 × 10⁻¹⁴. Down 1 pH unit = 10 times more H⁺.</small>`; };
+    $('[data-v=p]', el).addEventListener("input", draw); draw();
+  },
+  chetitrate(el) {
+    el.innerHTML = `<span class="ex-t">Titrate 25 mL of 0.10 M HCl with 0.10 M NaOH</span><div class="btns"><button type="button" class="play">▶ Run the burette</button><button type="button" data-k="r">Reset</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 0, raf = 0;
+    const pH = v => { const na = 2.5, nb = v * 0.1; if (Math.abs(nb - na) < 1e-9) return 7; if (nb < na) return -Math.log10((na - nb) / (25 + v)); return 14 + Math.log10((nb - na) / (25 + v)); };
+    const draw = () => { const v = f * 50, X = x => 30 + x * 5, Y = p => 125 - p * 8;
+      let d = ""; for (let k = 0; k <= v + 1e-9; k += 0.25) d += `${k ? "L" : "M"}${X(k).toFixed(1)},${Y(pH(k)).toFixed(1)}`;
+      const ph = pH(v), col = ph < 8.2 ? "none" : "hsl(320,80%,75%)";
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 140" role="img" aria-label="Titration curve of pH against volume of base added"><line class="thin" x1="30" y1="125" x2="285" y2="125"/><line class="thin" x1="30" y1="10" x2="30" y2="125"/><line class="thin" x1="30" y1="${Y(7)}" x2="285" y2="${Y(7)}" stroke-dasharray="3 3"/><line class="thin" x1="${X(25)}" y1="10" x2="${X(25)}" y2="125" stroke-dasharray="3 3"/><text class="tick" x="26" y="${Y(7) + 4}" text-anchor="end">7</text><text class="tick" x="${X(25)}" y="137" text-anchor="middle">25 mL</text><text class="tick" x="34" y="10">pH</text><path class="ray" d="${d}" fill="none"/><circle class="dot" cx="${X(v).toFixed(1)}" cy="${Y(ph).toFixed(1)}" r="4"/><rect x="250" y="70" width="30" height="40" rx="4" class="wire" style="fill:${col}"/><text class="tick" x="265" y="66" text-anchor="middle">flask</text></svg>`;
+      $(".out", el).innerHTML = `NaOH added: <b>${v.toFixed(1)} mL</b> · pH = <b>${ph.toFixed(2)}</b><br>${Math.abs(v - 25) < 0.3 ? `<span class="g">Equivalence point: moles of OH⁻ = moles of H⁺ (pH 7 for strong acid + strong base).</span>` : v < 25 ? "Acid still in excess." : "Base now in excess: phenolphthalein turns pink."}<br><small class="muted">Near 25 mL one drop changes the pH by several units: that steep jump is what the indicator detects.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el), f0 = f >= 1 ? 0 : f; const step = n => { f = Math.min(1, f0 + (n - s0) / 10000); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-k=r]', el).addEventListener("click", () => { simCancel(el, raf); f = 0; draw(); }); draw();
+  },
+  cheredox(el) {
+    const R = [["Zn + Cu²⁺ → Zn²⁺ + Cu", "Zn", 0, 2, "Cu", 2, 0, 2], ["2Na + Cl₂ → 2NaCl", "Na", 0, 1, "Cl", 0, -1, 2], ["2Mg + O₂ → 2MgO", "Mg", 0, 2, "O", 0, -2, 4], ["Fe₂O₃ + 3CO → 2Fe + 3CO₂", "C", 2, 4, "Fe", 3, 0, 6], ["2H₂ + O₂ → 2H₂O", "H", 0, 1, "O", 0, -2, 4]];
+    el.innerHTML = `<span class="ex-t">Follow the electrons</span><label>Reaction <select data-v="r" aria-label="Reaction">${R.map((r, k) => `<option value="${k}">${r[0]}</option>`).join("")}</select></label><div class="btns"><button type="button" class="play">▶ Transfer electrons</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let f = 0, raf = 0; const sg = n => n > 0 ? "+" + n : n < 0 ? "−" + (-n) : "0";
+    const draw = () => { const [eq, ox, o1, o2, rd, r1, r2, ne] = R[+$('[data-v=r]', el).value];
+      const x = 70 + f * 140, dots = Array.from({ length: Math.min(ne, 6) }, (_, k) => `<circle class="dot" cx="${(x + (k % 3) * 9).toFixed(1)}" cy="${48 + Math.floor(k / 3) * 9}" r="3.5"/>`).join("");
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 280 110" role="img" aria-label="Electrons moving from ${ox} to ${rd}"><circle class="obj" cx="50" cy="52" r="28"/><text class="lab" x="50" y="50" text-anchor="middle">${ox}</text><text class="tick" x="50" y="66" text-anchor="middle">${sg(f < 1 ? o1 : o2)}</text><circle class="solid" cx="230" cy="52" r="28"/><text class="lab" x="230" y="50" text-anchor="middle">${rd}</text><text class="tick" x="230" y="66" text-anchor="middle">${sg(f < 1 ? r1 : r2)}</text>${f > 0 && f < 1 ? dots : ""}<text class="tick" x="50" y="102" text-anchor="middle">oxidised</text><text class="tick" x="230" y="102" text-anchor="middle">reduced</text></svg>`;
+      $(".out", el).innerHTML = `${eq}<br><b>${ox}</b>: ${sg(o1)} → ${sg(o2)}, loses electrons → <b>oxidised</b> (it is the reducing agent)<br><b>${rd}</b>: ${sg(r1)} → ${sg(r2)}, gains electrons → <b>reduced</b> (it is the oxidising agent)<br>Electrons transferred in the equation as written: <b>${ne}</b><br><small class="muted">OIL RIG: Oxidation Is Loss, Reduction Is Gain. Electrons lost = electrons gained.</small>`; };
+    $(".play", el).addEventListener("click", () => { simCancel(el, raf); const s0 = simNow(el); const step = n => { f = Math.min(1, (n - s0) / 2200); draw(); if (f < 1) raf = simRAF(el, step); }; raf = simRAF(el, step); });
+    $('[data-v=r]', el).addEventListener("change", () => { simCancel(el, raf); f = 0; draw(); }); draw();
+  },
+  chegalvanic(el) {
+    const M = [["Mg", 2, -2.37], ["Al", 3, -1.66], ["Zn", 2, -0.76], ["Fe", 2, -0.44], ["Pb", 2, -0.13], ["Cu", 2, 0.34], ["Ag", 1, 0.80]];
+    const opt = sel => M.map((m, k) => `<option value="${k}"${k === sel ? " selected" : ""}>${m[0]} | ${m[0]}${m[1] > 1 ? m[1] : ""}+ (E° = ${m[2] > 0 ? "+" : "−"}${Math.abs(m[2]).toFixed(2)} V)</option>`).join("");
+    el.innerHTML = `<span class="ex-t">Build a galvanic cell</span><label>Left half-cell <select data-v="a" aria-label="Left half-cell">${opt(2)}</select></label><label>Right half-cell <select data-v="b" aria-label="Right half-cell">${opt(5)}</select></label><div class="btns"><button type="button" class="play" aria-pressed="false">▶ Run the cell</button></div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    let on = false, raf = 0, last = 0, ph = 0;
+    const draw = () => { const a = M[+$('[data-v=a]', el).value], b = M[+$('[data-v=b]', el).value], same = a === b, an = a[2] <= b[2] ? a : b, ca = an === a ? b : a, E = ca[2] - an[2], dir = an === a ? 1 : -1;
+      let s = `<path class="wire" d="M20 60V125H120V60M180 60V125H280V60"/><rect class="solid" x="21" y="80" width="98" height="44"/><rect class="solid" x="181" y="80" width="98" height="44"/><rect class="obj" x="60" y="40" width="14" height="70"/><rect class="obj" x="226" y="40" width="14" height="70"/><path class="wire" d="M67 40V15H233V40"/><circle class="obj" cx="150" cy="15" r="11"/><text class="tick" x="150" y="19" text-anchor="middle">V</text><path class="thin" d="M100 88V70H200V88" style="stroke-width:7;opacity:.5"/><text class="tick" x="150" y="66" text-anchor="middle">salt bridge</text><text class="tick" x="67" y="138" text-anchor="middle">${a[0]}</text><text class="tick" x="233" y="138" text-anchor="middle">${b[0]}</text>`;
+      if (!same) { s += `<text class="tick" x="67" y="34" text-anchor="middle">${an === a ? "anode (−)" : "cathode (+)"}</text><text class="tick" x="233" y="34" text-anchor="middle">${an === b ? "anode (−)" : "cathode (+)"}</text>`;
+        if (on || ph > 0) for (let k = 0; k < 5; k++) { const u = ((ph * 0.4 + k / 5) % 1), x = dir > 0 ? 67 + u * 166 : 233 - u * 166; s += `<circle class="dot" cx="${x.toFixed(1)}" cy="15" r="3.5"/>`; } }
+      $(".pic", el).innerHTML = `<svg class="fig" viewBox="0 0 300 145" role="img" aria-label="Galvanic cell with ${a[0]} and ${b[0]} electrodes">${s}</svg>`;
+      $(".out", el).innerHTML = same ? "Use two different metals: identical half-cells give 0 V." : `Anode (oxidation): <b>${an[0]} → ${an[0]}${an[1] > 1 ? an[1] : ""}⁺ + ${an[1]}e⁻</b><br>Cathode (reduction): <b>${ca[0]}${ca[1] > 1 ? ca[1] : ""}⁺ + ${ca[1]}e⁻ → ${ca[0]}</b><br>E°cell = E°cathode − E°anode = ${ca[2].toFixed(2)} − (${an[2].toFixed(2)}) = <b>${E.toFixed(2)} V</b><br><small class="muted">Electrons flow through the wire from anode to cathode; ions move through the salt bridge to keep each beaker neutral. The metal with the lower E° is the anode.</small>`; };
+    const loop = n => { if (!on) return; ph += last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; draw(); raf = simRAF(el, loop); };
+    $(".play", el).addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "❚❚ Stop" : "▶ Run the cell"; last = 0; if (on) raf = simRAF(el, loop); else simCancel(el, raf); });
+    $$("select", el).forEach(x => x.addEventListener("change", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) { f(el); if (/simRAF/.test(f.toString())) simBar(el); } });
 })();

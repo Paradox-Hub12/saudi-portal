@@ -215,3 +215,8 @@
 @media (prefers-reduced-motion:reduce){.explore .anim{animation:none!important}}
 .explore .simbar{align-items:center}.explore .simbar button{min-height:34px;padding:0 11px;font-size:14px}
 .explore .simbar .sim-l{margin-left:8px;font-size:13px;font-weight:700;opacity:.75}
+
+/* SAAT Chemistry (2026-12-14): its own subject colour (orange) on chemistry units and the chemistry hub */
+[data-subj="chemistry"]{--subj:#EA580C;--subj-soft:#FFF7ED}
+:root[data-theme="dark"] [data-subj="chemistry"]{--subj:#FB923C;--subj-soft:#2A1608}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-subj="chemistry"]{--subj:#FB923C;--subj-soft:#2A1608}}
