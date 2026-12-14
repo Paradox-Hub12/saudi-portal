@@ -1,0 +1,113 @@
+/* Shared shell: sidebar, top bar, bottom tabs and footer for every theme. Mobile first:
+   phones get a top bar + bottom tab bar + slide-in menu; the sidebar stays open from 1024px.
+   Apex keeps its own shell rules from skin-shihab.css; the layout rules below are for Pop and Rough Page (.sd:not(.sd-apex)). */
+
+/* ---------- brand: the original My Rough Page drawing, tinted to the theme ---------- */
+.mrp-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--course-ink);min-width:0}
+.mrp-brand-mark{flex:none;width:46px;height:37px;background:var(--course-accent-text);-webkit-mask:url(mrp-logo-lines.png) center/contain no-repeat;mask:url(mrp-logo-lines.png) center/contain no-repeat}
+.mrp-brand-name{font:700 21px/1 "Kalam",cursive;white-space:nowrap;letter-spacing:.005em}
+.sd-logo{padding:2px 6px 14px}
+.sh-logo-sm .mrp-brand-mark{width:38px;height:31px}
+.sh-logo-sm .mrp-brand-name{font-size:19px}
+
+/* ---------- sidebar contents (all themes) ---------- */
+.sd-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.sd-grp>summary::-webkit-details-marker{display:none}
+.sd-grp>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:6px;transition:transform .2s}
+.sd-grp:not([open])>summary::after{transform:rotate(-45deg)}
+.sd-soon{display:flex;align-items:center;gap:12px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--course-ink-soft);opacity:.65}
+.sd-soon em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.sd-streak{font-size:13px}
+
+/* ---------- footer (all themes) ---------- */
+.sd-foot{display:grid;gap:10px;font-size:13px;color:var(--course-ink-soft)}
+.sd-foot p{margin:0;max-width:62em}
+.sd-foot a{color:inherit}
+.sd-foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:14px}
+.sd-foot-links a{color:var(--course-ink);text-decoration:none}
+.sd-foot-links a:hover{text-decoration:underline}
+.sd-foot-logo .mrp-brand-mark{width:40px;height:32px}
+
+/* ---------- layout for Pop and Rough Page (Apex has its own in skin-shihab.css) ---------- */
+.sd:not(.sd-apex){--sd-side:var(--course-surface);display:block;min-height:100vh}
+.sh-cb{position:absolute;opacity:0;pointer-events:none}
+.sd:not(.sd-apex) .sh-side{position:fixed;left:0;top:0;bottom:0;width:284px;z-index:60;overflow:auto;background:var(--sd-side);border-right:1px solid var(--course-border);padding:18px 14px 24px;display:flex;flex-direction:column;gap:4px;transform:translateX(-105%);transition:transform .25s ease}
+.sh-cb:checked~.sd:not(.sd-apex) .sh-side{transform:none;box-shadow:0 0 60px rgb(0 0 0 / .25)}
+.sh-cb:checked~.sd:not(.sd-apex) .sh-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgb(0 0 0 / .45)}
+.sd:not(.sd-apex) .sh-scrim{display:none}
+.sd:not(.sd-apex) .sh-nav,.sd:not(.sd-apex) .sh-secs{display:grid;gap:2px}
+.sd:not(.sd-apex) .sh-nav a,.sd:not(.sd-apex) .sh-secs a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--course-ink-soft);font-weight:600;font-size:15px}
+.sd:not(.sd-apex) .sh-secs a{font-size:14px;padding:7px 12px}
+.sd:not(.sd-apex) .sh-nav a svg{width:20px;height:20px}
+.sd:not(.sd-apex) .sh-nav a:hover,.sd:not(.sd-apex) .sh-secs a:hover{background:var(--course-surface-raised);color:var(--course-ink)}
+.sd:not(.sd-apex) .sh-nav a[aria-current]{background:var(--course-tint);color:var(--course-ink);box-shadow:inset 3px 0 0 var(--course-accent)}
+.sd:not(.sd-apex) .sh-side-h{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--course-ink-soft);padding:16px 12px 6px}
+.sd:not(.sd-apex) .sh-ico{width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;background:var(--course-surface-raised);color:var(--course-accent-text);flex:none}
+.sd:not(.sd-apex) .sh-ico svg{width:16px;height:16px}
+.sd:not(.sd-apex) .sh-side-card{margin-top:auto;background:var(--course-surface-raised);border:1px solid var(--course-border);border-radius:16px;padding:12px}
+.sd:not(.sd-apex) .sh-side-card .sh-side-h{padding:0 0 8px;display:block}
+.sd:not(.sd-apex) .sh-side-row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sd:not(.sd-apex) .sh-streak{font-weight:800;color:var(--spark,#FF8A00)}
+.sd:not(.sd-apex) .sh-xp{font-size:13px;color:var(--course-ink-soft)}
+.sd:not(.sd-apex) .sh-xp b{color:var(--course-ink);font-size:16px}
+.sd:not(.sd-apex) .sh-main{min-width:0;padding-bottom:96px}
+.sd:not(.sd-apex) .sh-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 14px;background:color-mix(in srgb,var(--course-surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--course-border)}
+.sd:not(.sd-apex) .sh-burger{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--course-border);cursor:pointer;flex:none;color:var(--course-ink)}
+.sd:not(.sd-apex) .sh-burger svg{width:20px;height:20px}
+.sd:not(.sd-apex) .sh-crumbs{display:none;font-size:14px;color:var(--course-ink-soft);gap:8px;flex-wrap:wrap}
+.sd:not(.sd-apex) .sh-crumbs a{color:var(--course-ink-soft);text-decoration:none}
+.sd:not(.sd-apex) .sh-crumbs span:last-child{color:var(--course-ink)}
+.sd:not(.sd-apex) .sh-top-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.sd:not(.sd-apex) .sd-foot{padding:32px 18px 24px;border-top:1px solid var(--course-border);margin-top:48px}
+html:not([data-skin="apex"]) .sh-tabs{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:50;justify-content:space-around;background:color-mix(in srgb,var(--course-surface-raised) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--course-border);border-radius:22px;padding:6px;box-shadow:0 14px 40px -16px rgb(0 0 0 / .35)}
+html:not([data-skin="apex"]) .sh-tabs a{flex:1;display:grid;justify-items:center;gap:2px;padding:7px 4px;border-radius:16px;text-decoration:none;color:var(--course-ink-soft);font-size:12px;font-weight:700}
+html:not([data-skin="apex"]) .sh-tabs a svg{width:22px;height:22px}
+html:not([data-skin="apex"]) .sh-tabs a[aria-current]{background:var(--course-accent);color:var(--course-on-accent)}
+@media (max-width:420px){.sh-logo-sm .mrp-brand-name{font-size:17px}.sh-logo-sm .mrp-brand-mark{width:32px;height:26px}}
+@media (min-width:1024px){
+  .sd:not(.sd-apex){display:grid;grid-template-columns:272px minmax(0,1fr)}
+  .sd:not(.sd-apex) .sh-side{position:sticky;height:100vh;width:auto;transform:none;transition:none}
+  .sd:not(.sd-apex) .sh-burger,.sd:not(.sd-apex) .sh-logo-sm{display:none}
+  .sd:not(.sd-apex) .sh-crumbs{display:flex}
+  .sd:not(.sd-apex) .sh-top{padding:6px 28px}
+  .sd:not(.sd-apex) .sh-main{padding-bottom:0}
+  .sd:not(.sd-apex) .sd-foot{padding:36px 28px 28px}
+  html:not([data-skin="apex"]) .sh-tabs{display:none}
+}
+
+/* ---------- theme flavours ---------- */
+.sd-pop{--sd-side:color-mix(in srgb,var(--course-tint) 35%,var(--course-surface))}
+.sd-pop .sh-nav a[aria-current]{border-radius:999px;box-shadow:none;background:var(--course-ink);color:var(--course-surface)}
+.sd-pop .sh-ico{border-radius:10px}
+.sd-notebook{--sd-side:var(--course-surface)}
+.sd-notebook .sh-side{border-right:2px solid var(--stick,#16201C)}
+.sd-notebook .sh-nav a[aria-current]{background:var(--hl,#FFE58A);color:var(--course-ink);box-shadow:inset 3px 0 0 var(--course-accent)}
+.sd-notebook .sh-side-card{border:2px solid var(--stick,#16201C);box-shadow:3px 3px 0 var(--course-accent)}
+.sd-notebook .sh-side-h{font-family:"Kalam",cursive;font-size:15px;letter-spacing:.02em;text-transform:none}
+.sd-apex .sd-logo{padding:4px 8px 14px}
+.sd-apex .sh-side{gap:6px}
+.sd-apex .sd-grp>summary{list-style:none}
+.sd-apex .sd-foot{padding:40px 28px}
+.sd-apex .sh-logo-sm{padding:0}
+@media (prefers-reduced-motion:reduce){.sd .sh-side{transition:none}}
+@media (max-width:960px){.sd-apex .sh-top .sh-burger{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--course-border);cursor:pointer;color:var(--course-ink);flex:none}.sd-apex .sh-top .sh-burger svg{width:20px;height:20px}}
+.sd .sh-top-r{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.sd .sh-top-r>*{flex:none}
+.sd-tools{display:flex!important;align-items:center;gap:6px;flex-wrap:nowrap;margin:0;padding:0}
+.sd-tools .sd-theme{width:auto;padding:0 12px;font-weight:700;font-size:14px;text-decoration:none}
+@media (max-width:520px){.sd-tools .sd-theme,.sd-tools #lang-btn{display:none}.sd .sh-top-r .sk-theme-label{display:none}}
+@media (max-width:440px){.sd .sh-top-r .sk-theme-btn>span{display:none}.sd .sh-top-r .sk-theme-btn{width:42px;padding:0;justify-content:center}}
+/* GAT | SAAT switch in the sidebar: equal place for both, CSS only */
+.sd-sw{display:grid;gap:6px;margin-top:12px}
+.sd-sw>input{position:absolute;opacity:0;pointer-events:none}
+.sd-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--course-ink) 7%,transparent)}
+.sd-seg label{text-align:center;padding:8px 4px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;color:var(--course-ink-soft);white-space:nowrap}
+#sd-t-gat:checked~.sd-seg label[for="sd-t-gat"],#sd-t-saat:checked~.sd-seg label[for="sd-t-saat"]{background:var(--course-surface-raised);color:var(--course-ink);box-shadow:0 1px 3px rgb(0 0 0 / .15)}
+#sd-t-gat:focus-visible~.sd-seg label[for="sd-t-gat"],#sd-t-saat:focus-visible~.sd-seg label[for="sd-t-saat"]{outline:2px solid var(--course-accent-text);outline-offset:2px}
+.sd .sd-sw>.sd-p.sh-secs{display:none}
+#sd-t-gat:checked~.sd-p-gat,#sd-t-saat:checked~.sd-p-saat{display:grid}
+.sd .sd-all{font-weight:700!important;color:var(--course-accent-text)!important;font-size:13px!important}
+.sd-pop .sd-seg{border-radius:999px}.sd-pop .sd-seg label{border-radius:999px}
+.sd-notebook .sd-seg{border:2px solid var(--stick,#16201C);background:transparent}
+.sd-notebook #sd-t-gat:checked~.sd-seg label[for="sd-t-gat"],.sd-notebook #sd-t-saat:checked~.sd-seg label[for="sd-t-saat"]{background:var(--hl,#FFE58A);box-shadow:none}
+.sd-apex #sd-t-gat:checked~.sd-seg label[for="sd-t-gat"],.sd-apex #sd-t-saat:checked~.sd-seg label[for="sd-t-saat"]{background:var(--course-accent);color:var(--course-on-accent)}
