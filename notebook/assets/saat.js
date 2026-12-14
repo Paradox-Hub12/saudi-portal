@@ -465,6 +465,16 @@ const EX = {
       $(".pic", el).innerHTML = plane(-1.5, 11, -1, 7, 270, P => ({ under: under(P), over: over(P) }), "Three sides trying to form a triangle"); };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  polyang(el) {
+    const NM = { 3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 11: "11-gon", 12: "dodecagon" };
+    el.innerHTML = `<span class="ex-t">Regular polygon angles</span><label>sides n = <input type="range" min="3" max="12" step="1" value="5" data-v="n" aria-label="Number of sides"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const n = +$('[data-v=n]', el).value, pts = Array.from({ length: n + 1 }, (_, i) => { const t = Math.PI / 2 + 2 * Math.PI * i / n; return [2.6 * Math.cos(t), 2.6 * Math.sin(t)]; });
+      const fan = pts.slice(2, n).map(p => [pts[0], p]);
+      $(".pic", el).innerHTML = plane(-3.2, 3.2, -3.2, 3.2, 220, P => ({ under: P.fill(pts) + P.poly(pts) + fan.map(s => P.poly(s, "probe", true)).join(""), over: P.dot(...pts[0]) }), `Regular ${NM[n]} split into ${n - 2} triangles from one vertex`);
+      const S = (n - 2) * 180, I = S / n, E = 360 / n, f = v => +v.toFixed(2);
+      $(".out", el).innerHTML = `${n} sides: a <b>${NM[n]}</b><br>${n - 2} triangles from one vertex<br>Interior sum = (${n} − 2) × 180 = <b>${S}°</b><br>Each interior angle = <b>${f(I)}°</b><br>Each exterior angle = 360 ÷ ${n} = <b>${f(E)}°</b>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
