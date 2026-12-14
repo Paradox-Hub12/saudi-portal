@@ -475,6 +475,23 @@ const EX = {
       $(".out", el).innerHTML = `${n} sides: a <b>${NM[n]}</b><br>${n - 2} triangles from one vertex<br>Interior sum = (${n} − 2) × 180 = <b>${S}°</b><br>Each interior angle = <b>${f(I)}°</b><br>Each exterior angle = 360 ÷ ${n} = <b>${f(E)}°</b>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  quadfam(el) {
+    const S = {
+      Parallelogram: [[[0, 0], [5, 0], [6.5, 3], [1.5, 3]], [1, 0, 0, 1, 0]],
+      Rectangle: [[[0.5, 0], [6, 0], [6, 3], [0.5, 3]], [1, 1, 0, 1, 0]],
+      Rhombus: [[[0.5, 1.6], [3.3, 0], [6.1, 1.6], [3.3, 3.2]], [1, 0, 1, 1, 1]],
+      Square: [[[1.8, 0], [4.8, 0], [4.8, 3], [1.8, 3]], [1, 1, 1, 1, 1]],
+      Trapezoid: [[[0, 0], [6.5, 0], [5, 3], [1.5, 3]], [0, 1, 0, 0, 0]],
+      Kite: [[[3.3, 0], [5.3, 2.2], [3.3, 3.2], [1.3, 2.2]], [0, 0, 1, 0, 0]] };
+    const F = ["Both pairs of opposite sides parallel", "Diagonals equal", "Diagonals perpendicular", "Diagonals bisect each other", "Diagonals bisect the angles"];
+    const K = Object.keys(S);
+    el.innerHTML = `<span class="ex-t">Compare the quadrilateral family</span><div class="cells" role="group" aria-label="Shape">${K.map((k, n) => `<button type="button" data-k="${k}" aria-pressed="${n === 0}">${k}</button>`).join("")}</div><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const note = { Trapezoid: "Isosceles trapezoid: equal legs, equal base angles.", Kite: "One diagonal bisects the other and bisects its two end angles." };
+    const draw = k => { const [p, f] = S[k];
+      $(".pic", el).innerHTML = plane(-0.5, 7, -0.5, 3.7, 250, P => ({ under: P.fill([...p, p[0]]) + P.poly([...p, p[0]]) + P.poly([p[0], p[2]], "probe", true) + P.poly([p[1], p[3]], "probe", true), over: "" }), `${k} with both diagonals drawn`, 150);
+      $(".out", el).innerHTML = `<b>${k}</b><br>` + F.map((t, i) => `<span class="${f[i] ? "g" : "b"}">${f[i] ? "✓" : "✗"}</span> ${t}`).join("<br>") + (note[k] ? `<br><small class="muted">${note[k]}</small>` : ""); };
+    $$("[data-k]", el).forEach(b => b.addEventListener("click", () => { $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.k); })); draw(K[0]);
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
