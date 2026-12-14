@@ -541,7 +541,7 @@ const EX = {
     const sg = (v, t) => v === 0 ? `${t}²` : `(${t} ${v > 0 ? "−" : "+"} ${Math.abs(v)})²`, tm = (c, t) => c === 0 ? "" : ` ${c > 0 ? "+" : "−"} ${Math.abs(c)}${t}`;
     const draw = () => { const h = +$('[data-v=h]', el).value, k = +$('[data-v=k]', el).value, r = +$('[data-v=r]', el).value;
       const pts = Array.from({ length: 121 }, (_, i) => [h + r * Math.cos(i * Math.PI / 60), k + r * Math.sin(i * Math.PI / 60)]), C = h * h + k * k - r * r;
-      $(".pic", el).innerHTML = plane(-9, 9, -9, 9, 230, P => ({ under: P.poly(pts) + P.poly([[h, k], [h + r, k]], "probe", true), over: P.dot(h, k, false, `(${neg(h)}, ${neg(k)})`) }), "Circle with the chosen centre and radius");
+      $(".pic", el).innerHTML = plane(-8, 8, -8, 8, 230, P => ({ under: P.poly(pts) + P.poly([[h, k], [h + r, k]], "probe", true), over: P.dot(h, k, false, `(${neg(h)}, ${neg(k)})`, -20, -8) }), "Circle with the chosen centre and radius");
       $(".out", el).innerHTML = `<b>${sg(h, "x")} + ${sg(k, "y")} = ${r * r}</b><br>Centre (${neg(h)}, ${neg(k)}), radius ${r}<br><small class="muted">Expanded: x² + y²${tm(-2 * h, "x")}${tm(-2 * k, "y")}${tm(C, "")} = 0</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
