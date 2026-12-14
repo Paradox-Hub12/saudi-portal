@@ -657,6 +657,20 @@ const EX = {
       $(".out", el).innerHTML = `False in ${col.filter(c => !c).length} of 4 rows.` + (same.length ? `<br><b>Same column as: ${same.join(", ")}</b>, so they are equivalent.` : `<br><small class="muted">No other statement here has the same column.</small>`); };
     $$("[data-f]", el).forEach(b => b.addEventListener("click", () => { $$("[data-f]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(b.dataset.f); })); draw("imp");
   },
+  proofsteps(el) {
+    const P = [
+      { t: "Prove: if 3x − 7 = 11, then x = 6", s: [["3x − 7 = 11", "Given"], ["3x = 18", "Addition property of equality"], ["x = 6", "Division property of equality"]] },
+      { t: "Prove: if B is between A and C and AB = BC, then AC = 2AB", s: [["B is between A and C, AB = BC", "Given"], ["AC = AB + BC", "Segment addition postulate"], ["AC = AB + AB", "Substitution property"], ["AC = 2AB", "Simplify (distributive property)"]] },
+      { t: "Prove: vertical angles ∠1 and ∠3 are congruent", s: [["∠1 and ∠3 are vertical angles", "Given"], ["m∠1 + m∠2 = 180°, m∠2 + m∠3 = 180°", "Linear pair: supplementary"], ["m∠1 + m∠2 = m∠2 + m∠3", "Substitution (transitive) property"], ["m∠1 = m∠3", "Subtraction property of equality"]] }];
+    const R = ["Given", "Addition property of equality", "Division property of equality", "Segment addition postulate", "Substitution property", "Simplify (distributive property)", "Linear pair: supplementary", "Substitution (transitive) property", "Subtraction property of equality"];
+    el.innerHTML = `<span class="ex-t">Two-column proof: pick the reason for each step</span><div class="cells" role="group" aria-label="Proof">${P.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${i === 0}">Proof ${i + 1}</button>`).join("")}</div><div class="pf"></div><p class="out"></p>`;
+    let cur = 0, ok = [];
+    const draw = () => { const p = P[cur], n = ok.filter(Boolean).length;
+      $(".pf", el).innerHTML = `<p><b>${p.t}</b></p><table style="border-collapse:collapse;width:100%"><tr><th style="text-align:left;padding:4px 8px">Statement</th><th style="text-align:left;padding:4px 8px">Reason</th></tr>` + p.s.map(([st, r], i) => `<tr style="border-top:1px solid currentColor;border-color:rgba(127,127,127,.3)"><td style="padding:6px 8px">${i + 1}. ${st}</td><td style="padding:6px 8px">${ok[i] ? `<b>✓ ${r}</b>` : i === n ? `<select aria-label="Reason for step ${i + 1}" data-i="${i}"><option value="">Choose a reason…</option>${R.map(x => `<option>${x}</option>`).join("")}</select>` : `<span class="muted">…</span>`}</td></tr>`).join("") + `</table>`;
+      $(".out", el).innerHTML = n === p.s.length ? `<b>Proof complete.</b> Each step follows from the one before by a named rule.` : `Step ${n + 1} of ${p.s.length}.`;
+      const s = $("select", el); if (s) s.addEventListener("change", () => { if (s.value === p.s[n][1]) { ok[n] = true; draw(); } else { $(".out", el).innerHTML = `Not quite: “${s.value}” does not explain step ${n + 1}. Look at what changed from the line above.`; } }); };
+    $$("[data-p]", el).forEach(b => b.addEventListener("click", () => { $$("[data-p]", el).forEach(x => x.setAttribute("aria-pressed", x === b)); cur = +b.dataset.p; ok = []; draw(); })); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
