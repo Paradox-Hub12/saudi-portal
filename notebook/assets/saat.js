@@ -600,6 +600,15 @@ const EX = {
       $(".out", el).innerHTML = `(a + b)${sup(n)} =<br><b>${terms.join(" + ")}</b><br><small class="muted">${n + 1} terms. Powers of a go down, powers of b go up, and each term's powers add to ${n}. Coefficients sum to 2${sup(n)} = ${2 ** n}.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  dicegrid(el) {
+    el.innerHTML = `<span class="ex-t">Two dice: count the outcomes</span><label>sum = <input type="range" min="2" max="12" step="1" value="7" data-v="s" aria-label="Target sum"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const s = +$('[data-v=s]', el).value; let n = 0, h = `<table style="border-collapse:collapse;font-variant-numeric:tabular-nums;margin:auto"><tr><th style="padding:3px 6px">+</th>${[1, 2, 3, 4, 5, 6].map(b => `<th style="padding:3px 6px">${b}</th>`).join("")}</tr>`;
+      for (let a = 1; a <= 6; a++) { h += `<tr><th style="padding:3px 6px">${a}</th>`; for (let b = 1; b <= 6; b++) { const hit = a + b === s; n += hit; h += `<td style="padding:3px 8px;text-align:center;border:1px solid var(--brand-border,#ddd);${hit ? "background:var(--course-accent,#DB2777);color:#fff;font-weight:700" : ""}">${a + b}</td>`; } h += "</tr>"; }
+      $(".pic", el).innerHTML = h + "</table>";
+      const g = (a, b) => b ? g(b, a % b) : a, d = g(n, 36);
+      $(".out", el).innerHTML = `Sum ${s}: <b>${n}</b> of 36 outcomes<br>P = ${n}/36${d > 1 ? ` = <b>${n / d}/${36 / d}</b>` : ""}<br>P(not ${s}) = ${36 - n}/36<br><small class="muted">7 is the most likely sum: 6 ways.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
