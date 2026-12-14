@@ -367,6 +367,13 @@ const EX = {
       $(".out", el).innerHTML = `f(${L.toFixed(+r.value)}) = <b>${f(L).toFixed(+r.value)}</b><br>f(${R.toFixed(+r.value)}) = <b>${f(R).toFixed(+r.value)}</b><br>f(3) = 0 ÷ 0, undefined<br><small class="muted">Both sides close in on 6, so the limit is 6 even though f(3) does not exist.</small>`; };
     r.addEventListener("input", draw); draw();
   },
+  tangent(el) {
+    el.innerHTML = `<span class="ex-t">Explore the tangent to y = x²</span><label>a = <input type="range" min="-2" max="2" step="0.5" value="1" aria-label="Point of contact a"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const a = +r.value, m = 2 * a, c = a * a - m * a;
+      $(".pic", el).innerHTML = plane(-3, 3, -2, 6, 210, P => ({ under: P.fn(x => x * x, -3, 3) + P.fn(x => m * x + c, -3, 3, 2, "curve alt"), over: P.dot(a, a * a, false, `(${neg(a)}, ${a * a})`) }), "Parabola with a tangent line");
+      $(".out", el).innerHTML = `Slope f′(${neg(a)}) = 2(${neg(a)}) = <b>${neg(m)}</b><br>Tangent: y = ${m === 0 ? "" : (m === 1 ? "" : m === -1 ? "−" : neg(m)) + "x"}${m === 0 ? neg(c) : c ? (c > 0 ? " + " + c : " − " + -c) : ""}<br><small class="muted">${a === 0 ? "Slope 0: a horizontal tangent at the vertex." : a > 0 ? "Right of the vertex the slope is positive." : "Left of the vertex the slope is negative."}</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
