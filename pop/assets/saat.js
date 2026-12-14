@@ -374,6 +374,14 @@ const EX = {
       $(".out", el).innerHTML = `Slope f′(${neg(a)}) = 2(${neg(a)}) = <b>${neg(m)}</b><br>Tangent: y = ${m === 0 ? "" : (m === 1 ? "" : m === -1 ? "−" : neg(m)) + "x"}${m === 0 ? neg(c) : c ? (c > 0 ? " + " + c : " − " + -c) : ""}<br><small class="muted">${a === 0 ? "Slope 0: a horizontal tangent at the vertex." : a > 0 ? "Right of the vertex the slope is positive." : "Left of the vertex the slope is negative."}</small>`; };
     r.addEventListener("input", draw); draw();
   },
+  riemann(el) {
+    el.innerHTML = `<span class="ex-t">Explore right-endpoint rectangles under y = x² on [0, 2]</span><label>n = <input type="range" min="1" max="20" step="1" value="2" aria-label="Number of rectangles"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), draw = () => { const n = +r.value, w = 2 / n; let s = 0, rects = "";
+      for (let i = 1; i <= n; i++) { const x = i * w, h = x * x; s += h * w; rects += `<rect class="shade" x="0" y="0" width="0" height="0"/>`; }
+      $(".pic", el).innerHTML = plane(-0.5, 2.5, -0.5, 4.5, 210, P => { let u = ""; for (let i = 1; i <= n; i++) { const x = i * w; u += P.fill([[x - w, 0], [x - w, x * x], [x, x * x], [x, 0]]); } return { under: u + P.fn(x => x * x, -0.5, 2.2), over: "" }; }, "Rectangles under a parabola");
+      $(".out", el).innerHTML = `n = ${n} rectangles, width ${+w.toFixed(3)}<br>Estimate = <b>${s.toFixed(3)}</b><br>Exact ∫₀² x² dx = 8/3 ≈ <b>2.667</b><br><small class="muted">Right endpoints overestimate here because the curve is rising. More rectangles, smaller error.</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
