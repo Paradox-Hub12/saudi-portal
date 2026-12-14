@@ -398,6 +398,16 @@ const EX = {
       $(".out", el).innerHTML = `Slope m = <b>${fr(m)}</b><br>Perpendicular slope = <b>${p === null ? "undefined (vertical)" : fr(p)}</b><br>${p === null ? "" : `Product: ${fr(m)} × ${fr(p)} = −1`}<br><small class="muted">${m === 0 ? "A horizontal line is perpendicular to a vertical one." : "Flip the fraction and change the sign."}</small>`; };
     r.addEventListener("input", draw); draw();
   },
+  trisum(el) {
+    el.innerHTML = `<span class="ex-t">Explore the angle sum</span><label>∠A = <input type="range" min="10" max="150" step="5" value="50" data-v="a" aria-label="Angle A"></label><label>∠B = <input type="range" min="10" max="150" step="5" value="60" data-v="b" aria-label="Angle B"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { let A = +$('[data-v=a]', el).value, B = +$('[data-v=b]', el).value; const C = 180 - A - B, ok = C > 0;
+      if (ok) { const a = A * Math.PI / 180, b = B * Math.PI / 180, c = 6, L = c * Math.sin(b) / Math.sin(a + b), k = Math.min(1, 4.5 / (L * Math.sin(a))), Cx = L * Math.cos(a) * k, Cy = L * Math.sin(a) * k, c2 = c * k;
+        $(".pic", el).innerHTML = plane(-4, 10, -0.6, 5, 280, P => ({ under: P.poly([[0, 0], [c2, 0], [Cx, Cy], [0, 0]]), over: P.dot(0, 0, false, `A ${A}°`, -10, 16) + P.dot(c2, 0, false, `B ${B}°`, -30, 16) + P.dot(Cx, Cy, false, `C ${C}°`) }), "Triangle with its angles"); }
+      else $(".pic", el).innerHTML = "";
+      const ty = !ok ? "" : (A === 90 || B === 90 || C === 90) ? "right" : (A > 90 || B > 90 || C > 90) ? "obtuse" : "acute", is = ok && (A === B || B === C || A === C) ? (A === B && B === C ? ", equilateral" : ", isosceles") : ok ? ", scalene" : "";
+      $(".out", el).innerHTML = ok ? `∠C = 180 − ${A} − ${B} = <b>${C}°</b><br>Type: <b>${ty}${is}</b><br>Exterior angle at C = A + B = <b>${A + B}°</b>` : `<span class="b">∠A + ∠B = ${A + B}° ≥ 180°: no triangle</span>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
