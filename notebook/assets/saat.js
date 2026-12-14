@@ -570,6 +570,14 @@ const EX = {
       $(".out", el).innerHTML = `(x² − ${a * a}) / (x + ${a})<br>= (x − ${a})(x + ${a}) / (x + ${a})<br>= <b>x − ${a}</b>, for x ≠ −${a}<br><small class="muted">The graph is the line y = x − ${a} with a hole at x = −${a}, where the original was 0/0.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  ratgraph(el) {
+    el.innerHTML = `<span class="ex-t">Explore y = a/(x − h) + k</span><label>a = <input type="range" min="-4" max="4" step="1" value="2" data-v="a" aria-label="a"></label><label>h = <input type="range" min="-3" max="3" step="1" value="1" data-v="h" aria-label="h"></label><label>k = <input type="range" min="-3" max="3" step="1" value="-1" data-v="k" aria-label="k"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value || 1, h = +$('[data-v=h]', el).value, k = +$('[data-v=k]', el).value, f = x => a / (x - h) + k, cl = y => Math.max(-8, Math.min(8, y));
+      $(".pic", el).innerHTML = plane(-7, 7, -7, 7, 240, P => ({ under: P.poly([[h, -7], [h, 7]], "probe", true) + P.poly([[-7, k], [7, k]], "probe", true) + P.fn(x => cl(f(x)), -7, h - 0.02, 200) + P.fn(x => cl(f(x)), h + 0.02, 7, 200), over: "" }), "Graph of a rational function with its two asymptotes dashed", 230);
+      const hs = h === 0 ? "x" : `x ${h > 0 ? "−" : "+"} ${Math.abs(h)}`, ks = k === 0 ? "" : ` ${k > 0 ? "+" : "−"} ${Math.abs(k)}`;
+      $(".out", el).innerHTML = `y = ${neg(a)}/(${hs})${ks}<br>Vertical asymptote <b>x = ${neg(h)}</b><br>Horizontal asymptote <b>y = ${neg(k)}</b><br>Domain: all x except ${neg(h)}<br>Range: all y except ${neg(k)}<br><small class="muted">${a < 0 ? "a &lt; 0: branches in the other two corners." : "a &gt; 0: branches top-right and bottom-left."}</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
