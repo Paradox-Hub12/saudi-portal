@@ -525,6 +525,17 @@ const EX = {
       $(".out", el).innerHTML = `(x, y) → (${k}x, ${k}y)<br>` + S.map((p, i) => `${L[i]}(${p[0]}, ${p[1]}) → (${f(I[i][0])}, ${f(I[i][1])})`).join("<br>") + `<br><b>${kind}</b><br>Lengths × ${f(Math.abs(k))}, area × ${f(k * k)}`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  inscribed(el) {
+    el.innerHTML = `<span class="ex-t">Inscribed angle vs central angle</span><label>arc AB = <input type="range" min="20" max="180" step="10" value="100" data-v="a" aria-label="Arc AB in degrees"></label><label>move P = <input type="range" min="0" max="100" step="5" value="50" data-v="p" aria-label="Position of P"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const arc = +$('[data-v=a]', el).value, s = +$('[data-v=p]', el).value / 100, r = 2.5, rad = d => d * Math.PI / 180;
+      const a0 = -90 - arc / 2, a1 = -90 + arc / 2, A = [r * Math.cos(rad(a0)), r * Math.sin(rad(a0))], B = [r * Math.cos(rad(a1)), r * Math.sin(rad(a1))];
+      const tp = a1 + 12 + s * (360 - arc - 24), Pp = [r * Math.cos(rad(tp)), r * Math.sin(rad(tp))];
+      const circ = Array.from({ length: 121 }, (_, i) => [r * Math.cos(i * Math.PI / 60), r * Math.sin(i * Math.PI / 60)]);
+      const arcPts = Array.from({ length: 31 }, (_, i) => { const t = rad(a0 + arc * i / 30); return [r * Math.cos(t), r * Math.sin(t)]; });
+      $(".pic", el).innerHTML = plane(-3.2, 3.2, -3.2, 3.2, 230, P => ({ under: P.poly(circ, "curve alt") + P.poly(arcPts) + P.poly([A, [0, 0], B], "probe", true) + P.poly([A, Pp, B]), over: P.dot(0, 0, false, "O", 6, -6) + P.dot(...A, false, "A", -16, 14) + P.dot(...B, false, "B", 6, 14) + P.dot(...Pp, true, "P") }), "Circle with arc AB, central angle AOB and inscribed angle APB", 230);
+      $(".out", el).innerHTML = `Arc AB = <b>${arc}°</b><br>Central ∠AOB = <b>${arc}°</b><br>Inscribed ∠APB = <b>${arc / 2}°</b><br><small class="muted">Move P: the inscribed angle does not change.</small>${arc === 180 ? "<br><span class=\"g\">Semicircle: the angle is 90°.</span>" : ""}`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
