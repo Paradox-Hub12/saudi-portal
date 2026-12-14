@@ -563,6 +563,13 @@ const EX = {
       $(".out", el).innerHTML = `√(${sb}) = ${sc}<br>Squaring gives ${roots.length ? roots.map(x => `x = ${f(x)}`).join(" or ") : "no real roots"}.<br>${good.length ? `<span class="g">Solution: x = ${good.map(f).join(", ")}</span>` : `<span class="b">No solution</span>`}${bad.length ? `<br><span class="b">Extraneous: x = ${bad.map(f).join(", ")}</span> (there ${sc} is negative, but a square root is not)` : ""}`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  ratsimp(el) {
+    el.innerHTML = `<span class="ex-t">Cancel a factor, keep the hole</span><label>a = <input type="range" min="1" max="4" step="1" value="3" data-v="a" aria-label="a"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value;
+      $(".pic", el).innerHTML = plane(-6, 6, -9, 4, 240, P => ({ under: P.fn(x => x - a, -6, 6, 2), over: P.dot(-a, -2 * a, true, `hole (−${a}, −${2 * a})`, 8, 16) }), "Graph of a straight line with an open circle where the cancelled factor is zero", 220);
+      $(".out", el).innerHTML = `(x² − ${a * a}) / (x + ${a})<br>= (x − ${a})(x + ${a}) / (x + ${a})<br>= <b>x − ${a}</b>, for x ≠ −${a}<br><small class="muted">The graph is the line y = x − ${a} with a hole at x = −${a}, where the original was 0/0.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
