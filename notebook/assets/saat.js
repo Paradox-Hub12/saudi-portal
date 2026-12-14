@@ -390,6 +390,14 @@ const EX = {
     r.addEventListener("input", draw); draw();
   },
 
+  slopeperp(el) {
+    const S = [-3, -2, -1, -0.5, 0, 0.5, 1, 2, 3];
+    el.innerHTML = `<span class="ex-t">Explore y = mx and its perpendicular</span><label>m = <input type="range" min="0" max="8" step="1" value="6" aria-label="Slope m"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const r = $("input", el), fr = v => v === 0.5 ? "1/2" : v === -0.5 ? "−1/2" : neg(v), draw = () => { const m = S[+r.value], p = m === 0 ? null : -1 / m;
+      $(".pic", el).innerHTML = plane(-4, 4, -4, 4, 220, P => ({ under: P.fn(x => m * x, -4, 4, 2) + (p === null ? P.poly([[0, -4], [0, 4]], "curve alt") : P.fn(x => p * x, -4, 4, 2, "curve alt")) + P.poly([[0, 0], [1, 0], [1, m]], "probe", true), over: P.dot(1, m, false, `(1, ${fr(m)})`) }), "A line through the origin and its perpendicular");
+      $(".out", el).innerHTML = `Slope m = <b>${fr(m)}</b><br>Perpendicular slope = <b>${p === null ? "undefined (vertical)" : fr(p)}</b><br>${p === null ? "" : `Product: ${fr(m)} × ${fr(p)} = −1`}<br><small class="muted">${m === 0 ? "A horizontal line is perpendicular to a vertical one." : "Flip the fraction and change the sign."}</small>`; };
+    r.addEventListener("input", draw); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
