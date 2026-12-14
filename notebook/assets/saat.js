@@ -339,6 +339,14 @@ const EX = {
       $(".out", el).innerHTML = `Focus (0, ${p}), directrix y = ${neg(-p)}<br>Distance to focus = <b>${+d.toFixed(2)}</b><br>Distance to line = <b>${+d.toFixed(2)}</b><br><small class="muted">Every point on the parabola is the same distance from both.</small>`; };
     $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
   },
+  hyperb(el) {
+    el.innerHTML = `<span class="ex-t">Explore x²/a² − y²/b² = 1</span><label>a = <input type="range" min="1" max="4" step="1" value="4" data-v="a" aria-label="a"></label><label>b = <input type="range" min="1" max="4" step="1" value="3" data-v="b" aria-label="b"></label><div class="ex-row"><div class="pic"></div><p class="out"></p></div>`;
+    const draw = () => { const a = +$('[data-v=a]', el).value, b = +$('[data-v=b]', el).value, c = Math.sqrt(a * a + b * b), br = s => Array.from({ length: 81 }, (_, i) => { const t = (i - 40) / 16; return [s * a * Math.cosh(t), b * Math.sinh(t)]; });
+      $(".pic", el).innerHTML = plane(-7, 7, -6, 6, 230, P => ({ under: P.poly(br(1)) + P.poly(br(-1)) + P.fn(x => b / a * x, -7, 7, 2, "probe", true) + P.fn(x => -b / a * x, -7, 7, 2, "probe", true), over: P.dot(a, 0) + P.dot(-a, 0) + P.dot(c, 0, true, "F", 4, 16) + P.dot(-c, 0, true) }), "Hyperbola with asymptotes and foci");
+      const cs = Number.isInteger(c) ? c : "√" + (a * a + b * b);
+      $(".out", el).innerHTML = `Vertices (±${a}, 0)<br>c² = ${a * a} + ${b * b} = ${a * a + b * b}, foci (±${cs}, 0)<br>Asymptotes y = ±(${b}/${a})x<br>e = ${(c / a).toFixed(2)}<br><small class="muted">Bigger b/a: steeper asymptotes, wider branches.</small>`; };
+    $$("input", el).forEach(i => i.addEventListener("input", draw)); draw();
+  },
 };
 $$(".explore[data-explore]", unitEl).forEach(el => { const f = EX[el.dataset.explore]; if (f) f(el); });
 })();
