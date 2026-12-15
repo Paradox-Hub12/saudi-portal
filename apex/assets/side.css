@@ -27,6 +27,8 @@
 .sd-foot-links a{color:var(--course-ink);text-decoration:none}
 .sd-foot-links a:hover{text-decoration:underline}
 .sd-foot-logo .mrp-brand-mark{width:40px;height:32px}
+/* JustKnow mark (unchanged piece): top right, level with the logo; on phones it stays last */
+@media (min-width:641px){.sd-foot{grid-template-columns:1fr auto}.sd-foot>*{grid-column:1/-1}.sd-foot>.sd-foot-logo{grid-column:1;grid-row:1}.sd-foot>.sd-foot-maker{grid-column:2;grid-row:1;align-self:center}}
 
 /* ---------- layout for Pop and Rough Page (Apex has its own in skin-shihab.css) ---------- */
 .sd:not(.sd-apex){--sd-side:var(--course-surface);display:block;min-height:100vh}
