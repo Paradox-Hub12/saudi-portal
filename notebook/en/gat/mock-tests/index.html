@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GAT Mock Tests · English</title>
-<meta name="claude:search" content="Two full-length practice tests for the Saudi General Aptitude Test (GAT, Qudurat) in English. Each test has 120 multiple-choice questions in five timed sections of 24 questions and 25 minutes, mixing verbal and quantitative questions. At the end the student sees a score report by question type, a list of weak topics, and a review of every question with its explanation. Green and paper colors, works on a phone.">
+<meta name="claude:search" content="Eight full-length practice tests, labeled Easy, Medium or Hard, for the Saudi General Aptitude Test (GAT, Qudurat) in English. Each test has 120 multiple-choice questions in five timed sections of 24 questions and 25 minutes, mixing verbal and quantitative questions. At the end the student sees a score report by question type, a list of weak topics, and a review of every question with its explanation. Green and paper colors, works on a phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -46,9 +46,10 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);font-size:14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}}
-.choice{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
-.choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.choice b{font-family:var(--display);font-size:19px}
+.tcard{display:flex;flex-direction:column;gap:10px}
+.starts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:4px}
+.starts .btn{display:grid;gap:1px;justify-items:center;padding:11px 8px}
+.starts small{font-size:14px;font-weight:400}
 /* test bar */
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--line)}
 .timer{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:10px;background:var(--soft)}
@@ -81,6 +82,12 @@ table.data th{background:var(--soft)}
 .cmp>div{border:1.5px solid var(--line);border-radius:10px;padding:12px;text-align:center}
 .cmp .lab{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
 .cmp .val{font-size:20px}
+.lvl{display:inline-block;padding:3px 11px;border-radius:999px;font-size:14px;font-weight:700}
+.lvl.easy{background:var(--goodbg);color:var(--good)} .lvl.medium{background:var(--warnbg);color:var(--warn)} .lvl.hard{background:var(--badbg);color:var(--bad)}
+.figbox{display:grid;gap:4px;justify-items:center;padding:8px 0}
+.qfig{width:min(100%,330px);height:auto;max-height:280px;color:var(--ink)}
+.qfig text{font-family:var(--body)} .qfig .shade{fill:var(--soft)} .qfig .hole{fill:var(--card)}
+.bars{width:100%;max-width:520px;height:auto}
 .pie{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .pie svg{width:190px;height:190px;flex:none}
 .legend{display:grid;gap:5px;font-size:16px}
@@ -148,32 +155,28 @@ const SAAT_SOON = `<div class="card stack"><span class="eyebrow">Saudi SAAT (Tah
 function home(){
   stopTick(); S = null;
   const past = store.get(DONE) || {};
-  let pick = DATA.mocks[0].id, mode = "timed", exam = (location.hash==="#saat") ? "saat" : "gat";
+  let exam = (location.hash==="#saat") ? "saat" : "gat";
   const draw = () => {
     app.innerHTML = `
     <div class="row exam-tabs" role="tablist" aria-label="Exam"><button class="btn ${exam==="gat"?"primary":""}" role="tab" aria-selected="${exam==="gat"}" data-exam="gat">GAT mocks</button><button class="btn ${exam==="saat"?"primary":""}" role="tab" aria-selected="${exam==="saat"}" data-exam="saat">SAAT mocks · soon</button></div>
     ${exam==="saat" ? SAAT_SOON : `<header class="stack"><span class="eyebrow">Saudi GAT (Qudurat) · English</span>
       <h1>GAT mock tests</h1>
-      <p class="muted">Each test follows the real format: 120 questions in five sections. Every section has 24 questions, verbal first and then quantitative, and lasts 25 minutes. You cannot return to a section once it ends.</p></header>
-    <section class="stack"><h3>1. Choose a test</h3><div class="grid2">
-      ${DATA.mocks.map(m => `<button class="choice" data-mock="${m.id}" aria-pressed="${pick===m.id}"><b>${esc(m.name)}</b>
-        <span class="muted">120 questions · 5 sections · 125 minutes</span>
-        ${past[m.id] ? `<span class="pill">Last score: ${past[m.id].score} of 120 (${Math.round(past[m.id].score/1.2)}%)</span>` : `<span class="pill">Not taken yet</span>`}</button>`).join("")}
-    </div></section>
-    <section class="stack"><h3>2. Choose how to take it</h3><div class="grid2">
-      <button class="choice" data-mode="timed" aria-pressed="${mode==="timed"}"><b>Timed</b><span class="muted">Real conditions. 25 minutes for each section, and the section closes when the time ends.</span></button>
-      <button class="choice" data-mode="untimed" aria-pressed="${mode==="untimed"}"><b>Untimed</b><span class="muted">No time limit. Good for a first try. Your time is still recorded.</span></button>
-    </div></section>
+      <p class="muted">Each test follows the real format: 120 questions in five sections. Every section has 24 questions, verbal first and then quantitative. You cannot return to a section once it ends.</p></header>
+    <div class="grid2">
+      ${DATA.mocks.map(m => `<section class="card tcard" aria-label="${esc(m.name)}, ${esc(m.level||"")}"><div class="row"><h2>${esc(m.name)}</h2>${lvl(m)}</div>
+        ${m.note?`<p class="muted">${esc(m.note)}</p>`:""}
+        <p><span class="pill">${past[m.id] ? `Last score: ${past[m.id].score} of 120 (${Math.round(past[m.id].score/1.2)}%)` : "Not taken yet"}</span></p>
+        <div class="starts"><button class="btn primary" data-start="${m.id}" data-how="timed" aria-label="Start ${esc(m.name)}, timed">Start timed<small>125 minutes</small></button>
+          <button class="btn" data-start="${m.id}" data-how="untimed" aria-label="Start ${esc(m.name)}, untimed">Start untimed<small>No time limit</small></button></div></section>`).join("")}
+    </div>
     <div class="card stack"><h3>Before you start</h3>
-      <p>Use paper and a pen. Calculators are not allowed in the real test. There is no penalty for a wrong answer, so answer every question.</p>
-      <div class="row"><button class="btn primary" id="go">Start the test</button></div></div>`}`;
+      <p><b>Timed</b> is like the real test: 25 minutes for each section, and the section closes when the time ends. <b>Untimed</b> is good for a first try. Your time is still recorded.</p>
+      <p>Use paper and a pen. Calculators are not allowed in the real test. There is no penalty for a wrong answer, so answer every question.</p></div>`}`;
     app.querySelectorAll("[data-exam]").forEach(b => b.onclick = () => { exam = b.dataset.exam; draw(); });
     if (exam==="saat") return;
-    app.querySelectorAll("[data-mock]").forEach(b => b.onclick = () => { pick = b.dataset.mock; draw(); });
-    app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; draw(); });
-    document.getElementById("go").onclick = () => {
-      S = { mock:pick, mode, phase:"intro", sec:0, q:0, answers:{}, flags:{}, left:SECTION_SECONDS, used:[0,0,0,0,0], qtime:{} };
-      save(); route(); };
+    app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => {
+      S = { mock:b.dataset.start, mode:b.dataset.how, phase:"intro", sec:0, q:0, answers:{}, flags:{}, left:SECTION_SECONDS, used:[0,0,0,0,0], qtime:{} };
+      save(); route(); });
   };
   draw();
 }
@@ -181,7 +184,7 @@ function home(){
 /* ---------- section intro / pause ---------- */
 function intro(){
   const n = S.sec+1;
-  app.innerHTML = `<div class="card stack"><span class="eyebrow">${esc(mock().name)}</span>
+  app.innerHTML = `<div class="card stack"><div class="row"><span class="eyebrow">${esc(mock().name)}</span>${lvl(mock())}<span class="pill">${S.mode==="timed" ? "Timed" : "Untimed"}</span></div>
     <h1>Section ${n} of 5</h1>
     <p>24 questions${S.mode==="timed" ? " in 25 minutes" : ", no time limit"}. Questions 1 to 13 are verbal and 14 to 24 are quantitative. You can move between the questions of this section and mark any to come back to.</p>
     ${n>1 ? `<p class="muted">Section ${n-1} is closed. Take a short breath before you continue.</p>` : ""}
@@ -245,16 +248,29 @@ function pieSvg(ds){
   return `<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart">${out}</svg>
     <div class="legend">${labels.map((l,i) => `<div><span class="sw" style="background:var(--c${i%5+1})"></span>${esc(l)}: <b>${esc(raw[i])}</b></div>`).join("")}</div></div>`;
 }
+function barSvg(ds){
+  const months=ds.rows[0].slice(1), series=ds.rows.slice(1), max=Math.ceil(Math.max(...series.flatMap(s => s.slice(1)))/20)*20, W=520, H=270, x0=40, y0=232, ph=200, step=(W-x0-8)/months.length, bw=step*.34;
+  let o=""; for (let v=0; v<=max; v+=20) { const y=y0-ph*v/max; o+=`<line x1="${x0}" x2="${W}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${x0-8}" y="${y+5}" text-anchor="end">${v}</text>`; }
+  months.forEach((m,i) => { const cx=x0+step*(i+.5);
+    series.forEach((s,k) => { const h=ph*s[i+1]/max, x=cx+(k?1:-1-bw); o+=`<rect x="${x}" y="${y0-h}" width="${bw}" height="${h}" style="fill:var(--c${k+1})"/><text x="${x+bw/2}" y="${y0-h-5}" text-anchor="middle" font-weight="700">${s[i+1]}</text>`; });
+    o+=`<text x="${cx}" y="${y0+20}" text-anchor="middle">${esc(m)}</text>`; });
+  const alt=series.map(s => `${s[0]}: ${months.map((m,i) => `${m} ${s[i+1]}`).join(", ")}`).join(". ");
+  return `<div class="row" style="gap:18px">${series.map((s,k) => `<span><span class="sw" style="background:var(--c${k+1})"></span>${esc(s[0])}</span>`).join("")}</div><svg class="bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart. ${esc(alt)}" fill="currentColor" font-size="14">${o}</svg>`;
+}
+const tableHtml = d => `<table class="data">${d.rows.map((r,i) => `<tr>${r.map((c,j) => i&&j ? `<td>${esc(c)}</td>` : `<th scope="${i?"row":"col"}">${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
+const chartHtml = d => d.kind==="bar" ? barSvg(d) : d.kind==="table" ? tableHtml(d) : pieSvg(d);
+const figHtml = q => q.fig ? `<div class="figbox">${q.fig}${q.nts?`<span class="muted" style="font-size:14px">Not to scale</span>`:""}</div>` : "";
+const lvl = m => m.level ? `<span class="lvl ${m.level.toLowerCase()}">${esc(m.level)}</span>` : "";
 function context(q){
   if (q.passage) { const p=DATA.passages[q.passage]; return `<div class="card passage stack"><span class="eyebrow">Read the passage</span><h3>${esc(p.title)}</h3><div>${p.paras.map(x => `<p>${fmt(x)}</p>`).join("")}</div></div>`; }
-  if (q.dataset) { const d=DATA.datasets[q.dataset]; return `<div class="card stack"><span class="eyebrow">Use this chart</span><p><b>${esc(d.title.replace(/^Pie chart[^:]*: /,"").replace(/^./,c=>c.toUpperCase()))}</b></p>${pieSvg(d)}</div>`; }
+  if (q.dataset) { const d=DATA.datasets[q.dataset]; return `<div class="card stack"><span class="eyebrow">Use this ${d.kind==="table"?"table":"chart"}</span><p><b>${esc(d.title.replace(/^Pie chart[^:]*: /,"").replace(/^./,c=>c.toUpperCase()))}</b></p>${chartHtml(d)}</div>`; }
   return "";
 }
 function stemHtml(q){
   if (q.kind==="cmp") return `<p class="muted">Compare the two quantities.</p>${q.given?`<p class="stem">${fmt(q.given)}</p>`:""}
     <div class="cmp"><div><span class="lab">Column A</span><span class="val">${fmt(q.colA)}</span></div><div><span class="lab">Column B</span><span class="val">${fmt(q.colB)}</span></div></div>`;
   if (q.kind==="ana") return `<p class="muted">Choose the pair with the same relationship.</p><p class="ana">${fmt(q.stem)}</p>`;
-  return `${q.prompt?`<p class="muted">${esc(q.prompt)}</p>`:""}<p class="stem">${fmt(q.stem)}</p>`;
+  return `${q.prompt?`<p class="muted">${esc(q.prompt)}</p>`:""}<p class="stem">${fmt(q.stem)}</p>${figHtml(q)}`;
 }
 function drawQ(){
   const q=sec()[S.q], ctx=context(q), cur=S.answers[q.n];
@@ -299,7 +315,7 @@ function results(){
   const strong=groups.filter(x => x.p>=0.85 && x.b>=3).sort((x,y) => y.p-x.p || y.b-x.b).slice(0,5);
   const total=S.used.reduce((a,b)=>a+b,0);
   let filter="wrong";
-  app.innerHTML = `<header class="stack"><span class="eyebrow">${esc(mock().name)} · score report</span><h1>Your result</h1></header>
+  app.innerHTML = `<header class="stack"><div class="row"><span class="eyebrow">${esc(mock().name)} · score report</span>${lvl(mock())}</div><h1>Your result</h1></header>
     <div class="card"><div class="grid2">
       <div class="stack"><div><span class="big">${r.right}</span> <span class="muted">of 120 correct</span></div>
         <p><b>${pct}%</b> of the questions. ${skipped?`${skipped} left unanswered. `:""}</p>

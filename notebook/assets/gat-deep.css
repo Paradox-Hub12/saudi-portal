@@ -1,0 +1,135 @@
+/* GAT deep lessons (2026-12-23): ideas, rule cards, SVG figures and quick checks inside GAT lesson parts.
+   Loaded only on lesson pages that have a gat_deep/out/<CODE>.json (see build.py DEEP and guides/deep-lessons/BRIEF-GAT.md).
+   Everything is scoped under .deep, so no other GAT or SAAT page changes. Markup comes from saat/figures.py helpers
+   (idea, rule, rules, fig, Canvas, Plane) and gat_deep/gat_helpers.py (check, lab, sent, chip ...).
+   Colours: --subj follows the student's accent; --d2 (orange) and --d3 (blue) are fixed second and third series colours. */
+.deep{--subj:var(--course-accent-text,#0B6E4F);--d2:#C2410C;--d3:#1D4ED8;--d2bg:#FFEDD5;--d3bg:#DBEAFE;
+ --ok:var(--good,#15803D);--okbg:var(--goodbg,#E6F4EA);--no:var(--bad,#B91C1C);--nobg:var(--badbg,#FEE2E2);--warnc:#B45309;--warnbg2:#FEF3C7;
+ --s-ink:var(--ink);--s-soft:var(--muted);--s-line:var(--line);--s-card:var(--card);--s-bg:var(--paper);--s-acct:var(--course-accent-text,#0B6E4F);--s-tint:var(--soft)}
+:root[data-theme="dark"] .deep{--d2:#FB923C;--d3:#93C5FD;--d2bg:#3A2112;--d3bg:#152238;--warnc:#FACC15;--warnbg2:#2E260A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .deep{--d2:#FB923C;--d3:#93C5FD;--d2bg:#3A2112;--d3bg:#152238;--warnc:#FACC15;--warnbg2:#2E260A}}
+
+/* ideas and prose */
+.deep{display:grid;gap:14px;max-width:72ch}
+.deep .prose{display:grid;gap:12px;max-width:68ch;line-height:1.65}
+.deep h3.idea{margin:26px 0 0;font-size:clamp(20px,2.4vw,23px);line-height:1.25;font-family:var(--display)}
+.deep>h3.idea:first-child{margin-top:4px}
+.deep .idea span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--subj);margin-bottom:4px;font-family:var(--body)}
+.deep .lead-in{font-size:clamp(18px,2.2vw,20px);font-weight:600}
+.deep b.k1,.deep .k1{color:var(--subj)}.deep .k2{color:var(--d2)}.deep .k3{color:var(--d3)}
+
+/* rule cards */
+.deep .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.deep .rule{background:var(--s-bg);border:1.5px solid var(--s-line);border-left:5px solid var(--subj);border-radius:14px;padding:11px 14px;display:grid;gap:2px;align-content:start}
+.deep .rule b{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--subj)}
+.deep .rule strong{font-size:18px;line-height:1.35;font-weight:700}
+.deep .rule small{color:var(--s-soft);font-size:14.5px;line-height:1.4}
+.deep .eq{background:var(--s-bg);border:1px solid var(--s-line);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:600;overflow-x:auto}
+
+/* figures (classes match saat/figures.py Canvas and Plane). Label sizes are for a 340-unit viewBox: the narrowest phone
+   layout (apex, 390 px screen) draws it 284 px wide, so 16.5 px labels still show at 13.8 px. */
+.deep .sf{margin:4px 0;display:grid;gap:6px;justify-items:center}
+.deep .sf figcaption{font-size:15px;color:var(--s-soft);text-align:center;max-width:34em;line-height:1.45}
+.deep .fig{width:100%;max-width:420px;height:auto;display:block;overflow:visible}
+.deep .fig text{font-family:var(--body);display:inline}
+.deep .fig .lab{fill:var(--s-ink);font-size:17px;font-weight:700;color:inherit;margin:0}
+.deep .fig .lab.sm{font-size:16.5px;font-weight:600}
+.deep .fig .lab.big{font-size:20px;font-weight:800}
+.deep .fig .lab.ex,.deep .fig .lab.mut{fill:var(--s-soft);font-weight:600}
+.deep .fig .lab.c1{fill:var(--subj)}.deep .fig .lab.c2{fill:var(--d2)}.deep .fig .lab.c3{fill:var(--d3)}.deep .fig .lab.no{fill:var(--no)}.deep .fig .lab.ok{fill:var(--ok)}
+.deep .fig .grid{stroke:var(--s-line);stroke-width:.8;fill:none}
+.deep .fig .axis{stroke:var(--s-soft);stroke-width:1.4;fill:none}
+.deep .fig .tick{fill:var(--s-soft);font-size:16.5px}
+.deep .fig .curve{stroke:var(--subj);stroke-width:2.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.deep .fig .dash{stroke-dasharray:7 5}
+.deep .fig .shade{fill:var(--subj);fill-opacity:.18;stroke:none}
+.deep .fig .dot{fill:var(--subj);stroke:var(--s-card);stroke-width:1.5}
+.deep .fig .wire{stroke:var(--s-ink);stroke-width:2;fill:none;stroke-linejoin:round}
+.deep .fig .thin{stroke:var(--s-soft);stroke-width:1.3;fill:none}
+.deep .fig .obj{fill:var(--subj);fill-opacity:.16;stroke:var(--subj);stroke-width:1.8}
+.deep .fig .obj2{fill:var(--d2);fill-opacity:.18;stroke:var(--d2);stroke-width:1.8}
+.deep .fig .obj3{fill:var(--d3);fill-opacity:.16;stroke:var(--d3);stroke-width:1.8}
+.deep .fig .fill1{fill:var(--subj);fill-opacity:.5;stroke:var(--s-card);stroke-width:1.5}
+.deep .fig .fill2{fill:var(--d2);fill-opacity:.5;stroke:var(--s-card);stroke-width:1.5}
+.deep .fig .fill3{fill:var(--d3);fill-opacity:.5;stroke:var(--s-card);stroke-width:1.5}
+.deep .fig .strip2{fill:var(--d2);fill-opacity:.9;stroke:none}.deep .fig .strip3{fill:var(--d3);fill-opacity:.9;stroke:none}
+.deep .fig .ghost{fill:none;stroke:var(--s-soft);stroke-width:1.6;stroke-dasharray:6 5}
+.deep .fig .cut{fill:var(--no);fill-opacity:.12;stroke:var(--no);stroke-width:1.8;stroke-dasharray:6 4}
+.deep .fig .solid{fill:var(--s-soft);fill-opacity:.18;stroke:var(--s-soft);stroke-width:1.4}
+.deep .fig .vec{stroke:var(--subj);stroke-width:2.6;fill:none;stroke-linecap:round}
+.deep .fig .ah{fill:var(--subj)}
+.deep .fig .vec.v2{stroke:var(--d2)}.deep .fig .ah.v2{fill:var(--d2)}
+.deep .fig .vec.v3{stroke:var(--d3)}.deep .fig .ah.v3{fill:var(--d3)}
+.deep .fig .vec.vno{stroke:var(--no)}.deep .fig .ah.vno{fill:var(--no)}
+.deep .fig .box{fill:var(--s-card);stroke:var(--s-line);stroke-width:1.5}
+.deep .fig .boxk{fill:var(--okbg);stroke:var(--ok);stroke-width:1.8}
+.deep .fig .boxx{fill:var(--nobg);stroke:var(--no);stroke-width:1.5}
+
+/* text diagrams for verbal lessons: highlighted words, signal words, relationship chips */
+.deep .sent{font-size:19px;line-height:2.1;font-weight:500;background:var(--s-bg);border:1.5px solid var(--s-line);border-radius:14px;padding:10px 14px}
+.deep .hl1,.deep .hl2,.deep .hl3,.deep .hlno{padding:1px 6px;border-radius:7px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.deep .hl1{background:var(--s-tint);color:var(--subj)}
+.deep .hl2{background:var(--d2bg);color:var(--d2)}
+.deep .hl3{background:var(--d3bg);color:var(--d3)}
+.deep .hlno{background:var(--nobg);color:var(--no);text-decoration:line-through}
+.deep .chips{display:flex;flex-wrap:wrap;gap:8px}
+.deep .chip{border:1.5px solid var(--s-line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px;background:var(--s-card)}
+
+/* quick checks (markup and behaviour match the SAAT .qc block) */
+.deep .qc{border:2px dashed var(--s-line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;background:var(--s-card)}
+.deep .qc-q{margin:0;font-weight:600}
+.deep .qc-q b{color:var(--subj)}
+.deep .qc-o{display:flex;flex-wrap:wrap;gap:8px}
+.deep .qc-o .opt{flex:1 1 calc(50% - 8px);min-width:max-content;width:auto}
+@media(min-width:700px){.deep .qc-o:not(.long) .opt{flex-basis:110px}}
+.deep .qc-o.long .opt{flex-basis:100%;min-width:0}
+.deep .qc .opt{min-height:46px;padding:9px 12px;align-items:center}
+.deep .qc .opt .let{flex:none}
+.deep .qc .opt.right{color:inherit}
+.deep .qc-why{display:grid;gap:6px;font-size:15.5px;line-height:1.55;border-top:1px dashed var(--s-line);padding-top:10px}
+.deep .qc-why[hidden]{display:none}
+.deep .qc-why ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.deep .qc-why .v{font-weight:800}
+.deep .qc-why .v.g{color:var(--ok)}.deep .qc-why .v.b{color:var(--no)}
+
+/* labs that sit next to an explainer */
+.deep .lab-tasks{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.deep .explainer{margin-top:2px}
+@media (max-width:480px){.deep .rule strong{font-size:17px}.deep .sent{font-size:18px}}
+
+/* ==== reading kit R1–R11 (2026-12-23) ==== markup from gat_deep/R1.py (passage, room, proof, maplist, fold, tagtest).
+   Every selector needs an .rk class, so lessons without the reading kit do not change. .rk-e1 … .rk-e7: evidence that lights up
+   when question n of the same .rk-room is answered (gat-deep.js sets data-done on the .qc). */
+.deep .rk{margin:4px 0;border:1.5px solid var(--s-line);border-radius:16px;background:var(--s-card);padding:14px 16px;display:grid;gap:12px}
+.deep .rk-t{margin:0;font-weight:800;font-size:18px;line-height:1.3}
+.deep .rk-l{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.deep .rk-l>li{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.deep .rk-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--subj);color:var(--s-card)}
+.deep .rk-g{justify-self:start;font-weight:700;font-size:16px;line-height:1.3;padding:4px 11px;border-left:4px solid var(--subj);border-radius:4px 10px 10px 4px;background:var(--s-tint);color:var(--s-ink)}
+.deep .rk-x{grid-column:1/-1;font-size:17px;line-height:1.75;margin:0;max-width:none}
+.deep .rk-l>li.bare{display:block}.deep .rk-l>li.bare .rk-n{float:left;margin:1px 9px 0 0}
+.deep .rk-lit{font-weight:600;background:var(--okbg);border-radius:4px;padding:1px 0;text-decoration:underline;text-decoration-color:var(--ok);text-decoration-thickness:3px;text-underline-offset:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* kept apart from .rk-lit: a browser without :has() drops this whole rule */
+.deep .rk-room:has([data-rk="1"] .qc[data-done]) .rk-e1,
+.deep .rk-room:has([data-rk="2"] .qc[data-done]) .rk-e2,
+.deep .rk-room:has([data-rk="3"] .qc[data-done]) .rk-e3,
+.deep .rk-room:has([data-rk="4"] .qc[data-done]) .rk-e4,
+.deep .rk-room:has([data-rk="5"] .qc[data-done]) .rk-e5,
+.deep .rk-room:has([data-rk="6"] .qc[data-done]) .rk-e6,
+.deep .rk-room:has([data-rk="7"] .qc[data-done]) .rk-e7{font-weight:600;background:var(--okbg);border-radius:4px;padding:1px 0;text-decoration:underline;text-decoration-color:var(--ok);text-decoration-thickness:3px;text-underline-offset:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.deep .rk-turn{font-weight:800;color:var(--d2);white-space:nowrap}
+.deep .rk-ask{font-weight:800;border:2px solid var(--subj);border-radius:7px;padding:0 5px}
+.deep .rk-x sup{font-size:13.6px;font-weight:700;color:var(--s-soft);margin-right:3px;line-height:0}
+.deep .rk-room{display:grid;gap:12px}
+.deep .rk-ml{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.deep .rk-ml li{display:flex;gap:10px;align-items:center;padding:6px 10px;border:1.5px solid var(--s-line);border-radius:10px;font-weight:700;font-size:16px;line-height:1.35}
+.deep .rk-ml .rk-n{flex:none}
+.deep .rk-f>summary{cursor:pointer;font-weight:700;color:var(--subj);padding:10px 0}
+.deep .rk-proof{display:block;margin:8px 0 2px;padding:8px 12px;border-left:4px solid var(--ok);border-radius:4px 10px 10px 4px;background:var(--s-bg);line-height:1.75}
+.deep .rk-proof b{display:block;font-size:14px;color:var(--ok)}
+.deep .rk-tt{display:grid;gap:8px;width:100%}
+.deep .rk-tt>div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:9px 12px;border-radius:12px;border:2px dashed var(--no);font-size:16px;line-height:1.45}
+.deep .rk-tt>div.y{border:2px solid var(--ok);background:var(--okbg)}
+.deep .rk-tt i{font-style:normal;font-weight:800;color:var(--no);grid-row:span 2}.deep .rk-tt .y i{color:var(--ok)}
+@media(min-width:760px){.deep .rk-l>li:not(.bare){grid-template-columns:auto 1fr 190px;align-items:start}.deep .rk-l>li:not(.bare) .rk-x{grid-column:2;grid-row:1}.deep .rk-l>li:not(.bare) .rk-g{grid-column:3;grid-row:1;justify-self:stretch}}
+/* ==== end of reading kit ==== */

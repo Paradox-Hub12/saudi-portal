@@ -47,7 +47,7 @@
 /* teaching blocks */
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .rule{background:var(--s-bg);border:1px solid var(--s-line);border-radius:14px;padding:12px 14px;display:grid;gap:3px;align-content:start}
-.rule b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--subj)}
+.rule b{font-size:13px;letter-spacing:.02em;color:var(--subj)}
 .rule strong{font-size:18px;line-height:1.35}
 .rule small{color:var(--s-soft);font-size:14px}
 .eq{background:var(--s-bg);border:1px solid var(--s-line);border-radius:12px;padding:12px 16px;font-size:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow-x:auto}
@@ -223,3 +223,17 @@
 [data-subj="biology"]{--subj:#059669;--subj-soft:#ECFDF5}
 :root[data-theme="dark"] [data-subj="biology"]{--subj:#34D399;--subj-soft:#0A231B}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-subj="biology"]{--subj:#34D399;--subj-soft:#0A231B}}
+
+/* ground-up lessons: idea headings, prose, quick checks */
+.stage h3.idea,.idea{margin:30px 0 8px;font-size:23px;line-height:1.25}
+.idea span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--subj);margin-bottom:4px}
+.prose{max-width:68ch;line-height:1.65}
+.qc{border:1.5px dashed var(--s-line);border-radius:14px;padding:12px 14px;margin:14px 0;display:grid;gap:8px}
+.qc-q{margin:0}.qc-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.qc .opt{width:auto;text-align:left;margin:0;border:1.5px solid var(--s-line);background:transparent;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer;color:inherit}
+.qc .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.qc .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.qc-why{margin:0;font-size:15px}
+/* SAAT ol.steps: undo the GAT .steps grid from site.css (one column, inline bold labels) */
+ol.steps{grid-template-columns:1fr}
+ol.steps b{display:inline;font-family:inherit;font-size:inherit;margin:0}
