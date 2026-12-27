@@ -111,6 +111,7 @@ table.rep td.mt{width:38%}
 .why{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px}
 .confirm{border:1.5px solid var(--warn);background:var(--warnbg);border-radius:12px;padding:14px}
 [hidden]{display:none!important}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink)}a.btn.primary{color:var(--accent-ink)}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/skin-pop-tokens.css?v=d4ec6967"><script>window.MRP_ACCENTS={"violet": ["#6946D8", "#DDD5FF", "#C2ADFF", "#2E2745", "#1A1030"], "coral": ["#C2410C", "#FFE1D3", "#FFA98A", "#3F261E", "#2A1006"], "teal": ["#0F766E", "#D2F1EC", "#6EE0CF", "#163530", "#04201C"], "blue": ["#2563EB", "#DCE7FF", "#93B4FF", "#1C2846", "#0A1638"], "pink": ["#BE185D", "#FFDDE8", "#FF9EC0", "#3E1D2A", "#2E0718"]};window.MRP_DEFAULT="violet";window.MRP_DEFAULT_MODE="auto";window.MRP_MODE_KEY="skin-pop-mode";window.MRP_ACCENT_KEY="skin-pop-accent";(function(){try{var r=document.documentElement,m=localStorage.getItem(window.MRP_MODE_KEY)||window.MRP_DEFAULT_MODE;if(m==="dark"||m==="light")r.setAttribute("data-theme",m);var a=localStorage.getItem(window.MRP_ACCENT_KEY),c=window.MRP_ACCENTS[a];if(!c||a===window.MRP_DEFAULT)return;var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches),s=r.style;s.setProperty("--course-accent",d?c[2]:c[0]);s.setProperty("--course-accent-text",d?c[2]:c[0]);s.setProperty("--course-tint",d?c[3]:c[1]);s.setProperty("--course-on-accent",d?c[4]:"#FFFFFF")}catch(e){}})();</script><script src="../../../../themes.js" data-id="pop"></script><style>:root,:root[data-theme]{--paper:var(--course-surface);--card:var(--course-surface-raised);--ink:var(--course-ink);--muted:var(--course-ink-soft);--line:var(--course-border);--accent:var(--course-accent);--accent-ink:var(--course-on-accent);--soft:var(--course-tint);--c1:var(--course-accent);--good:var(--brand-success);--goodbg:var(--brand-success-bg);--bad:var(--brand-error);--badbg:var(--brand-error-bg);--display:var(--course-body-font);--body:var(--course-body-font)}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}:root,:root[data-theme]{--display:var(--course-heading-font)}.skin-bar{display:flex;gap:20px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--course-border);background:var(--course-surface-raised);font-family:var(--course-body-font)}.skin-bar a{color:var(--course-ink);text-decoration:none;font-weight:600;font-size:15px}.skin-bar a[aria-current]{color:var(--course-accent-text)}.skin-bar a:first-child{display:flex;gap:9px;align-items:center;font-family:var(--course-heading-font);font-size:24px;margin-right:auto}.skin-bar svg{width:32px;height:32px}.skin-bar .skin-theme svg{width:20px;height:20px}.skin-bar a:first-child span{white-space:nowrap}@media (max-width:480px){.skin-bar{gap:12px;padding:10px 14px}.skin-bar a{font-size:13px}.skin-bar a:first-child{font-size:18px}.skin-bar svg{width:26px;height:26px}}</style>
 <link rel="canonical" href="https://saudi.myroughpage.com/pop/en/gat/mock-tests/index.html">
 </head>
@@ -119,6 +120,7 @@ table.rep td.mt{width:38%}
 <main id="app" aria-live="polite"><p class="muted">Loading the tests…</p></main>
 <script>
 "use strict";
+if (location.hash === "#saat") location.replace("../../saat/mock-tests/index.html");
 const SECTION_SECONDS = 25*60, KEY = "gat-mock-state-v2", DONE = "gat-mock-results-v1";
 const VERBAL = ["Analogies","Odd one out","Sentence completion","Contextual error","Word meaning","Reading"];
 let DATA = null, S = null, tick = null;
@@ -140,16 +142,14 @@ fetch("mocks.json").then(r => r.json()).then(d => { DATA = d; const s = store.ge
 function route(){ stopTick(); window.scrollTo(0,0);
   ({home, intro, test, paused, results})[S ? S.phase : "home"](); }
 
-const SAAT_SOON = `<div class="card stack"><span class="eyebrow">Saudi SAAT (Tahsili) · English</span><h1>SAAT mock tests</h1><p>Coming soon. They will follow the real SAAT: 110 questions in five sections of 22, mixing biology, chemistry, physics and maths.</p><p class="muted">For now, practise with the GAT mock tests.</p></div>`;
 /* ---------- home ---------- */
 function home(){
   stopTick(); S = null;
   const past = store.get(DONE) || {};
-  let exam = (location.hash==="#saat") ? "saat" : "gat";
   const draw = () => {
     app.innerHTML = `
-    <div class="row exam-tabs" role="tablist" aria-label="Exam"><button class="btn ${exam==="gat"?"primary":""}" role="tab" aria-selected="${exam==="gat"}" data-exam="gat">GAT mocks</button><button class="btn ${exam==="saat"?"primary":""}" role="tab" aria-selected="${exam==="saat"}" data-exam="saat">SAAT mocks · soon</button></div>
-    ${exam==="saat" ? SAAT_SOON : `<header class="stack"><span class="eyebrow">Saudi GAT (Qudurat) · English</span>
+    <nav class="row exam-tabs" aria-label="Exam"><a class="btn primary" aria-current="page" href="../../gat/mock-tests/index.html">GAT mocks</a><a class="btn" href="../../saat/mock-tests/index.html">SAAT mocks</a></nav>
+    <header class="stack"><span class="eyebrow">Saudi GAT (Qudurat) · English</span>
       <h1>GAT mock tests</h1>
       <p class="muted">Each test follows the real format: 120 questions in five sections. Every section has 24 questions, verbal first and then quantitative. You cannot return to a section once it ends.</p></header>
     <div class="grid2">
@@ -161,9 +161,7 @@ function home(){
     </div>
     <div class="card stack"><h3>Before you start</h3>
       <p><b>Timed</b> is like the real test: 25 minutes for each section, and the section closes when the time ends. <b>Untimed</b> is good for a first try. Your time is still recorded.</p>
-      <p>Use paper and a pen. Calculators are not allowed in the real test. There is no penalty for a wrong answer, so answer every question.</p></div>`}`;
-    app.querySelectorAll("[data-exam]").forEach(b => b.onclick = () => { exam = b.dataset.exam; draw(); });
-    if (exam==="saat") return;
+      <p>Use paper and a pen. Calculators are not allowed in the real test. Try to answer every question, even when you have to choose between two options.</p></div>`;
     app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => {
       S = { mock:b.dataset.start, mode:b.dataset.how, phase:"intro", sec:0, q:0, answers:{}, flags:{}, left:SECTION_SECONDS, used:[0,0,0,0,0], qtime:{} };
       save(); route(); });

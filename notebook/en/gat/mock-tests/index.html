@@ -111,6 +111,7 @@ table.rep td.mt{width:38%}
 .why{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px}
 .confirm{border:1.5px solid var(--warn);background:var(--warnbg);border-radius:12px;padding:14px}
 [hidden]{display:none!important}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink)}a.btn.primary{color:var(--accent-ink)}
 </style><link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/brand/brand-tokens.css?v=88ef6775"><link rel="stylesheet" href="../../../assets/course-tokens.css?v=0798f9a0"><link rel="stylesheet" href="../../../assets/brand/brand-components.css?v=880a1ce9"><script>window.MRP_ACCENTS={"emerald": ["#0B6E4F", "#DDF3E9", "#6EE7B7", "#133227", "#062A1E"], "sky": ["#0369A1", "#E0F0FA", "#7DD3FC", "#10283A", "#05243A"], "violet": ["#6D28D9", "#EFE8FD", "#C4B5FD", "#251D40", "#1E1238"], "saffron": ["#9A5800", "#FCEFD8", "#FCD34D", "#33280F", "#2A1D00"], "rose": ["#BE123C", "#FDE7EC", "#FDA4AF", "#3A1A23", "#3A0A16"]};window.MRP_DEFAULT="emerald";window.MRP_DEFAULT_MODE="auto";(function(){try{var r=document.documentElement,m=localStorage.getItem("mrp-saudi-mode")||window.MRP_DEFAULT_MODE,a=localStorage.getItem("mrp-saudi-accent");if(m==="dark"||m==="light")r.setAttribute("data-theme",m);var c=window.MRP_ACCENTS[a];if(!c||a===window.MRP_DEFAULT)return;var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches),s=r.style;s.setProperty("--course-accent",d?c[2]:c[0]);s.setProperty("--course-accent-text",d?c[2]:c[0]);s.setProperty("--course-tint",d?c[3]:c[1]);s.setProperty("--course-on-accent",d?c[4]:"#FFFFFF")}catch(e){}})();</script><script src="../../../../themes.js" data-id="notebook"></script><style>:root,:root[data-theme]{--paper:var(--course-surface);--card:var(--course-surface-raised);--ink:var(--course-ink);--muted:var(--course-ink-soft);--line:var(--course-border);--accent:var(--course-accent);--accent-ink:var(--course-on-accent);--soft:var(--course-tint);--c1:var(--course-accent);--good:var(--brand-success);--goodbg:var(--brand-success-bg);--bad:var(--brand-error);--badbg:var(--brand-error-bg);--display:"Lexend",system-ui,sans-serif;--body:"Lexend",system-ui,sans-serif}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}.mrp-header__slot a[aria-current]{color:var(--course-accent-text);box-shadow:inset 0 -3px 0 var(--course-accent)}.mrp-header{position:static}</style>
 <link rel="canonical" href="https://saudi.myroughpage.com/pop/en/gat/mock-tests/index.html">
 </head>
@@ -129,6 +130,7 @@ table.rep td.mt{width:38%}
 <main id="app" aria-live="polite"><p class="muted">Loading the tests…</p></main>
 <script>
 "use strict";
+if (location.hash === "#saat") location.replace("../../saat/mock-tests/index.html");
 const SECTION_SECONDS = 25*60, KEY = "gat-mock-state-v2", DONE = "gat-mock-results-v1";
 const VERBAL = ["Analogies","Odd one out","Sentence completion","Contextual error","Word meaning","Reading"];
 let DATA = null, S = null, tick = null;
@@ -150,16 +152,14 @@ fetch("mocks.json").then(r => r.json()).then(d => { DATA = d; const s = store.ge
 function route(){ stopTick(); window.scrollTo(0,0);
   ({home, intro, test, paused, results})[S ? S.phase : "home"](); }
 
-const SAAT_SOON = `<div class="card stack"><span class="eyebrow">Saudi SAAT (Tahsili) · English</span><h1>SAAT mock tests</h1><p>Coming soon. They will follow the real SAAT: 110 questions in five sections of 22, mixing biology, chemistry, physics and maths.</p><p class="muted">For now, practise with the GAT mock tests.</p></div>`;
 /* ---------- home ---------- */
 function home(){
   stopTick(); S = null;
   const past = store.get(DONE) || {};
-  let exam = (location.hash==="#saat") ? "saat" : "gat";
   const draw = () => {
     app.innerHTML = `
-    <div class="row exam-tabs" role="tablist" aria-label="Exam"><button class="btn ${exam==="gat"?"primary":""}" role="tab" aria-selected="${exam==="gat"}" data-exam="gat">GAT mocks</button><button class="btn ${exam==="saat"?"primary":""}" role="tab" aria-selected="${exam==="saat"}" data-exam="saat">SAAT mocks · soon</button></div>
-    ${exam==="saat" ? SAAT_SOON : `<header class="stack"><span class="eyebrow">Saudi GAT (Qudurat) · English</span>
+    <nav class="row exam-tabs" aria-label="Exam"><a class="btn primary" aria-current="page" href="../../gat/mock-tests/index.html">GAT mocks</a><a class="btn" href="../../saat/mock-tests/index.html">SAAT mocks</a></nav>
+    <header class="stack"><span class="eyebrow">Saudi GAT (Qudurat) · English</span>
       <h1>GAT mock tests</h1>
       <p class="muted">Each test follows the real format: 120 questions in five sections. Every section has 24 questions, verbal first and then quantitative. You cannot return to a section once it ends.</p></header>
     <div class="grid2">
@@ -171,9 +171,7 @@ function home(){
     </div>
     <div class="card stack"><h3>Before you start</h3>
       <p><b>Timed</b> is like the real test: 25 minutes for each section, and the section closes when the time ends. <b>Untimed</b> is good for a first try. Your time is still recorded.</p>
-      <p>Use paper and a pen. Calculators are not allowed in the real test. There is no penalty for a wrong answer, so answer every question.</p></div>`}`;
-    app.querySelectorAll("[data-exam]").forEach(b => b.onclick = () => { exam = b.dataset.exam; draw(); });
-    if (exam==="saat") return;
+      <p>Use paper and a pen. Calculators are not allowed in the real test. Try to answer every question, even when you have to choose between two options.</p></div>`;
     app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => {
       S = { mock:b.dataset.start, mode:b.dataset.how, phase:"intro", sec:0, q:0, answers:{}, flags:{}, left:SECTION_SECONDS, used:[0,0,0,0,0], qtime:{} };
       save(); route(); });
