@@ -30,6 +30,7 @@
 
 /* three main cards */
 .hm-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hm-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.hm-minis .hm-cat{grid-template-columns:auto 1fr}
 .hm-big{--hm-c:var(--hm-g);display:grid;gap:4px;align-content:start;padding:22px;border-radius:calc(var(--hm-r) + 4px);background:var(--course-surface-raised);border:1.5px solid var(--course-border);min-height:220px;transition:transform .15s}
 .hm-big.s{--hm-c:var(--hm-s)}.hm-big.m{--hm-c:var(--hm-m)}
 .hm-big:hover{transform:translateY(-3px)}

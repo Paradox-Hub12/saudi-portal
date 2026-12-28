@@ -1,0 +1,2948 @@
+{
+ "exam": "GAT",
+ "minutes": 21,
+ "tests": [
+  {
+   "id": "gat-mini1",
+   "name": "Mini Test 1",
+   "level": "Medium",
+   "qs": [
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "RECIPE : DISH",
+     "opts": [
+      "pattern : dress",
+      "spice : flavor",
+      "cook : meal",
+      "oven : bread"
+     ],
+     "why": "A recipe is the plan that you follow to make a dish. A pattern is the plan that you follow to make a dress. An oven is the place where bread is baked, a cook is the person who makes a meal, and a spice adds flavor.",
+     "d": 2,
+     "t": 40,
+     "topic": "A1",
+     "area": "Analogies",
+     "n": 1,
+     "ans": 0
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "RUNG : LADDER",
+     "opts": [
+      "train : rail",
+      "house : floor",
+      "climber : mountain",
+      "key : piano"
+     ],
+     "why": "A ladder has a row of rungs that you step on, and a piano has a row of keys that you press: the first is one of the parts of the second. House and floor are in the wrong order: the whole comes first. A climber goes up a mountain, and a train runs on a rail, but neither is a part of the other.",
+     "d": 1,
+     "t": 35,
+     "topic": "A4",
+     "area": "Analogies",
+     "n": 2,
+     "ans": 3
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "SCULPTOR : CHISEL",
+     "opts": [
+      "baker : bread",
+      "surgeon : scalpel",
+      "patient : medicine",
+      "painter : canvas"
+     ],
+     "why": "A sculptor cuts with a chisel, and a surgeon cuts with a scalpel. A canvas is what a painter paints on, not the tool. Bread is what a baker makes. A patient takes medicine but does not work with it.",
+     "d": 1,
+     "t": 35,
+     "topic": "A6",
+     "area": "Analogies",
+     "n": 3,
+     "ans": 1
+    },
+    {
+     "type": "Odd one out",
+     "kind": "mc",
+     "stem": "Which of the following is the odd one out?",
+     "opts": [
+      "Butterfly",
+      "Beetle",
+      "Ant",
+      "Spider"
+     ],
+     "why": "All four are small animals, so that group is too wide. An ant, a beetle and a butterfly are insects and have six legs. A spider has eight legs and is not an insect.",
+     "d": 1,
+     "t": 35,
+     "topic": "O1",
+     "area": "Odd one out",
+     "n": 4,
+     "ans": 3
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "The report was so full of technical terms that most readers found it ______, and only a few experts could ______ it.",
+     "opts": [
+      "confusing ... follow",
+      "clear ... enjoy",
+      "simple ... explain",
+      "confusing ... misread"
+     ],
+     "why": "Too many technical terms make a text confusing, and \"only a few experts\" are those who can still follow it. If only the experts misread it, the others would have understood it better than they did. \"Simple\" and \"clear\" do not agree with a text full of technical terms.",
+     "d": 1,
+     "t": 45,
+     "topic": "S1",
+     "area": "Sentence completion",
+     "n": 5,
+     "ans": 0
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "After [[b]]sunset[[/b]] the old road is dark and full of [[b]]holes[[/b]], so careful drivers are [[b]]glad[[/b]] to take it and prefer the new [[b]]highway[[/b]].",
+     "opts": [
+      "sunset",
+      "holes",
+      "glad",
+      "highway"
+     ],
+     "why": "A word that would fit: slow. The holes are a reason to avoid the road, and the drivers prefer another one.",
+     "d": 1,
+     "t": 40,
+     "topic": "C1",
+     "area": "Contextual error",
+     "n": 6,
+     "ans": 2
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "The doctor told him to eat [[b]]less[[/b]] [[b]]salt[[/b]], because too much of it raises blood pressure, and [[b]]low[[/b]] blood pressure harms the heart over the [[b]]years[[/b]].",
+     "opts": [
+      "less",
+      "salt",
+      "low",
+      "years"
+     ],
+     "why": "A word that would fit: high. The danger must be the thing that too much salt causes.",
+     "d": 2,
+     "t": 45,
+     "topic": "C2",
+     "area": "Contextual error",
+     "n": 7,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P1",
+     "stem": "Which sentence best states the main idea of the passage?",
+     "opts": [
+      "Trees that live in salt water grow faster than others.",
+      "Trees once thought useless have proved to be of value.",
+      "Fishermen have planted the trees that they once cut down.",
+      "Coasts are healthier where there are no houses."
+     ],
+     "why": "The places were \"seen as waste ground\", then people noticed what was lost, and now the trees are planted again. Nothing is said about how fast the trees grow. Fishermen noticed the loss, but the passage does not say that they cut the trees down or planted them. Houses are only a detail in paragraph 3.",
+     "d": 2,
+     "t": 80,
+     "topic": "R2",
+     "area": "Reading comprehension",
+     "n": 8,
+     "ans": 1
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P1",
+     "stem": "\"The nets came up lighter\" in paragraph 3 suggests that:",
+     "opts": [
+      "there were fewer fish to catch",
+      "the fishermen went out less often",
+      "the fishermen had bought much better nets",
+      "the nets no longer brought up mud"
+     ],
+     "why": "Young fish had lost their hiding places, so fewer of them grew up. Better nets, mud in the nets and fewer fishing trips are not mentioned and have nothing to do with the hiding places.",
+     "d": 1,
+     "t": 60,
+     "topic": "R4",
+     "area": "Reading comprehension",
+     "n": 9,
+     "ans": 0
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P1",
+     "stem": "The word \"price\" in paragraph 3 is closest in meaning to:",
+     "opts": [
+      "the value of the land",
+      "the reward for the work",
+      "the cost of planting",
+      "the harm that followed"
+     ],
+     "why": "The next sentence explains it: without the trees there were fewer fish. That is a loss, not a sum of money. Planting comes only in paragraph 4. The value of the land and a reward are not mentioned.",
+     "d": 2,
+     "t": 50,
+     "topic": "W1",
+     "area": "Vocabulary builder",
+     "n": 10,
+     "ans": 3
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P1",
+     "stem": "The word \"it\" in the last sentence of paragraph 1 refers to:",
+     "opts": [
+      "the water",
+      "the salt",
+      "the tree",
+      "the leaf"
+     ],
+     "why": "The leaves \"push the salt out again\", so the salt lies on them and can be wiped off. The morning is dry, so it is not water. The tree and the leaf are where the salt lies, not what is wiped off.",
+     "d": 1,
+     "t": 40,
+     "topic": "R6",
+     "area": "Reading comprehension",
+     "n": 11,
+     "ans": 1
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "25 × 37 × 4 − 99 × 37 =",
+     "opts": [
+      "1",
+      "37",
+      "3,663",
+      "3,700"
+     ],
+     "why": "25 × 4 = 100, so the first part is 100 × 37. Then 100 × 37 − 99 × 37 = 1 × 37 = 37. 1 forgets the factor 37. 3,700 is only the first part and 3,663 only the second.",
+     "d": 1,
+     "t": 50,
+     "topic": "N1",
+     "area": "Arithmetic",
+     "n": 12,
+     "ans": 1
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "A baker uses 1/4 of a bag of flour in the morning and 2/3 of the rest in the afternoon. Then 5 kg are left. How many kilograms were in the full bag?",
+     "opts": [
+      "10",
+      "15",
+      "20",
+      "60"
+     ],
+     "why": "After the morning 3/4 is left, and 1/3 of this stays: 3/4 × 1/3 = 1/4 of the bag. That is 5 kg, so the full bag held 20 kg. 15 kg were left after the morning, and 10 kg were used in the afternoon. 60 takes 2/3 of the whole bag instead of the rest: 1 − 1/4 − 2/3 = 1/12.",
+     "d": 2,
+     "t": 75,
+     "topic": "N5",
+     "area": "Arithmetic",
+     "n": 13,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "A shop offers \"Take 3, pay for 2\" and takes another 10% off the amount to be paid. What percent of the full price does a customer save on 3 equal shirts?",
+     "opts": [
+      "30%",
+      "33 1/3%",
+      "40%",
+      "43 1/3%"
+     ],
+     "why": "Let a shirt cost 100. The customer pays 200 for the three and then 10% less: 180 instead of 300. The saving is 120 of 300 = 40%. 43 1/3% adds 10% to 33 1/3%, but the 10% is taken from the smaller amount. 33 1/3% forgets the 10%. 30% takes 10% off three times.",
+     "d": 3,
+     "t": 85,
+     "topic": "N7",
+     "area": "Arithmetic",
+     "n": 14,
+     "ans": 2
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, lines m and n are parallel. What is the value of x?",
+     "opts": [
+      "25",
+      "30",
+      "85",
+      "95"
+     ],
+     "why": "The two marked angles lie between the parallel lines on the same side of the third line, so they add up to 180°: 3x + 20 + 5x − 40 = 180, 8x = 200, x = 25. 30 comes from setting the two angles equal. 95 and 85 are the sizes of the angles.",
+     "d": 2,
+     "t": 70,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 190\" role=\"img\" aria-label=\"Two parallel lines, m above and n below, crossed by a slanted line. Between the parallel lines, on the left side of the slanted line, the angle at m is 5x minus 40 degrees and the angle at n is 3x plus 20 degrees.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polyline points=\"20,45 280,45\"/><polyline points=\"20,145 280,145\"/><polyline points=\"100,175 200,15\"/><text x=\"288\" y=\"38\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">m</text><text x=\"288\" y=\"138\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">n</text><path d=\"M161.2 45.0 A20 20 0 0 0 170.6 62.0\" stroke-width=\"1.5\"/><path d=\"M129.4 128.0 A20 20 0 0 0 98.8 145.0\" stroke-width=\"1.5\"/><text x=\"112\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">(5x − 40)°</text><text x=\"66\" y=\"132\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">(3x + 20)°</text></svg>",
+     "topic": "G1",
+     "area": "Geometry",
+     "n": 15,
+     "ans": 0
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "A square and a regular pentagon lie side by side and share one side. At one end of this side, their next sides form an angle that lies outside both shapes. What is its size?",
+     "opts": [
+      "90°",
+      "108°",
+      "162°",
+      "198°"
+     ],
+     "why": "At this corner the square has 90° and the pentagon 540° ÷ 5 = 108°. The full turn is 360°, so 360° − 90° − 108° = 162° is left. 198° is the sum of the two inside angles. 90° and 108° are these angles alone.",
+     "d": 2,
+     "t": 80,
+     "topic": "G4",
+     "area": "Geometry",
+     "n": 16,
+     "ans": 2
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "What fraction of the books borrowed in November were borrowed by Grade 10?",
+     "opts": [
+      "5/18",
+      "11/36",
+      "5/12",
+      "5/7"
+     ],
+     "why": "In November 150 + 110 + 100 = 360 books were borrowed. Grade 10 borrowed 150 of them: 150/360 = 5/12. 5/7 compares 150 with the 210 books of the other two grades. 11/36 is the part of Grade 11 and 5/18 the part of Grade 12.",
+     "d": 1,
+     "t": 65,
+     "dataset": "M1",
+     "topic": "D1",
+     "area": "Data analysis",
+     "n": 17,
+     "ans": 2
+    },
+    {
+     "type": "Algebra",
+     "kind": "mc",
+     "stem": "If a = −3 and b = 2, then a² − 2ab + b² =",
+     "opts": [
+      "1",
+      "5",
+      "7",
+      "25"
+     ],
+     "why": "a² = 9, −2ab = −2 × (−3) × 2 = 12, and b² = 4. The sum is 25. It is also (a − b)² = (−5)². 1 takes −2ab as −12. 7 takes a² as −9. −5 is what comes before squaring, and 5 also loses the minus sign: a − b = −5.",
+     "d": 2,
+     "t": 60,
+     "topic": "L1",
+     "area": "Algebra",
+     "n": 18,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "",
+     "colA": "5/12 of 96",
+     "colB": "40% of 100",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "96 ÷ 12 = 8, and 8 × 5 = 40. 40% of 100 is also 40.",
+     "d": 1,
+     "t": 45,
+     "topic": "Q1",
+     "area": "Comparison questions",
+     "n": 19,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "",
+     "colA": "47 × 53",
+     "colB": "50 × 50",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "47 × 53 = (50 − 3)(50 + 3) = 50² − 9, which is 9 less than 50 × 50. Neither product has to be worked out.",
+     "d": 2,
+     "t": 45,
+     "topic": "Q2",
+     "area": "Comparison questions",
+     "n": 20,
+     "ans": 1
+    }
+   ]
+  },
+  {
+   "id": "gat-mini2",
+   "name": "Mini Test 2",
+   "level": "Medium",
+   "qs": [
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "TRANSPARENT : OPAQUE",
+     "opts": [
+      "flexible : rigid",
+      "glass : window",
+      "heavy : weight",
+      "clear : visible"
+     ],
+     "why": "What is transparent lets light through, and what is opaque does not: the words are opposites. Flexible and rigid are opposites too. Clear and visible are near in meaning. Glass is the material of a window. Weight is what something heavy has much of.",
+     "d": 1,
+     "t": 35,
+     "topic": "A2",
+     "area": "Analogies",
+     "n": 1,
+     "ans": 0
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "FRICTION : HEAT",
+     "opts": [
+      "ice : cold",
+      "vaccine : immunity",
+      "storm : weather",
+      "burn : fire"
+     ],
+     "why": "Friction produces heat, and a vaccine produces immunity. With burn and fire the order is wrong: the fire causes the burn. Cold is what makes ice, not the other way round. A storm is a kind of weather.",
+     "d": 2,
+     "t": 40,
+     "topic": "A8",
+     "area": "Analogies",
+     "n": 2,
+     "ans": 1
+    },
+    {
+     "type": "Odd one out",
+     "kind": "mc",
+     "stem": "Which of the following is the odd one out?",
+     "opts": [
+      "Honey",
+      "Cheese",
+      "Butter",
+      "Yogurt"
+     ],
+     "why": "All four are foods that we owe to animals, so that group is too wide. Butter, cheese and yogurt are made from milk. Honey is made by bees from the nectar of flowers.",
+     "d": 2,
+     "t": 35,
+     "topic": "O2",
+     "area": "Odd one out",
+     "n": 3,
+     "ans": 0
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "The new clinic is not only closer than the old one but also ______, so patients who used to wait for hours are now seen ______.",
+     "opts": [
+      "better staffed ... rarely",
+      "better staffed ... quickly",
+      "smaller ... slowly",
+      "more crowded ... at once"
+     ],
+     "why": "\"Not only ... but also\" adds a second advantage, and \"used to wait for hours\" shows that things have improved: better staffed, so patients are seen quickly. \"Rarely\" and \"slowly\" would be no improvement. A more crowded clinic is no advantage and does not explain why patients are seen at once.",
+     "d": 1,
+     "t": 50,
+     "topic": "S2",
+     "area": "Sentence completion",
+     "n": 4,
+     "ans": 1
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "Because the witness had ______ his story twice, the judge treated the third version with ______.",
+     "opts": [
+      "changed ... confidence",
+      "changed ... suspicion",
+      "kept to ... doubt",
+      "corrected ... trust"
+     ],
+     "why": "A story that keeps changing is hard to believe, so the judge is suspicious. \"Confidence\" and \"trust\" would need a witness whose story stays the same. If he had kept to his story, there would be no third version and no reason for doubt.",
+     "d": 2,
+     "t": 50,
+     "topic": "S6",
+     "area": "Sentence completion",
+     "n": 5,
+     "ans": 1
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "Everything had been packed the [[b]]night[[/b]] before, so in the [[b]]morning[[/b]] the family needed [[b]]hours[[/b]] to leave the [[b]]house[[/b]].",
+     "opts": [
+      "night",
+      "morning",
+      "hours",
+      "house"
+     ],
+     "why": "A word that would fit: minutes. When the work has been done already, little time is needed.",
+     "d": 1,
+     "t": 40,
+     "topic": "C3",
+     "area": "Contextual error",
+     "n": 6,
+     "ans": 2
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "In the [[b]]desert[[/b]], temperatures often fall sharply after [[b]]sunset[[/b]], because the dry [[b]]air[[/b]] and the clear sky hold the heat of the day so [[b]]well[[/b]].",
+     "opts": [
+      "desert",
+      "sunset",
+      "air",
+      "well"
+     ],
+     "why": "A word that would fit: poorly. A cloudy, humid sky keeps the heat in. A dry, clear one lets it escape, and so it gets cold.",
+     "d": 2,
+     "t": 45,
+     "topic": "C4",
+     "area": "Contextual error",
+     "n": 7,
+     "ans": 3
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P2",
+     "stem": "In the study, the loss disappeared when the visitors:",
+     "opts": [
+      "took a close picture of one part",
+      "looked at their pictures again later",
+      "took several pictures of each object",
+      "read about the objects before the visit"
+     ],
+     "why": "\"When they zoomed in on one part of an object, however, the loss disappeared.\" Looking again, taking more pictures and reading beforehand sound helpful, but the passage does not mention them.",
+     "d": 1,
+     "t": 60,
+     "topic": "R3",
+     "area": "Reading comprehension",
+     "n": 8,
+     "ans": 0
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P2",
+     "stem": "Why does the writer mention \"forty people and forty-one telephones\"?",
+     "opts": [
+      "To explain why it was hard to see the city",
+      "To show how the camera had replaced looking",
+      "To show that most of the visitors behaved very badly",
+      "To complain that the tower was too crowded"
+     ],
+     "why": "The paragraph ends with the point: not one person \"was simply looking at the city\". The writer says that \"nobody was rude\". The view was not blocked, and the crowd itself is not the complaint.",
+     "d": 2,
+     "t": 65,
+     "topic": "R7",
+     "area": "Reading comprehension",
+     "n": 9,
+     "ans": 1
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P2",
+     "stem": "The word \"order\" in paragraph 2 is closest in meaning to:",
+     "opts": [
+      "request",
+      "sequence",
+      "command",
+      "neatness"
+     ],
+     "why": "The next sentence explains it: \"We now take the picture first and look afterward.\" So it is about what comes first and what comes second. \"Order\" can also mean a command, neatness or a request, for example in a restaurant, but not here.",
+     "d": 1,
+     "t": 45,
+     "topic": "W3",
+     "area": "Vocabulary builder",
+     "n": 10,
+     "ans": 1
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P2",
+     "stem": "The passage is best described as:",
+     "opts": [
+      "a story about a journey to a city",
+      "a set of instructions for travelers",
+      "a report about a scientific study",
+      "an opinion supported by evidence"
+     ],
+     "why": "The writer speaks as \"I\", names a \"quarrel\", and uses a study to support it. The study fills only one paragraph. The rule is \"for myself\", not for others. The tower is only the starting point and no story follows.",
+     "d": 2,
+     "t": 60,
+     "topic": "R11",
+     "area": "Reading comprehension",
+     "n": 11,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "Which number is closest to 398 × 0.51 ÷ 0.049?",
+     "opts": [
+      "40",
+      "400",
+      "4,000",
+      "40,000"
+     ],
+     "why": "Round the numbers: 400 × 0.5 = 200, and 200 ÷ 0.05 = 200 × 20 = 4,000. 40, 400 and 40,000 come from a decimal point in the wrong place.",
+     "d": 2,
+     "t": 60,
+     "topic": "N2",
+     "area": "Arithmetic",
+     "n": 12,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "If n is an odd whole number, which of these must be even?",
+     "opts": [
+      "n(n + 2)",
+      "2n + 1",
+      "n² + 2",
+      "3n + 5"
+     ],
+     "why": "3n is odd, and odd + 5 is even. 2n is even, so 2n + 1 is odd. n² is odd, so n² + 2 is odd. n(n + 2) is a product of two odd numbers and therefore odd. A test with n = 1 gives 8, 3, 3 and 3.",
+     "d": 1,
+     "t": 55,
+     "topic": "N3",
+     "area": "Arithmetic",
+     "n": 13,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "The ratio of boys to girls in a club was 3 : 5. When 6 more boys joined, the ratio became 3 : 4. How many girls are in the club?",
+     "opts": [
+      "24",
+      "30",
+      "40",
+      "64"
+     ],
+     "why": "Let there be 3k boys and 5k girls. Then (3k + 6)/5k = 3/4, so 12k + 24 = 15k and k = 8. There are 5 × 8 = 40 girls. 24 is the number of boys before and 30 the number after the 6 joined. 64 is the number of all the members at the start.",
+     "d": 3,
+     "t": 85,
+     "topic": "N8",
+     "area": "Arithmetic",
+     "n": 14,
+     "ans": 2
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, AB = AC, and D lies on the line BC beyond C. Angle ACD is 112°. What is the size of angle BAC?",
+     "opts": [
+      "44°",
+      "56°",
+      "68°",
+      "112°"
+     ],
+     "why": "Angle ACB = 180° − 112° = 68°. AB = AC, so angle B is also 68°, and angle BAC = 180° − 68° − 68° = 44°. 68° is the size of B and C. 56° is half of 112°. 112° is the sum of A and B.",
+     "d": 1,
+     "t": 65,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 190\" role=\"img\" aria-label=\"Triangle ABC with AB equal to AC. The side BC is continued beyond C to D. The angle ACD is 112 degrees.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"60,150 180,150 120,20\"/><polyline points=\"180,150 275,150\"/><text x=\"120\" y=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"48\" y=\"160\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"180\" y=\"170\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"275\" y=\"170\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">D</text><path d=\"M200.0 150.0 A20 20 0 0 0 171.6 131.8\" stroke-width=\"1.5\"/><text x=\"214\" y=\"134\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">112°</text><polyline points=\"85,82 95,87\"/><polyline points=\"145,87 155,82\"/></svg>",
+     "topic": "G2",
+     "area": "Geometry",
+     "n": 15,
+     "ans": 0
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, two semicircles are cut out of a square with sides of 10 cm. What is the area of the shaded part, in cm²?",
+     "opts": [
+      "100 − 10π",
+      "100 − 12.5π",
+      "100 − 25π",
+      "25π"
+     ],
+     "why": "The two semicircles together make one circle with a radius of 5 cm: 25π. So 100 − 25π is left. 25π is the part that is cut away. 100 − 12.5π takes away only one semicircle. 100 − 10π uses the circumference instead of the area.",
+     "d": 2,
+     "t": 70,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 230 200\" role=\"img\" aria-label=\"A square with sides of 10 centimeters. A semicircle on the left side and a semicircle on the right side are cut out. They touch in the middle. The rest of the square is shaded.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><path d=\"M35 20H195A80 80 0 0 0 195 180H35A80 80 0 0 0 35 20Z\" class=\"shade\"/><g stroke-width=\"1.2\" stroke-dasharray=\"5 5\"><polyline points=\"35,20 35,180\"/><polyline points=\"195,20 195,180\"/></g><text x=\"115\" y=\"197\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10 cm</text><text x=\"115\" y=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"> </text></svg>",
+     "topic": "G6",
+     "area": "Geometry",
+     "n": 16,
+     "ans": 2
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "The mean of five numbers is 12. Each number is doubled, and then 3 is added to it. What is the mean of the new numbers?",
+     "opts": [
+      "15",
+      "24",
+      "27",
+      "30"
+     ],
+     "why": "Every number changes in the same way, and so does the mean: 2 × 12 + 3 = 27. 24 forgets to add 3, and 15 forgets to double. 30 first adds 3 and then doubles.",
+     "d": 1,
+     "t": 55,
+     "topic": "D4",
+     "area": "Data analysis",
+     "n": 17,
+     "ans": 2
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "Two fair dice are thrown. What is the probability that the sum of the two numbers is 9?",
+     "opts": [
+      "1/18",
+      "1/9",
+      "5/36",
+      "1/6"
+     ],
+     "why": "The pairs are (3, 6), (4, 5), (5, 4) and (6, 3): 4 of 36 equally likely results, which is 1/9. 1/18 counts only two pairs and forgets that each can come in two orders. 5/36 belongs to the sum 8 and 1/6 to the sum 7.",
+     "d": 2,
+     "t": 70,
+     "topic": "D5",
+     "area": "Data analysis",
+     "n": 18,
+     "ans": 1
+    },
+    {
+     "type": "Algebra",
+     "kind": "mc",
+     "stem": "If 5 − 3(x − 2) = 2x + 1, then x =",
+     "opts": [
+      "−2/5",
+      "2/5",
+      "2",
+      "10"
+     ],
+     "why": "5 − 3x + 6 = 2x + 1, so 11 − 3x = 2x + 1, 10 = 5x and x = 2. −2/5 takes −3 × (−2) as −6. 2/5 leaves the −2 without the factor 3. 10 forgets to divide by 5.",
+     "d": 2,
+     "t": 65,
+     "topic": "L2",
+     "area": "Algebra",
+     "n": 19,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "a > b",
+     "colA": "a²",
+     "colB": "ab",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "With a = 3 and b = 1, column A is 9 and column B is 3. With a = −1 and b = −2, column A is 1 and column B is 2. So it depends on the numbers.",
+     "d": 3,
+     "t": 60,
+     "topic": "Q3",
+     "area": "Comparison questions",
+     "n": 20,
+     "ans": 3
+    }
+   ]
+  },
+  {
+   "id": "gat-mini3",
+   "name": "Mini Test 3",
+   "level": "Medium",
+   "qs": [
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "GLANCE : STARE",
+     "opts": [
+      "shout : whisper",
+      "tap : pound",
+      "eye : glasses",
+      "look : mirror"
+     ],
+     "why": "To glance is to look for a moment, and to stare is to look long and hard. To tap is to strike lightly, and to pound is to strike hard and again and again: from the weak form to the strong one. Shout and whisper go from strong to weak, so the order is wrong. Glasses help the eye. You look in a mirror.",
+     "d": 2,
+     "t": 40,
+     "topic": "A3",
+     "area": "Analogies",
+     "n": 1,
+     "ans": 1
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "FILTER : PURIFY",
+     "opts": [
+      "dust : clean",
+      "thirst : drink",
+      "whetstone : sharpen",
+      "knife : blade"
+     ],
+     "why": "A filter is used on something, such as water, to purify it. A whetstone is used on something, such as a blade, to sharpen it: in both pairs the thing is made better for its use. A blade is a part of a knife and not its purpose. Thirst makes you drink. Dust is what you remove when you clean.",
+     "d": 3,
+     "t": 50,
+     "topic": "A7",
+     "area": "Analogies",
+     "n": 2,
+     "ans": 2
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "BARREN : VEGETATION",
+     "opts": [
+      "mute : speech",
+      "fertile : soil",
+      "crowded : people",
+      "steep : hill"
+     ],
+     "why": "Land that is barren has no vegetation, and a person who is mute has no speech: the first word says that the second is missing. Soil may be fertile and a hill may be steep, so there the first word only describes the second. A crowded place has many people, not none.",
+     "d": 1,
+     "t": 40,
+     "topic": "A9",
+     "area": "Analogies",
+     "n": 3,
+     "ans": 0
+    },
+    {
+     "type": "Odd one out",
+     "kind": "mc",
+     "stem": "Which of the following is the odd one out?",
+     "opts": [
+      "Faithful",
+      "Devoted",
+      "Loyal",
+      "Stubborn"
+     ],
+     "why": "All four can describe a person who does not change, so that group is too wide. Loyal, faithful and devoted people stand by someone. A stubborn person only refuses to change an opinion.",
+     "d": 2,
+     "t": 35,
+     "topic": "O3",
+     "area": "Odd one out",
+     "n": 4,
+     "ans": 3
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "The desert looks ______ at first sight, yet after dark it is ______ with foxes, beetles and owls.",
+     "opts": [
+      "empty ... unfamiliar",
+      "lifeless ... silent",
+      "lively ... crowded",
+      "lifeless ... busy"
+     ],
+     "why": "\"Yet\" needs a contrast between the first sight and the night: lifeless by day, but busy with animals after dark. \"Silent\" continues the idea of \"lifeless\" and gives no contrast. \"Lively ... crowded\" says the same thing twice. \"Unfamiliar with foxes\" would be said of a person, not of a place full of them.",
+     "d": 1,
+     "t": 45,
+     "topic": "S3",
+     "area": "Sentence completion",
+     "n": 5,
+     "ans": 3
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "The exhibition was so [[b]]popular[[/b]] that the museum [[b]]shortened[[/b]] it by a month to [[b]]give[[/b]] more people the chance to [[b]]visit[[/b]].",
+     "opts": [
+      "popular",
+      "shortened",
+      "give",
+      "visit"
+     ],
+     "why": "A word that would fit: extended. More people can come only if it stays open longer.",
+     "d": 1,
+     "t": 40,
+     "topic": "C5",
+     "area": "Contextual error",
+     "n": 6,
+     "ans": 1
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "Unlike stone, paper [[b]]rots[[/b]] quickly in damp [[b]]ground[[/b]], which is why so [[b]]little[[/b]] of what our [[b]]ancestors[[/b]] wrote on it has been lost.",
+     "opts": [
+      "rots",
+      "ground",
+      "little",
+      "ancestors"
+     ],
+     "why": "A word that would fit: much. What rots quickly is mostly lost.",
+     "d": 2,
+     "t": 45,
+     "topic": "C2",
+     "area": "Contextual error",
+     "n": 7,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P3",
+     "stem": "Why did the engineer's tea grow cold?",
+     "opts": [
+      "She could not read the old man's numbers.",
+      "She was ashamed of her own instruments.",
+      "She had found what she needed.",
+      "She was in a hurry to leave the village."
+     ],
+     "why": "She had said that she \"would need years of figures\", and the books held fifty years of them. So she read on and forgot her tea. Nothing shows shame, trouble with the writing or hurry: she opens one book after the other.",
+     "d": 1,
+     "t": 65,
+     "topic": "R4",
+     "area": "Reading comprehension",
+     "n": 8,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P3",
+     "stem": "The writer's attitude toward the grandfather is one of:",
+     "opts": [
+      "quiet respect",
+      "deep pity",
+      "gentle mockery",
+      "growing doubt"
+     ],
+     "why": "He works patiently for fifty years, and the story gives him the last word. Nobody laughs at him. Salem misreads him for a moment, but the writer does not doubt him. He is not helpless, so there is no reason for pity.",
+     "d": 1,
+     "t": 55,
+     "topic": "R8",
+     "area": "Reading comprehension",
+     "n": 9,
+     "ans": 0
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P3",
+     "stem": "The word \"undocumented\" in paragraph 2 is closest in meaning to:",
+     "opts": [
+      "without written records",
+      "without any use",
+      "without enough water",
+      "without an owner"
+     ],
+     "why": "The parts of the word help: \"un-\" means not, and a document is something written. The engineer misses \"years of figures\". The word says nothing about the owner of a well, its use or how much water it holds.",
+     "d": 1,
+     "t": 45,
+     "topic": "W2",
+     "area": "Vocabulary builder",
+     "n": 10,
+     "ans": 0
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P3",
+     "stem": "What is the role of paragraph 3 in the story?",
+     "opts": [
+      "It shows how the engineer does her work.",
+      "It explains why the water has been falling.",
+      "It describes a quarrel between two people.",
+      "It leads the reader to a wrong guess."
+     ],
+     "why": "Salem thinks that his grandfather is offended, and so does the reader. Paragraph 4 shows that he only went to get the books. No reason for the falling water is given. Nobody quarrels. The engineer's work is described in paragraph 2.",
+     "d": 3,
+     "t": 75,
+     "topic": "R1",
+     "area": "Reading comprehension",
+     "n": 11,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "One light flashes every 12 seconds and another every 18 seconds. They flash together at exactly 9:00:00. How many more times do they flash together before 9:05:00?",
+     "opts": [
+      "8",
+      "9",
+      "16",
+      "25"
+     ],
+     "why": "They flash together every 36 seconds, the least common multiple of 12 and 18. Five minutes are 300 seconds, and 300 ÷ 36 = 8.33…, so it happens 8 more times. 9 counts the flash at 9:00 too. 16 and 25 divide 300 by 18 and by 12.",
+     "d": 2,
+     "t": 80,
+     "topic": "N4",
+     "area": "Arithmetic",
+     "n": 12,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "0.6 ÷ 0.015 × 0.02 =",
+     "opts": [
+      "0.08",
+      "0.8",
+      "8",
+      "2,000"
+     ],
+     "why": "0.6 ÷ 0.015 = 600 ÷ 15 = 40, and 40 × 0.02 = 0.8. 2,000 first multiplies 0.015 by 0.02 and then divides, but you must work from left to right. 0.08 and 8 have the decimal point in the wrong place.",
+     "d": 2,
+     "t": 60,
+     "topic": "N6",
+     "area": "Arithmetic",
+     "n": 13,
+     "ans": 1
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "4, 5, 8, 13, 20, … What is the eighth number in this sequence?",
+     "opts": [
+      "29",
+      "40",
+      "53",
+      "68"
+     ],
+     "why": "The steps are 1, 3, 5, 7 and go on with 9, 11, 13. So the next numbers are 29, 40 and 53, and 53 is the eighth. 29 is the sixth, 40 the seventh and 68 the ninth number.",
+     "d": 1,
+     "t": 60,
+     "topic": "N10",
+     "area": "Arithmetic",
+     "n": 14,
+     "ans": 2
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, the angles ABC and ACD are right angles. AB = 3 cm, BC = 4 cm and CD = 12 cm. How long is AD, in cm?",
+     "opts": [
+      "5",
+      "13",
+      "17",
+      "19"
+     ],
+     "why": "In triangle ABC, AC² = 9 + 16 = 25, so AC = 5. In triangle ACD, AD² = 25 + 144 = 169, so AD = 13. 5 is only AC. 17 adds 5 and 12. 19 adds all three given sides.",
+     "d": 2,
+     "t": 75,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 320 195\" role=\"img\" aria-label=\"Triangle ABC has a right angle at B, with AB 3 and BC 4. On its side AC stands triangle ACD with a right angle at C and CD 12. The side AD closes the figure.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g transform=\"translate(0 40)\"><polygon points=\"70,82 70,130 134,130 246.896,-20.52800000000002\"/><polyline points=\"70,82 134,130\"/><polyline points=\"81,130 81,119 70,119\" stroke-width=\"1.5\"/><polyline points=\"126.0,124.0 132.0,116.0 140.0,122.0\" stroke-width=\"1.5\"/><text x=\"60\" y=\"84\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"62\" y=\"144\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"142\" y=\"146\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"254.896\" y=\"-18.52800000000002\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"60\" y=\"112\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"102\" y=\"148\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"202.44799999999998\" y=\"66.73599999999999\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">12</text></g></svg>",
+     "topic": "G3",
+     "area": "Geometry",
+     "n": 15,
+     "ans": 1
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, O is the center of the circle, and its radius is 8 cm. How long is the short arc AB, in cm?",
+     "opts": [
+      "2π",
+      "8π",
+      "16π",
+      "4π"
+     ],
+     "why": "The whole circumference is 2π × 8 = 16π. The right angle is a quarter of the full turn, so the arc is 16π ÷ 4 = 4π. 16π is the whole circle (and also the area of the quarter circle). 8π is half of the circle and 2π an eighth.",
+     "d": 1,
+     "t": 60,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 230 220\" role=\"img\" aria-label=\"A circle with center O. The radii OA and OB are 8 centimeters long and form a right angle.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><circle cx=\"115\" cy=\"110\" r=\"85\"/><circle cx=\"115\" cy=\"110\" r=\"3\" fill=\"currentColor\"/><polyline points=\"115,25 115,110 200,110\"/><polyline points=\"126,110 126,99 115,99\" stroke-width=\"1.5\"/><text x=\"103\" y=\"126\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"115\" y=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"212\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"158\" y=\"128\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text></svg>",
+     "topic": "G5",
+     "area": "Geometry",
+     "n": 16,
+     "ans": 3
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "The family moves to a home where the rent is 20% lower and saves the whole difference. How much does it save every month now, in riyals?",
+     "opts": [
+      "2,400",
+      "2,880",
+      "3,120",
+      "4,800"
+     ],
+     "why": "The rent was 30% of 12,000 = 3,600. 20% of this is 720. The savings were 20% of 12,000 = 2,400, and now they are 2,400 + 720 = 3,120. 2,880 raises the savings by 20%. 4,800 adds 20% of the whole income. 2,400 is the amount before.",
+     "d": 3,
+     "t": 90,
+     "dataset": "M3",
+     "topic": "D3",
+     "area": "Data analysis",
+     "n": 17,
+     "ans": 2
+    },
+    {
+     "type": "Algebra",
+     "kind": "mc",
+     "stem": "How many whole numbers x (positive, negative or zero) satisfy −7 < 2x + 1 ≤ 9?",
+     "opts": [
+      "7",
+      "8",
+      "9",
+      "16"
+     ],
+     "why": "Take away 1: −8 < 2x ≤ 8. Divide by 2: −4 < x ≤ 4. These are −3, −2, −1, 0, 1, 2, 3 and 4: 8 numbers. 9 counts −4 too. 7 leaves out 4 or forgets zero. 16 is the distance from −7 to 9.",
+     "d": 2,
+     "t": 75,
+     "topic": "L5",
+     "area": "Algebra",
+     "n": 18,
+     "ans": 1
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "",
+     "colA": "1/5 + 1/6 + 1/7",
+     "colB": "1/2",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "1/2 is 1/6 + 1/6 + 1/6. So compare 1/5 + 1/7 with 2/6. 1/5 + 1/7 = 12/35, and 12/35 is greater than 12/36 = 1/3.",
+     "d": 3,
+     "t": 65,
+     "topic": "Q2",
+     "area": "Comparison questions",
+     "n": 19,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "The perimeter of a rectangle is 20 cm",
+     "colA": "The area of the rectangle",
+     "colB": "25 cm²",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "The rectangle may be 9 cm long and 1 cm wide, with an area of 9 cm². But it may also be a square with sides of 5 cm, because every square is a rectangle, and then the area is exactly 25 cm².",
+     "d": 3,
+     "t": 65,
+     "topic": "Q4",
+     "area": "Comparison questions",
+     "n": 20,
+     "ans": 3
+    }
+   ]
+  },
+  {
+   "id": "gat-mini4",
+   "name": "Mini Test 4",
+   "level": "Medium",
+   "qs": [
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "SONNET : POEM",
+     "opts": [
+      "poet : verse",
+      "chapter : novel",
+      "furniture : chair",
+      "sedan : car"
+     ],
+     "why": "A sonnet is a kind of poem, and a sedan is a kind of car. A chapter is a part of a novel, not a kind of novel. A poet writes verse. A chair is a kind of furniture, but here the order is wrong.",
+     "d": 2,
+     "t": 40,
+     "topic": "A5",
+     "area": "Analogies",
+     "n": 1,
+     "ans": 3
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "QUIVER : ARROWS",
+     "opts": [
+      "ink : pen",
+      "target : archer",
+      "wallet : banknotes",
+      "bow : string"
+     ],
+     "why": "A quiver is made to carry arrows, and a wallet is made to carry banknotes. A pen holds ink, but here the order is wrong. A string is a part of a bow. An archer aims at a target.",
+     "d": 2,
+     "t": 40,
+     "topic": "A10",
+     "area": "Analogies",
+     "n": 2,
+     "ans": 2
+    },
+    {
+     "type": "Odd one out",
+     "kind": "mc",
+     "stem": "Which of the following is the odd one out?",
+     "opts": [
+      "Granite",
+      "Glass",
+      "Marble",
+      "Sandstone"
+     ],
+     "why": "All four are used in buildings, so that group is too wide. Marble, granite and sandstone are kinds of rock that are cut from the ground. Glass is made by people from melted sand.",
+     "d": 2,
+     "t": 35,
+     "topic": "O1",
+     "area": "Odd one out",
+     "n": 3,
+     "ans": 1
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "As the lake slowly ______, the villages that had lived off fishing were ______ one after another.",
+     "opts": [
+      "grew ... given up",
+      "filled again ... deserted",
+      "dried up ... abandoned",
+      "dried up ... founded"
+     ],
+     "why": "Without the lake there is no fishing, so people leave the villages. A lake that fills again or grows is no reason to leave a fishing village. Nobody founds a fishing village at a lake that is drying up.",
+     "d": 1,
+     "t": 45,
+     "topic": "S4",
+     "area": "Sentence completion",
+     "n": 4,
+     "ans": 2
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "The bakery is usually sold out by [[b]]nine[[/b]], so the [[b]]neighbors[[/b]] have learned to come as [[b]]late[[/b]] as possible if they want [[b]]fresh[[/b]] bread.",
+     "opts": [
+      "nine",
+      "neighbors",
+      "late",
+      "fresh"
+     ],
+     "why": "A word that would fit: early. Those who come after nine get nothing.",
+     "d": 1,
+     "t": 40,
+     "topic": "C3",
+     "area": "Contextual error",
+     "n": 5,
+     "ans": 2
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "Because [[b]]sound[[/b]] needs something to travel through, a bell that rings in a glass jar seems [[b]]louder[[/b]] while the [[b]]air[[/b]] is slowly [[b]]pumped[[/b]] out.",
+     "opts": [
+      "sound",
+      "louder",
+      "air",
+      "pumped"
+     ],
+     "why": "A word that would fit: quieter. Without air, no sound can get from the bell to the glass.",
+     "d": 2,
+     "t": 45,
+     "topic": "C4",
+     "area": "Contextual error",
+     "n": 6,
+     "ans": 1
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P4",
+     "stem": "According to the passage, which of these is NOT given as a reason why a flamingo may be pale?",
+     "opts": [
+      "It lives on a poor lake.",
+      "It has raised its young.",
+      "It has been fed on grain.",
+      "It has rubbed off its oil."
+     ],
+     "why": "The oil adds color, but the passage does not say that a bird turns pale when it is rubbed off. Raising young is named in paragraph 3, grain in paragraph 2 and the poor lake in paragraph 4.",
+     "d": 2,
+     "t": 75,
+     "topic": "R9",
+     "area": "Reading comprehension",
+     "n": 7,
+     "ans": 3
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P4",
+     "stem": "What would be the best title for this passage?",
+     "opts": [
+      "How a Flamingo Finds Its Partner",
+      "What a Flamingo's Color Can Tell",
+      "How Zoos Saved the Flamingo",
+      "Why Flamingos Live on Salty Lakes"
+     ],
+     "why": "Every paragraph is about the color: where it comes from, what it shows, and what it does not show. The zoos only learned what the birds' food must contain; they did not save the flamingo. The salty lake and the partner are details.",
+     "d": 1,
+     "t": 60,
+     "topic": "R2",
+     "area": "Reading comprehension",
+     "n": 8,
+     "ans": 1
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P4",
+     "stem": "The word \"borrowed\" in paragraph 1 is closest in meaning to:",
+     "opts": [
+      "copied from others",
+      "given back later",
+      "received from outside",
+      "taken by force"
+     ],
+     "why": "The color is \"not its own\": it comes from the food. Nothing is given back, and no force is used. The bird does not copy the color of other birds.",
+     "d": 1,
+     "t": 45,
+     "topic": "R5",
+     "area": "Reading comprehension",
+     "n": 9,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P4",
+     "stem": "A visitor sees a bright red flamingo from one lake and an almost white one from another. What may the visitor conclude, according to paragraph 4?",
+     "opts": [
+      "The red bird will find a partner sooner.",
+      "The white bird is older.",
+      "The red bird is healthier.",
+      "The two lakes offer different food."
+     ],
+     "why": "\"Colors can be compared only among those who share a table.\" The two birds do not, so the colors tell something about the lakes, not about the birds. The white one may be \"just as healthy\". Age is not mentioned, and what paragraph 3 says about finding a partner cannot be applied to birds from different lakes.",
+     "d": 2,
+     "t": 80,
+     "topic": "R4",
+     "area": "Reading comprehension",
+     "n": 10,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "(2⁵ × 6³) ÷ 12³ =",
+     "opts": [
+      "4",
+      "8",
+      "16",
+      "256"
+     ],
+     "why": "6³ ÷ 12³ = (6/12)³ = 1/8, and 2⁵ × 1/8 = 32 ÷ 8 = 4. 16 divides 32 by 2 instead of 2³. 256 multiplies by 8 instead of dividing. 8 is 12³ ÷ 6³.",
+     "d": 2,
+     "t": 65,
+     "topic": "N9",
+     "area": "Arithmetic",
+     "n": 11,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "Pipe A fills a pool in 6 hours, and pipe B fills it in 3 hours. A runs alone for 2 hours, and then B is opened too. How much longer does it take until the pool is full?",
+     "opts": [
+      "1 h 20 min",
+      "2 h",
+      "3 h 20 min",
+      "4 h"
+     ],
+     "why": "In 2 hours A fills 2/6 = 1/3 of the pool. Together the pipes fill 1/6 + 1/3 = 1/2 of the pool in an hour. The other 2/3 take 2/3 ÷ 1/2 = 4/3 hours = 1 h 20 min. 2 h is the time for a whole pool with both pipes. 3 h 20 min is the time from the very start. 4 h is what A alone would still need.",
+     "d": 3,
+     "t": 95,
+     "topic": "N11",
+     "area": "Arithmetic",
+     "n": 12,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "40% of a number is 30 more than 25% of it. What is 10% of the number?",
+     "opts": [
+      "20",
+      "30",
+      "50",
+      "200"
+     ],
+     "why": "The difference of 15% is 30, so 5% is 10 and 10% is 20. 200 is the number itself and 50 is 25% of it. 30 is the given difference, which is 15%.",
+     "d": 2,
+     "t": 65,
+     "topic": "N7",
+     "area": "Arithmetic",
+     "n": 13,
+     "ans": 0
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "A metal cube with edges of 6 cm is melted and made into 27 equal small cubes. What is the total surface area of all the small cubes, in cm²?",
+     "opts": [
+      "24",
+      "72",
+      "216",
+      "648"
+     ],
+     "why": "The volume is 216 cm³, so each small cube has 216 ÷ 27 = 8 cm³ and edges of 2 cm. Its surface is 6 × 4 = 24 cm², and 27 × 24 = 648. 24 is one small cube. 72 is three of them. 216 is the surface of the large cube.",
+     "d": 3,
+     "t": 90,
+     "topic": "G7",
+     "area": "Geometry",
+     "n": 14,
+     "ans": 3
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "The points A(−2, 1) and B(4, 9) are the ends of a diameter of a circle. What is the area of the circle?",
+     "opts": [
+      "5π",
+      "25π",
+      "100π",
+      "10π"
+     ],
+     "why": "From A to B it is 6 to the right and 8 up, so AB² = 36 + 64 = 100 and AB = 10. The radius is 5, and the area is 25π. 100π takes the diameter as the radius. 10π is the circumference. 5π forgets the square.",
+     "d": 2,
+     "t": 75,
+     "topic": "G8",
+     "area": "Geometry",
+     "n": 15,
+     "ans": 1
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "By what percent did the total number of visitors to the two parks rise from March to June?",
+     "opts": [
+      "25%",
+      "40%",
+      "50%",
+      "75%"
+     ],
+     "why": "In March there were 40 + 40 = 80 and in June 70 + 50 = 120 (thousand). The rise is 40 of 80, which is 50%. 40 is the rise in thousands, not in percent. 75% is the rise of North Park alone and 25% that of South Park alone.",
+     "d": 2,
+     "t": 75,
+     "dataset": "M4",
+     "topic": "D2",
+     "area": "Data analysis",
+     "n": 16,
+     "ans": 2
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "Of 40 students, 22 play football, 17 swim and 9 do neither. How many do both?",
+     "opts": [
+      "1",
+      "8",
+      "14",
+      "31"
+     ],
+     "why": "40 − 9 = 31 students do at least one of the two. 22 + 17 = 39 counts those who do both twice, so there are 39 − 31 = 8 of them. 31 is the number who do at least one. 14 play football only. 1 is 40 − 39 and forgets the 9.",
+     "d": 2,
+     "t": 70,
+     "topic": "D6",
+     "area": "Data analysis",
+     "n": 17,
+     "ans": 1
+    },
+    {
+     "type": "Algebra",
+     "kind": "mc",
+     "stem": "Huda is 4 years older than her brother. Five years ago she was twice as old as he was. How old is Huda now?",
+     "opts": [
+      "8",
+      "9",
+      "13",
+      "17"
+     ],
+     "why": "Five years ago the difference was also 4 years, and she was twice as old: 8 and 4. So now she is 13 and he is 9. 9 is the age of her brother. 8 is her age five years ago. 17 adds 4 years once too often.",
+     "d": 2,
+     "t": 70,
+     "topic": "L3",
+     "area": "Algebra",
+     "n": 18,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "",
+     "colA": "2.5% of 800",
+     "colB": "0.2 × 90",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "2.5% of 800 is 2.5 × 8 = 20. 0.2 × 90 = 18.",
+     "d": 1,
+     "t": 45,
+     "topic": "Q1",
+     "area": "Comparison questions",
+     "n": 19,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "n is a whole number greater than 1",
+     "colA": "n³",
+     "colB": "3n",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "Divide both by n, which is positive: compare n² with 3. The smallest n is 2, and 2² = 4 is already greater than 3. For larger n the difference only grows.",
+     "d": 2,
+     "t": 55,
+     "topic": "Q3",
+     "area": "Comparison questions",
+     "n": 20,
+     "ans": 0
+    }
+   ]
+  },
+  {
+   "id": "gat-mini5",
+   "name": "Mini Test 5",
+   "level": "Medium",
+   "qs": [
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "FLATTERY : PRAISE",
+     "opts": [
+      "applause : performance",
+      "honesty : trust",
+      "propaganda : information",
+      "criticism : advice"
+     ],
+     "why": "Flattery looks like praise, but it is given to win something and not because it is true. Propaganda looks like information, but it is given to influence people and not because it is true. Honesty leads to trust. Applause follows a performance. Criticism points out faults, and it may well be meant as advice.",
+     "d": 3,
+     "t": 55,
+     "topic": "A11",
+     "area": "Analogies",
+     "n": 1,
+     "ans": 2
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "CANDID : FRANK",
+     "opts": [
+      "honest : trusted",
+      "brief : time",
+      "generous : selfish",
+      "scarce : rare"
+     ],
+     "why": "Candid and frank both mean open and honest in speech. Scarce and rare both mean hard to find. Generous and selfish are opposites. An honest person is often trusted, but the words do not mean the same. Brief describes a short time.",
+     "d": 2,
+     "t": 40,
+     "topic": "A2",
+     "area": "Analogies",
+     "n": 2,
+     "ans": 3
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "PILOT : COCKPIT",
+     "opts": [
+      "chemist : laboratory",
+      "teacher : lesson",
+      "sailor : voyage",
+      "actor : costume"
+     ],
+     "why": "A pilot works in a cockpit, and a chemist works in a laboratory. A costume is what an actor wears. A lesson is what a teacher gives, and a voyage is what a sailor makes: none of these is a place of work.",
+     "d": 1,
+     "t": 35,
+     "topic": "A6",
+     "area": "Analogies",
+     "n": 3,
+     "ans": 0
+    },
+    {
+     "type": "Odd one out",
+     "kind": "mc",
+     "stem": "Which of the following is the odd one out?",
+     "opts": [
+      "Praise",
+      "Brag",
+      "Boast",
+      "Show off"
+     ],
+     "why": "All four have to do with admiration, so that group is too wide. People who boast, brag or show off want to be admired themselves. Praise is given to somebody else.",
+     "d": 2,
+     "t": 35,
+     "topic": "O3",
+     "area": "Odd one out",
+     "n": 4,
+     "ans": 0
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "Camels are ______ animals: they can go for days without water and live on thorny plants that other animals avoid.",
+     "opts": [
+      "hardy",
+      "costly",
+      "timid",
+      "rare"
+     ],
+     "why": "The part after the colon explains the word: an animal that needs so little is hardy. Whether camels are rare, timid or costly has nothing to do with water and thorns.",
+     "d": 1,
+     "t": 35,
+     "topic": "S5",
+     "area": "Sentence completion",
+     "n": 5,
+     "ans": 0
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "At first the [[b]]villagers[[/b]] laughed at the new [[b]]method[[/b]], but when it doubled the harvest, even the [[b]]oldest[[/b]] farmers [[b]]refused[[/b]] to use it.",
+     "opts": [
+      "villagers",
+      "method",
+      "oldest",
+      "refused"
+     ],
+     "why": "A word that would fit: began. \"But\" and \"even\" announce a change of mind after the success.",
+     "d": 1,
+     "t": 40,
+     "topic": "C1",
+     "area": "Contextual error",
+     "n": 6,
+     "ans": 3
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "The [[b]]medicine[[/b]] works only if nothing in the stomach slows it down, so [[b]]patients[[/b]] are told to [[b]]swallow[[/b]] it on a [[b]]full[[/b]] stomach.",
+     "opts": [
+      "medicine",
+      "patients",
+      "swallow",
+      "full"
+     ],
+     "why": "A word that would fit: empty. A full stomach would slow it down.",
+     "d": 1,
+     "t": 40,
+     "topic": "C5",
+     "area": "Contextual error",
+     "n": 7,
+     "ans": 3
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P5",
+     "stem": "Which paragraph tells how a use for the glue was found?",
+     "opts": [
+      "Paragraph 1",
+      "Paragraph 2",
+      "Paragraph 3",
+      "Paragraph 4"
+     ],
+     "why": "In paragraph 3 Fry thinks of a bookmark that stays in place. Paragraph 1 tells how the glue was made, paragraph 2 how the colleagues reacted, and paragraph 4 how the notes were sold.",
+     "d": 1,
+     "t": 55,
+     "topic": "R1",
+     "area": "Reading comprehension",
+     "n": 8,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P5",
+     "stem": "Why does the writer mention the first sale in four cities?",
+     "opts": [
+      "To show that a good idea is not enough",
+      "To show that the notes were too expensive",
+      "To show that the company was in a hurry",
+      "To show that the glue was still too weak"
+     ],
+     "why": "Even with a use for the glue, \"the story was not over\": people first had to try the notes in order to see what they were for. The passage does not mention the price, a weak glue or hurry as reasons.",
+     "d": 2,
+     "t": 70,
+     "topic": "R7",
+     "area": "Reading comprehension",
+     "n": 9,
+     "ans": 0
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P5",
+     "stem": "The word \"persistent\" in paragraph 2 is closest in meaning to:",
+     "opts": [
+      "careful with money",
+      "proud of success",
+      "unwilling to give up",
+      "unable to explain"
+     ],
+     "why": "The next sentence shows it: \"For years he gave talks about it\", although most of them saw no use for it. He did explain his glue. Money is not mentioned, and there was no success yet to be proud of.",
+     "d": 1,
+     "t": 45,
+     "topic": "W4",
+     "area": "Vocabulary builder",
+     "n": 10,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P5",
+     "stem": "What was Fry's problem in the choir?",
+     "opts": [
+      "His markers did not stay in the book.",
+      "His book was falling apart.",
+      "His markers left stains on the pages.",
+      "His songs were printed too small."
+     ],
+     "why": "\"The slips kept falling out of his book.\" The slips fell out, not the pages. Stains are what the new glue would avoid, but the slips had no glue. Small print is not mentioned.",
+     "d": 1,
+     "t": 50,
+     "topic": "R3",
+     "area": "Reading comprehension",
+     "n": 11,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "A taxi ride costs 8 riyals, and this includes the first 2 km. Every further kilometer costs 2.50 riyals. Sara paid 48 riyals. How many kilometers was her ride?",
+     "opts": [
+      "14",
+      "16",
+      "18",
+      "19.2"
+     ],
+     "why": "48 − 8 = 40 riyals were for the further kilometers: 40 ÷ 2.5 = 16. With the first 2 km the ride was 18 km. 16 forgets these 2 km, and 14 takes them away. 19.2 divides the whole price by 2.50.",
+     "d": 2,
+     "t": 75,
+     "topic": "N12",
+     "area": "Arithmetic",
+     "n": 12,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "(2 1/3 − 3/4) ÷ 1 7/12 =",
+     "opts": [
+      "0",
+      "1",
+      "19/12",
+      "361/144"
+     ],
+     "why": "2 1/3 = 28/12 and 3/4 = 9/12, so the part in parentheses is 19/12. And 1 7/12 is also 19/12. A number divided by itself is 1. 0 subtracts instead of dividing. 19/12 is the part in parentheses alone. 361/144 multiplies.",
+     "d": 2,
+     "t": 75,
+     "topic": "N5",
+     "area": "Arithmetic",
+     "n": 13,
+     "ans": 1
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "Ali, Badr and Omar share 840 riyals. Ali and Badr share in the ratio 2 : 3, and Badr and Omar share in the ratio 4 : 5. How many riyals does Omar get?",
+     "opts": [
+      "192",
+      "288",
+      "360",
+      "420"
+     ],
+     "why": "Give Badr the same number in both ratios: 8 : 12 and 12 : 15. So the shares are 8 : 12 : 15, together 35 parts. One part is 840 ÷ 35 = 24, and Omar gets 15 × 24 = 360. 192 is Ali's share and 288 is Badr's. 420 uses 2 : 3 : 5.",
+     "d": 3,
+     "t": 95,
+     "topic": "N8",
+     "area": "Arithmetic",
+     "n": 14,
+     "ans": 2
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, DE is parallel to BC. AD = 4 cm, DB = 6 cm and DE = 6 cm. How long is BC, in cm?",
+     "opts": [
+      "9",
+      "10",
+      "12",
+      "15"
+     ],
+     "why": "Triangles ADE and ABC have the same angles. AB = 4 + 6 = 10, so BC : 6 = 10 : 4 and BC = 15. 9 uses DB : AD = 6 : 4 instead of AB : AD = 10 : 4. 10 is AB. 12 adds 6 to DE.",
+     "d": 2,
+     "t": 75,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 205\" role=\"img\" aria-label=\"Triangle ABC with A at the top. D lies on AB and E on AC, and DE is parallel to BC. AD is 4, DB is 6 and DE is 6.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"150,22 40,185 275,185\"/><polyline points=\"106.0,87.2 200.0,87.2\"/><text x=\"150\" y=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"30\" y=\"195\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"286\" y=\"195\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"96.0\" y=\"89.2\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"210.0\" y=\"89.2\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"118\" y=\"52\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"66\" y=\"140\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"152\" y=\"80\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text></svg>",
+     "topic": "G9",
+     "area": "Geometry",
+     "n": 15,
+     "ans": 3
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "Two sides of a triangle are 5 cm and 9 cm long. The third side is a whole number of centimeters. How many different lengths are possible for it?",
+     "opts": [
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "why": "The third side is longer than 9 − 5 = 4 and shorter than 9 + 5 = 14. So it can be 5, 6, …, 13: 9 lengths. 11 counts 4 and 14 too, and 10 counts one of them. 8 is 13 − 5 and forgets to count both ends.",
+     "d": 2,
+     "t": 75,
+     "topic": "G2",
+     "area": "Geometry",
+     "n": 16,
+     "ans": 1
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "The numbers are 4, 6, 9, 15 and x, and x is greater than 9. The mean and the median of the five numbers are equal. What is x?",
+     "opts": [
+      "10",
+      "11",
+      "12",
+      "14"
+     ],
+     "why": "x is greater than 9, so the middle number is 9. The mean is also 9, so the sum is 45, and x = 45 − 34 = 11. With 10 the mean is 8.8, with 12 it is 9.2, and with 14 it is 9.6.",
+     "d": 2,
+     "t": 75,
+     "topic": "D4",
+     "area": "Data analysis",
+     "n": 17,
+     "ans": 1
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "Two adults and three children visit the zoo on a weekend. How many riyals do they save with a family ticket?",
+     "opts": [
+      "20",
+      "40",
+      "50",
+      "90"
+     ],
+     "why": "Single tickets cost 2 × 50 + 3 × 30 = 190 riyals. The family ticket costs 140, so they save 50. 40 is the saving on a weekday. 20 is the saving with only two children. 90 is the price for the three children.",
+     "d": 1,
+     "t": 65,
+     "dataset": "M5",
+     "topic": "D1",
+     "area": "Data analysis",
+     "n": 18,
+     "ans": 2
+    },
+    {
+     "type": "Algebra",
+     "kind": "mc",
+     "stem": "Three pens and two notebooks cost 31 riyals. Two pens and three notebooks cost 34 riyals. How many riyals do one pen and one notebook cost together?",
+     "opts": [
+      "3",
+      "5",
+      "8",
+      "13"
+     ],
+     "why": "Add the two purchases: five pens and five notebooks cost 65 riyals, so one of each costs 13. 3 is the difference between the two prices. 5 is the price of a pen and 8 the price of a notebook.",
+     "d": 2,
+     "t": 70,
+     "topic": "L4",
+     "area": "Algebra",
+     "n": 19,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "",
+     "colA": "√50 + √50",
+     "colB": "√100 + √25",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "Only numbers are given, so the comparison can always be decided. √100 + √25 = 15. √50 + √50 = 2√50 = √200, and √200 is less than √225 = 15.",
+     "d": 2,
+     "t": 55,
+     "topic": "Q4",
+     "area": "Comparison questions",
+     "n": 20,
+     "ans": 1
+    }
+   ]
+  },
+  {
+   "id": "gat-mini6",
+   "name": "Mini Test 6",
+   "level": "Medium",
+   "qs": [
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "NEGLIGENCE : ACCIDENT",
+     "opts": [
+      "repair : damage",
+      "ambulance : injury",
+      "driver : road",
+      "exposure : sunburn"
+     ],
+     "why": "Negligence can lead to an accident, and long exposure to the sun can lead to sunburn: the first causes the second. An ambulance comes after an injury. A repair puts an end to damage. A driver uses a road.",
+     "d": 2,
+     "t": 40,
+     "topic": "A8",
+     "area": "Analogies",
+     "n": 1,
+     "ans": 3
+    },
+    {
+     "type": "Analogies",
+     "kind": "ana",
+     "stem": "VAGRANT : HOME",
+     "opts": [
+      "pauper : money",
+      "host : guest",
+      "traveler : ticket",
+      "tenant : rent"
+     ],
+     "why": "A vagrant is a person without a home. A pauper is a person without money. A tenant pays rent, a traveler buys a ticket, and a host receives a guest.",
+     "d": 2,
+     "t": 40,
+     "topic": "A9",
+     "area": "Analogies",
+     "n": 2,
+     "ans": 0
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "The critics, who had expected another ______ comedy, were ______ by the depth of the new film.",
+     "opts": [
+      "thoughtful ... astonished",
+      "brilliant ... disappointed",
+      "shallow ... bored",
+      "shallow ... surprised"
+     ],
+     "why": "Depth is a good quality, and it must differ from what the critics had expected: a shallow comedy. So they were surprised. \"Bored\" is a negative word and does not go with depth. After thoughtful films, depth would not astonish them. Depth is no reason to be disappointed.",
+     "d": 2,
+     "t": 50,
+     "topic": "S7",
+     "area": "Sentence completion",
+     "n": 3,
+     "ans": 3
+    },
+    {
+     "type": "Sentence completion",
+     "kind": "mc",
+     "prompt": "Choose the option that best completes the sentence.",
+     "stem": "Although she is ______ in public, among close friends she talks without stopping.",
+     "opts": [
+      "talkative",
+      "confident",
+      "reserved",
+      "admired"
+     ],
+     "why": "\"Although\" needs a contrast with talking without stopping: a reserved person says little. \"Talkative\" gives no contrast at all. Being admired or confident says nothing about how much she speaks.",
+     "d": 1,
+     "t": 35,
+     "topic": "S3",
+     "area": "Sentence completion",
+     "n": 4,
+     "ans": 2
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "A good map leaves out [[b]]most[[/b]] of what is there, for a map that showed [[b]]nothing[[/b]] would be as large and as [[b]]confusing[[/b]] as the [[b]]land[[/b]] itself.",
+     "opts": [
+      "most",
+      "nothing",
+      "confusing",
+      "land"
+     ],
+     "why": "A word that would fit: everything. Only a map that leaves nothing out would be as large as the land.",
+     "d": 2,
+     "t": 45,
+     "topic": "C2",
+     "area": "Contextual error",
+     "n": 5,
+     "ans": 1
+    },
+    {
+     "type": "Contextual error",
+     "kind": "mc",
+     "prompt": "One of the highlighted words does not fit the meaning. Which one?",
+     "stem": "The [[b]]letter[[/b]] had neither a name nor an [[b]]address[[/b]] on it, so the post office had little [[b]]trouble[[/b]] in finding the person to whom it [[b]]belonged[[/b]].",
+     "opts": [
+      "letter",
+      "address",
+      "trouble",
+      "belonged"
+     ],
+     "why": "A word that would fit: success. Without a name and an address, nobody can be found easily.",
+     "d": 2,
+     "t": 45,
+     "topic": "C3",
+     "area": "Contextual error",
+     "n": 6,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P6",
+     "stem": "Why did the pilots not simply ask for longer training?",
+     "opts": [
+      "The new plane was no longer going to be built.",
+      "The best training had not prevented the crash.",
+      "The army did not want to pay for more training.",
+      "They thought that the crash had another cause."
+     ],
+     "why": "\"What training could have given more than this pilot already had?\" The passage does not speak of money. The same model was flown for more than a million miles. The cause was known: the lock had been forgotten.",
+     "d": 2,
+     "t": 70,
+     "topic": "R4",
+     "area": "Reading comprehension",
+     "n": 7,
+     "ans": 1
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P6",
+     "stem": "What is the writer's attitude toward such lists?",
+     "opts": [
+      "Worried about their effects",
+      "Annoyed by their simplicity",
+      "Convinced of their value",
+      "Doubtful about their real use"
+     ],
+     "why": "The writer reports the million miles and the patients who survived, and ends by saying whom a list helps. It \"looked almost insulting\" because it was so simple, but this describes how it may seem to others. There is no doubt and no worry.",
+     "d": 1,
+     "t": 55,
+     "topic": "R8",
+     "area": "Reading comprehension",
+     "n": 8,
+     "ans": 2
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P6",
+     "stem": "The passage gives all of the following about the crash EXCEPT:",
+     "opts": [
+      "the height that the plane reached",
+      "the reason why the plane fell",
+      "the number of people who died",
+      "the month in which it happened"
+     ],
+     "why": "The plane \"rose steeply\", but no height is given. The reason is the lock in paragraph 2. Two men died, and it happened in October 1935, as paragraph 1 says.",
+     "d": 1,
+     "t": 65,
+     "topic": "R9",
+     "area": "Reading comprehension",
+     "n": 9,
+     "ans": 0
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P6",
+     "stem": "The word \"Its\" at the beginning of paragraph 3 refers to:",
+     "opts": [
+      "the training",
+      "the lock",
+      "the newspaper",
+      "the airplane"
+     ],
+     "why": "The last sentence before speaks of \"too much airplane\", and those who might ask for longer training of the pilots are the makers of the plane. The newspaper only wrote about it. The lock is one small part. The training is what might have been asked for.",
+     "d": 1,
+     "t": 45,
+     "topic": "R6",
+     "area": "Reading comprehension",
+     "n": 10,
+     "ans": 3
+    },
+    {
+     "type": "Reading",
+     "kind": "mc",
+     "passage": "P7",
+     "stem": "What does this sentence say about habits?",
+     "opts": [
+      "They are easy to see from the first day.",
+      "They are formed only if we allow it.",
+      "They grow weaker when we notice them.",
+      "They are strong when we notice them."
+     ],
+     "why": "A habit that \"no longer asks for our permission\" goes on without us, so it is already strong. It is formed while we do not notice it, so we neither see it on the first day nor allow it. The sentence does not say that it grows weaker.",
+     "d": 2,
+     "t": 60,
+     "topic": "R10",
+     "area": "Reading comprehension",
+     "n": 11,
+     "ans": 3
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "The figure shows a row of three squares that is made of 10 matches. How many squares does a row made in the same way of 100 matches have?",
+     "opts": [
+      "25",
+      "30",
+      "33",
+      "34"
+     ],
+     "why": "The first square needs 4 matches and every further one only 3 more, so n squares need 3n + 1. From 3n + 1 = 100 follows n = 33. 25 counts 4 matches for each square. 34 would need 103 matches. 30 multiplies the 3 squares by 10, but then the matches where the rows meet are counted twice.",
+     "d": 2,
+     "t": 70,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 260 90\" role=\"img\" aria-label=\"A row of three squares side by side made of 10 matches. Neighboring squares share one match.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g ><polyline points=\"45,20 95,20\" stroke-width=\"4\"/><polyline points=\"45,80 95,80\" stroke-width=\"4\"/></g><g ><polyline points=\"105,20 155,20\" stroke-width=\"4\"/><polyline points=\"105,80 155,80\" stroke-width=\"4\"/></g><g ><polyline points=\"165,20 215,20\" stroke-width=\"4\"/><polyline points=\"165,80 215,80\" stroke-width=\"4\"/></g><polyline points=\"40,25 40,75\" stroke-width=\"4\"/><polyline points=\"100,25 100,75\" stroke-width=\"4\"/><polyline points=\"160,25 160,75\" stroke-width=\"4\"/><polyline points=\"220,25 220,75\" stroke-width=\"4\"/></svg>",
+     "topic": "N10",
+     "area": "Arithmetic",
+     "n": 12,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "mc",
+     "stem": "Two cars start at the same time from two cities 420 km apart and drive toward each other at 80 km/h and 60 km/h. After how many hours are they 70 km apart for the first time?",
+     "opts": [
+      "2.5",
+      "3",
+      "3.5",
+      "5.25"
+     ],
+     "why": "Before they meet, they must drive 420 − 70 = 350 km together. Together they cover 140 km in an hour: 350 ÷ 140 = 2.5. After 3 hours they meet. After 3.5 hours they are 70 km apart for the second time. 5.25 is the time that the faster car needs for the whole way.",
+     "d": 3,
+     "t": 85,
+     "topic": "N11",
+     "area": "Arithmetic",
+     "n": 13,
+     "ans": 0
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, O is the center of the circle. Angle ABC is 35°. What is the size of angle OAC?",
+     "opts": [
+      "35°",
+      "55°",
+      "70°",
+      "110°"
+     ],
+     "why": "The angle at the center is twice the angle at the circle: angle AOC = 70°. OA = OC, so the other two angles of triangle AOC are equal: (180° − 70°) ÷ 2 = 55°. 70° is the angle at O. 110° is the sum of the two equal angles. 35° is angle ABC.",
+     "d": 3,
+     "t": 85,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 250 225\" role=\"img\" aria-label=\"A circle with center O. The points A, B and C lie on the circle. Angle ABC is 35 degrees. O is joined to A and to C, and A is joined to C.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><circle cx=\"120\" cy=\"112\" r=\"88\"/><circle cx=\"120\" cy=\"112\" r=\"3\" fill=\"currentColor\"/><polyline points=\"47.9,162.5 142.8,27.0 142.8,197.0\"/><polyline points=\"120,112 47.9,162.5\" stroke-width=\"1.6\"/><polyline points=\"120,112 142.8,197.0\" stroke-width=\"1.6\"/><polyline points=\"47.9,162.5 142.8,197.0\" stroke-width=\"1.6\"/><text x=\"37.9\" y=\"172.5\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"148.8\" y=\"215.0\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"148.8\" y=\"20.0\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"134\" y=\"112\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">O</text><g font-size=\"13\"><text x=\"129.8\" y=\"75.0\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">35°</text></g></svg>",
+     "topic": "G5",
+     "area": "Geometry",
+     "n": 14,
+     "ans": 1
+    },
+    {
+     "type": "Geometry",
+     "kind": "mc",
+     "stem": "In the figure, all the corners are right angles. What is the area of the shape, in cm²?",
+     "opts": [
+      "42",
+      "88",
+      "108",
+      "128"
+     ],
+     "why": "The full rectangle has 12 × 9 = 108 cm², and the missing corner has 5 × 4 = 20 cm²: 108 − 20 = 88. 108 forgets the missing corner, and 128 adds it. 42 is the perimeter.",
+     "d": 1,
+     "t": 60,
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 280 215\" role=\"img\" aria-label=\"An L-shaped figure with right angles only. The bottom side is 12 and the left side 9. At the top right a corner is missing: its horizontal inner side is 5 and its vertical inner side 4.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"45,25 150,25 150,85 225,85 225,160 45,160\" class=\"shade\"/><text x=\"135\" y=\"180\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">12</text><text x=\"33\" y=\"97\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">9</text><text x=\"188\" y=\"76\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"162\" y=\"60\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">4</text></svg>",
+     "topic": "G6",
+     "area": "Geometry",
+     "n": 15,
+     "ans": 1
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "One of the whole numbers from 1 to 30 is chosen at random. What is the probability that it is divisible by 3 or by 5?",
+     "opts": [
+      "1/15",
+      "1/3",
+      "7/15",
+      "8/15"
+     ],
+     "why": "10 numbers are divisible by 3 and 6 by 5. But 15 and 30 are in both groups, so there are 10 + 6 − 2 = 14 numbers: 14/30 = 7/15. 8/15 counts 15 and 30 twice. 1/15 is the probability for both at once and 1/3 is the probability of being divisible by 3 and leaves out the multiples of 5.",
+     "d": 2,
+     "t": 75,
+     "topic": "D5",
+     "area": "Data analysis",
+     "n": 16,
+     "ans": 2
+    },
+    {
+     "type": "Data analysis",
+     "kind": "mc",
+     "stem": "How many more students chose football than running?",
+     "opts": [
+      "48",
+      "52",
+      "78",
+      "100"
+     ],
+     "why": "The difference between the angles is 150° − 72° = 78°. The full circle of 360° is 240 students, so 78° is 240 × 78/360 = 52 students. 78 is the difference in degrees. 100 students chose football and 48 chose running.",
+     "d": 2,
+     "t": 75,
+     "dataset": "M6",
+     "topic": "D3",
+     "area": "Data analysis",
+     "n": 17,
+     "ans": 1
+    },
+    {
+     "type": "Algebra",
+     "kind": "mc",
+     "stem": "If x and y are positive, x² + y² = 29 and xy = 10, then x + y =",
+     "opts": [
+      "7",
+      "19",
+      "39",
+      "49"
+     ],
+     "why": "(x + y)² = x² + 2xy + y² = 29 + 20 = 49, so x + y = 7. 49 forgets the root. 39 adds 10 only once and forgets the root, and 19 subtracts 10.",
+     "d": 2,
+     "t": 75,
+     "topic": "L6",
+     "area": "Algebra",
+     "n": 18,
+     "ans": 0
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "",
+     "colA": "15% of 64",
+     "colB": "64% of 15",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "Both are 15 × 64 ÷ 100. In a product the order does not matter.",
+     "d": 1,
+     "t": 40,
+     "topic": "Q2",
+     "area": "Comparison questions",
+     "n": 19,
+     "ans": 2
+    },
+    {
+     "type": "Arithmetic",
+     "kind": "cmp",
+     "given": "0 < x < 1",
+     "colA": "x",
+     "colB": "1/x",
+     "opts": [
+      "Column A is greater",
+      "Column B is greater",
+      "The two quantities are equal",
+      "The relationship cannot be determined"
+     ],
+     "why": "If x is less than 1, then 1/x is greater than 1. For example, x = 1/2 gives 1/x = 2. So column B is always greater.",
+     "d": 1,
+     "t": 45,
+     "topic": "Q3",
+     "area": "Comparison questions",
+     "n": 20,
+     "ans": 1
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "A1",
+   "area": "Analogies",
+   "name": "The bridge sentence",
+   "href": "../analogies/a1.html"
+  },
+  {
+   "id": "A2",
+   "area": "Analogies",
+   "name": "Same meaning and opposite meaning",
+   "href": "../analogies/a2.html"
+  },
+  {
+   "id": "A3",
+   "area": "Analogies",
+   "name": "Degree",
+   "href": "../analogies/a3.html"
+  },
+  {
+   "id": "A4",
+   "area": "Analogies",
+   "name": "Part and whole",
+   "href": "../analogies/a4.html"
+  },
+  {
+   "id": "A5",
+   "area": "Analogies",
+   "name": "Category and example",
+   "href": "../analogies/a5.html"
+  },
+  {
+   "id": "A6",
+   "area": "Analogies",
+   "name": "Worker, tool, product and place",
+   "href": "../analogies/a6.html"
+  },
+  {
+   "id": "A7",
+   "area": "Analogies",
+   "name": "Function and purpose",
+   "href": "../analogies/a7.html"
+  },
+  {
+   "id": "A8",
+   "area": "Analogies",
+   "name": "Cause and effect",
+   "href": "../analogies/a8.html"
+  },
+  {
+   "id": "A9",
+   "area": "Analogies",
+   "name": "Feature and lack",
+   "href": "../analogies/a9.html"
+  },
+  {
+   "id": "A10",
+   "area": "Analogies",
+   "name": "Sequence, home, container, source and measure",
+   "href": "../analogies/a10.html"
+  },
+  {
+   "id": "A11",
+   "area": "Analogies",
+   "name": "Hard analogies",
+   "href": "../analogies/a11.html"
+  },
+  {
+   "id": "O1",
+   "area": "Odd one out",
+   "name": "Name the group",
+   "href": "../odd-one-out/o1.html"
+  },
+  {
+   "id": "O2",
+   "area": "Odd one out",
+   "name": "Look at use, source and material",
+   "href": "../odd-one-out/o2.html"
+  },
+  {
+   "id": "O3",
+   "area": "Odd one out",
+   "name": "Meaning groups and close calls",
+   "href": "../odd-one-out/o3.html"
+  },
+  {
+   "id": "S1",
+   "area": "Sentence completion",
+   "name": "Predict before you look",
+   "href": "../sentence-completion/s1.html"
+  },
+  {
+   "id": "S2",
+   "area": "Sentence completion",
+   "name": "Signal words: continuation",
+   "href": "../sentence-completion/s2.html"
+  },
+  {
+   "id": "S3",
+   "area": "Sentence completion",
+   "name": "Signal words: contrast",
+   "href": "../sentence-completion/s3.html"
+  },
+  {
+   "id": "S4",
+   "area": "Sentence completion",
+   "name": "Cause and result",
+   "href": "../sentence-completion/s4.html"
+  },
+  {
+   "id": "S5",
+   "area": "Sentence completion",
+   "name": "Definition clues",
+   "href": "../sentence-completion/s5.html"
+  },
+  {
+   "id": "S6",
+   "area": "Sentence completion",
+   "name": "Two-blank sentences",
+   "href": "../sentence-completion/s6.html"
+  },
+  {
+   "id": "S7",
+   "area": "Sentence completion",
+   "name": "Positive or negative charge",
+   "href": "../sentence-completion/s7.html"
+  },
+  {
+   "id": "C1",
+   "area": "Contextual error",
+   "name": "Find the sentence's direction",
+   "href": "../contextual-error/c1.html"
+  },
+  {
+   "id": "C2",
+   "area": "Contextual error",
+   "name": "The opposite-word error",
+   "href": "../contextual-error/c2.html"
+  },
+  {
+   "id": "C3",
+   "area": "Contextual error",
+   "name": "Logic breaks",
+   "href": "../contextual-error/c3.html"
+  },
+  {
+   "id": "C4",
+   "area": "Contextual error",
+   "name": "Clash with common knowledge",
+   "href": "../contextual-error/c4.html"
+  },
+  {
+   "id": "C5",
+   "area": "Contextual error",
+   "name": "Checking only the offered words",
+   "href": "../contextual-error/c5.html"
+  },
+  {
+   "id": "R1",
+   "area": "Reading comprehension",
+   "name": "Read once, with a map",
+   "href": "../reading/r1.html"
+  },
+  {
+   "id": "R2",
+   "area": "Reading comprehension",
+   "name": "Main idea and best title",
+   "href": "../reading/r2.html"
+  },
+  {
+   "id": "R3",
+   "area": "Reading comprehension",
+   "name": "Stated detail",
+   "href": "../reading/r3.html"
+  },
+  {
+   "id": "R4",
+   "area": "Reading comprehension",
+   "name": "Inference",
+   "href": "../reading/r4.html"
+  },
+  {
+   "id": "R5",
+   "area": "Reading comprehension",
+   "name": "Vocabulary in context",
+   "href": "../reading/r5.html"
+  },
+  {
+   "id": "R6",
+   "area": "Reading comprehension",
+   "name": "What a word refers to",
+   "href": "../reading/r6.html"
+  },
+  {
+   "id": "R7",
+   "area": "Reading comprehension",
+   "name": "Why the writer includes something",
+   "href": "../reading/r7.html"
+  },
+  {
+   "id": "R8",
+   "area": "Reading comprehension",
+   "name": "The writer's attitude and tone",
+   "href": "../reading/r8.html"
+  },
+  {
+   "id": "R9",
+   "area": "Reading comprehension",
+   "name": "NOT and EXCEPT questions",
+   "href": "../reading/r9.html"
+  },
+  {
+   "id": "R10",
+   "area": "Reading comprehension",
+   "name": "Pacing a reading section",
+   "href": "../reading/r10.html"
+  },
+  {
+   "id": "R11",
+   "area": "Reading comprehension",
+   "name": "Know the passage type",
+   "href": "../reading/r11.html"
+  },
+  {
+   "id": "W1",
+   "area": "Vocabulary builder",
+   "name": "Meaning from the sentence",
+   "href": "../word-meaning/w1.html"
+  },
+  {
+   "id": "W2",
+   "area": "Vocabulary builder",
+   "name": "Word parts",
+   "href": "../word-meaning/w2.html"
+  },
+  {
+   "id": "W3",
+   "area": "Vocabulary builder",
+   "name": "Words with more than one meaning",
+   "href": "../word-meaning/w3.html"
+  },
+  {
+   "id": "W4",
+   "area": "Vocabulary builder",
+   "name": "The core word list",
+   "href": "../word-meaning/w4.html"
+  },
+  {
+   "id": "N1",
+   "area": "Arithmetic",
+   "name": "Mental math toolkit",
+   "href": "../arithmetic/n1.html"
+  },
+  {
+   "id": "N2",
+   "area": "Arithmetic",
+   "name": "Estimation and answer-checking",
+   "href": "../arithmetic/n2.html"
+  },
+  {
+   "id": "N3",
+   "area": "Arithmetic",
+   "name": "Number properties",
+   "href": "../arithmetic/n3.html"
+  },
+  {
+   "id": "N4",
+   "area": "Arithmetic",
+   "name": "LCM and GCD",
+   "href": "../arithmetic/n4.html"
+  },
+  {
+   "id": "N5",
+   "area": "Arithmetic",
+   "name": "Fractions",
+   "href": "../arithmetic/n5.html"
+  },
+  {
+   "id": "N6",
+   "area": "Arithmetic",
+   "name": "Decimals",
+   "href": "../arithmetic/n6.html"
+  },
+  {
+   "id": "N7",
+   "area": "Arithmetic",
+   "name": "Percentages",
+   "href": "../arithmetic/n7.html"
+  },
+  {
+   "id": "N8",
+   "area": "Arithmetic",
+   "name": "Ratio and proportion",
+   "href": "../arithmetic/n8.html"
+  },
+  {
+   "id": "N9",
+   "area": "Arithmetic",
+   "name": "Powers and roots",
+   "href": "../arithmetic/n9.html"
+  },
+  {
+   "id": "N10",
+   "area": "Arithmetic",
+   "name": "Sequences and patterns",
+   "href": "../arithmetic/n10.html"
+  },
+  {
+   "id": "N11",
+   "area": "Arithmetic",
+   "name": "Rate problems",
+   "href": "../arithmetic/n11.html"
+  },
+  {
+   "id": "N12",
+   "area": "Arithmetic",
+   "name": "Everyday word problems",
+   "href": "../arithmetic/n12.html"
+  },
+  {
+   "id": "Q1",
+   "area": "Comparison questions",
+   "name": "The four fixed answers",
+   "href": "../comparison/q1.html"
+  },
+  {
+   "id": "Q2",
+   "area": "Comparison questions",
+   "name": "Compare, do not calculate",
+   "href": "../comparison/q2.html"
+  },
+  {
+   "id": "Q3",
+   "area": "Comparison questions",
+   "name": "Testing numbers",
+   "href": "../comparison/q3.html"
+  },
+  {
+   "id": "Q4",
+   "area": "Comparison questions",
+   "name": "When \"not sufficient\" is right, and when it cannot be",
+   "href": "../comparison/q4.html"
+  },
+  {
+   "id": "G1",
+   "area": "Geometry",
+   "name": "Lines and angles",
+   "href": "../geometry/g1.html"
+  },
+  {
+   "id": "G2",
+   "area": "Geometry",
+   "name": "Triangles",
+   "href": "../geometry/g2.html"
+  },
+  {
+   "id": "G3",
+   "area": "Geometry",
+   "name": "Right triangles",
+   "href": "../geometry/g3.html"
+  },
+  {
+   "id": "G4",
+   "area": "Geometry",
+   "name": "Quadrilaterals and polygons",
+   "href": "../geometry/g4.html"
+  },
+  {
+   "id": "G5",
+   "area": "Geometry",
+   "name": "Circles",
+   "href": "../geometry/g5.html"
+  },
+  {
+   "id": "G6",
+   "area": "Geometry",
+   "name": "Perimeter and area of combined shapes",
+   "href": "../geometry/g6.html"
+  },
+  {
+   "id": "G7",
+   "area": "Geometry",
+   "name": "Solids",
+   "href": "../geometry/g7.html"
+  },
+  {
+   "id": "G8",
+   "area": "Geometry",
+   "name": "Coordinate geometry",
+   "href": "../geometry/g8.html"
+  },
+  {
+   "id": "G9",
+   "area": "Geometry",
+   "name": "Similar shapes and scale",
+   "href": "../geometry/g9.html"
+  },
+  {
+   "id": "L1",
+   "area": "Algebra",
+   "name": "Algebraic expressions: substitute, simplify, expand",
+   "href": "../algebra/l1.html"
+  },
+  {
+   "id": "L2",
+   "area": "Algebra",
+   "name": "Solving linear equations",
+   "href": "../algebra/l2.html"
+  },
+  {
+   "id": "L3",
+   "area": "Algebra",
+   "name": "Turning words into equations",
+   "href": "../algebra/l3.html"
+  },
+  {
+   "id": "L4",
+   "area": "Algebra",
+   "name": "Two equations, two unknowns",
+   "href": "../algebra/l4.html"
+  },
+  {
+   "id": "L5",
+   "area": "Algebra",
+   "name": "Inequalities",
+   "href": "../algebra/l5.html"
+  },
+  {
+   "id": "L6",
+   "area": "Algebra",
+   "name": "Exponents in algebra and simple quadratics",
+   "href": "../algebra/l6.html"
+  },
+  {
+   "id": "D1",
+   "area": "Data analysis",
+   "name": "Reading tables",
+   "href": "../data-analysis/d1.html"
+  },
+  {
+   "id": "D2",
+   "area": "Data analysis",
+   "name": "Bar charts and line graphs",
+   "href": "../data-analysis/d2.html"
+  },
+  {
+   "id": "D3",
+   "area": "Data analysis",
+   "name": "Pie charts",
+   "href": "../data-analysis/d3.html"
+  },
+  {
+   "id": "D4",
+   "area": "Data analysis",
+   "name": "Mean, median, mode and range",
+   "href": "../data-analysis/d4.html"
+  },
+  {
+   "id": "D5",
+   "area": "Data analysis",
+   "name": "Simple probability",
+   "href": "../data-analysis/d5.html"
+  },
+  {
+   "id": "D6",
+   "area": "Data analysis",
+   "name": "Counting, Venn diagrams and remainders",
+   "href": "../data-analysis/d6.html"
+  }
+ ],
+ "passages": {
+  "P1": {
+   "title": "Trees at the edge of the sea",
+   "paras": [
+    "(1) Along parts of the Red Sea and the Gulf grow trees that stand with their feet in salt water. Most trees would die there within weeks. The gray mangrove survives because its leaves push the salt out again. On a dry morning you can wipe it off with a finger.",
+    "(2) The mud around the roots holds almost no air. So the tree sends up hundreds of thin stalks, which rise out of the mud like pencils. When the tide is low, they take in the air that the roots below cannot find.",
+    "(3) For a long time such places were seen as waste ground: too wet for houses, too muddy for visitors. Many were cut down or filled in. Fishermen were among the first to notice the price. Young fish hide between the stalks from larger ones, and where the trees had gone, the nets came up lighter.",
+    "(4) Today mangroves are being planted again on many coasts. The planters have learned that it is not enough to put young trees into the mud. Where the water cannot come and go freely, they drown. Often it is better to open a blocked channel and let the sea bring the seeds itself."
+   ]
+  },
+  "P2": {
+   "title": "The first five minutes",
+   "paras": [
+    "(1) At the top of the tower I counted forty people and forty-one telephones. Nobody was rude, and everybody seemed to have a good time. But for several minutes I could not find one person who was simply looking at the city.",
+    "(2) I do not share the common complaint that cameras have spoiled travel. A photograph can keep a face that memory would lose. My quarrel is with the order of things. We now take the picture first and look afterward, and often afterward never comes.",
+    "(3) There is some evidence that this matters. In one study, visitors to a museum remembered fewer details of the objects they had photographed than of those they had only looked at. When they zoomed in on one part of an object, however, the loss disappeared. It seems that the camera does no harm as long as the eye has some work to do.",
+    "(4) So I have made a small rule for myself: no picture in the first five minutes. It is harder than it sounds. But the pictures that I take after that are fewer, and I can still say what was in them."
+   ]
+  },
+  "P3": {
+   "title": "The gray books",
+   "paras": [
+    "(1) The village had used the well for longer than anyone could remember, and Salem's grandfather had looked after it for fifty years. Every evening he let down a rope, listened, and wrote a number in a small gray book.",
+    "(2) When the engineer came with her instruments, the old man sat beside her all morning and said little. She measured the water, typed something, and measured again. \"It is falling,\" she said at last. \"Since when, I cannot tell you. For that I would need years of figures, and old wells are nearly always undocumented.\"",
+    "(3) The grandfather stood up without a word and went into the house. Salem was sure that he was offended. He had seen his grandfather walk away from a conversation before.",
+    "(4) The old man came back with a box. In it were eleven gray books, tied together with string. The engineer opened the first one, then the second. Her tea grew cold beside her. \"Did you know what this was for?\" she asked. \"No,\" he said. \"I only knew that one day somebody would ask.\""
+   ]
+  },
+  "P4": {
+   "title": "Pink",
+   "paras": [
+    "(1) A flamingo hatches gray. The color for which the bird is famous is not its own but borrowed from its dinner: tiny shrimp and algae, which contain substances like the ones that color a carrot. The body changes them and stores them in the growing feathers.",
+    "(2) Zoos learned this slowly. Flamingos that were fed on grain turned pale within a few years, and nobody could say what was wrong, for the birds were otherwise in good health. Today the color is mixed into their food.",
+    "(3) To the flamingos themselves, pink is more than decoration. A pale bird may have eaten badly, or it may have given its strength to raising its young. At the start of the breeding season, the pinkest birds usually find a partner first. Some even help a little: they rub their feathers with a colored oil from a gland near the tail.",
+    "(4) Yet there is a limit to what can be read in the color. Birds from a salty lake that is rich in algae may be bright red, while those from a poorer lake, just as healthy, remain almost white. Colors can be compared only among those who share a table."
+   ]
+  },
+  "P5": {
+   "title": "The glue that failed",
+   "paras": [
+    "(1) In 1968 Spencer Silver, a chemist at an American company, was trying to make a very strong glue. What he got was the opposite: a glue that held paper only lightly, let go without leaving a mark, and could be used again and again.",
+    "(2) Silver was sure that it must be good for something, and he was persistent. For years he gave talks about it to his colleagues. They listened politely. A glue that does not stick was, to most of them, simply a bad glue.",
+    "(3) One of those listeners, Art Fry, sang in a choir. He marked the songs with slips of paper, and the slips kept falling out of his book. One day in 1974 the two things met in his mind: here was a bookmark that would stay in place and still do the page no harm.",
+    "(4) Even then the story was not over. When the small notes were first put on sale in four cities, few people bought them, because nobody knew what they were for. The next year the company gave away large numbers of them in one town, and about nine out of ten people who had tried them wanted to buy more.",
+    "(5) We like to tell of inventions as if they were born in a moment. This one needed a mistake, a complaint and a gift, and some twelve years."
+   ]
+  },
+  "P6": {
+   "title": "The list in the cockpit",
+   "paras": [
+    "(1) In October 1935 a new American bomber taxied out for takeoff in front of a group of army officers. It was one of the most advanced aircraft of its time, and its pilot was among the most experienced. The plane rose steeply, turned to one side and crashed. Two men died.",
+    "(2) Nothing had broken. The crew had forgotten to release a lock that held the tail controls still while the plane was parked. This, a newspaper wrote, was too much airplane for one man to fly.",
+    "(3) Its makers might have asked for longer training. But what training could have given more than this pilot already had? Instead, a group of pilots wrote a short list of things to check before takeoff, in flight and before landing. It was so simple that it looked almost insulting. With the list in hand, crews went on to fly the same model for more than a million miles without a serious accident.",
+    "(4) Decades later, surgeons tried the same idea, and in the hospitals that took part, fewer patients died after operations. Some doctors had grumbled about the list. But when they were asked whether they would want it used if they themselves were the patient, nearly all said yes.",
+    "(5) A list does not make anyone clever. It is for people who are already clever, and tired, and thinking of something else."
+   ]
+  },
+  "P7": {
+   "title": "A habit",
+   "paras": [
+    "We do not notice a habit while it is being formed, and by the time we notice it, it no longer asks for our permission."
+   ]
+  }
+ },
+ "datasets": {
+  "M1": {
+   "title": "Books borrowed from a school library",
+   "kind": "table",
+   "rows": [
+    [
+     "Grade",
+     "September",
+     "October",
+     "November"
+    ],
+    [
+     "Grade 10",
+     130,
+     90,
+     150
+    ],
+    [
+     "Grade 11",
+     80,
+     110,
+     110
+    ],
+    [
+     "Grade 12",
+     60,
+     100,
+     100
+    ]
+   ]
+  },
+  "M3": {
+   "title": "How a family spends its monthly income of 12,000 riyals",
+   "kind": "pie",
+   "rows": [
+    [
+     "Part",
+     "Rent",
+     "Food",
+     "Transport",
+     "School",
+     "Savings"
+    ],
+    [
+     "Share",
+     "30%",
+     "25%",
+     "15%",
+     "10%",
+     "20%"
+    ]
+   ]
+  },
+  "M4": {
+   "title": "Visitors to two parks, in thousands",
+   "kind": "bar",
+   "rows": [
+    [
+     "Month",
+     "March",
+     "April",
+     "May",
+     "June"
+    ],
+    [
+     "North Park",
+     40,
+     60,
+     50,
+     70
+    ],
+    [
+     "South Park",
+     40,
+     30,
+     60,
+     50
+    ]
+   ]
+  },
+  "M5": {
+   "title": "Zoo tickets, in riyals",
+   "kind": "table",
+   "rows": [
+    [
+     "Ticket",
+     "Weekday",
+     "Weekend"
+    ],
+    [
+     "Adult",
+     40,
+     50
+    ],
+    [
+     "Child",
+     20,
+     30
+    ],
+    [
+     "Family (2 adults and up to 3 children)",
+     100,
+     140
+    ]
+   ]
+  },
+  "M6": {
+   "title": "The favorite sports of 240 students",
+   "kind": "pie",
+   "rows": [
+    [
+     "Sport",
+     "Football",
+     "Swimming",
+     "Tennis",
+     "Running"
+    ],
+    [
+     "Angle",
+     "150°",
+     "90°",
+     "48°",
+     "72°"
+    ]
+   ]
+  }
+ }
+}
