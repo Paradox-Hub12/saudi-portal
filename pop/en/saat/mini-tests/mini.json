@@ -8,73 +8,73 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "In a group of 500 people, those who drink a lot of coffee sleep less than the others. Why does this not prove that coffee shortens sleep?",
+     "stem": "To find out whether coffee shortens sleep, one group of students drinks no coffee, a second group drinks one cup and a third drinks two cups, all at 6 p.m. All of them go to bed at 11 p.m. What is the dependent variable?",
      "opts": [
-      "The people were not told the aim of the study.",
-      "Hours of sleep cannot be measured with numbers.",
-      "A group of 500 people is too small for a study.",
-      "A third factor, such as stress, may cause both."
+      "the time of drinking the coffee",
+      "the number of hours of sleep",
+      "the number of cups of coffee",
+      "the time of going to bed"
      ],
-     "why": "The study only observes that two things occur together. People under stress may drink more coffee and also sleep badly. A controlled experiment would be needed. 500 people are a large group, hours of sleep can be counted, and telling people the aim could even change what they do.",
+     "why": "The dependent variable is what the researcher measures at the end: the hours of sleep. The number of cups is the independent variable, because the researcher changes it on purpose. The time of drinking is the same for both groups that drink coffee, and the time of going to bed is the same for all groups, so they are controlled.",
      "d": 2,
-     "t": 60,
+     "t": 72,
      "topic": "BIO10-01-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b1",
      "n": 1,
-     "ans": 3
+     "ans": 1
     },
     {
-     "stem": "Farmers often plant beans in one year and wheat in the next. How do the beans help the wheat?",
+     "stem": "Bacteria in the roots of bean plants supply the beans with nitrogen compounds. What do the bacteria mainly get from the bean plants in return?",
      "opts": [
-      "Bacteria in their roots fix nitrogen, which enriches the soil.",
-      "Their leaves give off carbon dioxide for the wheat.",
-      "Their seeds take phosphorus from the air and add it to the soil.",
-      "Their roots take nitrogen gas out of the deep soil."
+      "minerals",
+      "nitrates",
+      "sugars",
+      "oxygen"
      ],
-     "why": "Plants need nitrogen but cannot use the gas in the air. Bacteria in the root nodules of beans change it into compounds that plants can use, and some of these stay in the soil when the roots decay. The roots themselves cannot use nitrogen gas, and taking it out of the soil would not help the wheat. The wheat grows a year later, so gases from the leaves are long gone. Phosphorus comes from rocks, not from the air.",
-     "d": 1,
-     "t": 55,
+     "why": "Both partners gain, so this is mutualism. The bean plant makes sugars by photosynthesis and feeds the bacteria in its root nodules with them. Nitrates and other nitrogen compounds go to the plant or are its own supply from the soil, so they are not the reward. Plants do not make minerals; they take them up from the soil. Oxygen comes from the air in the soil. What the bacteria cannot make for themselves is the sugar, their source of energy.",
+     "d": 2,
+     "t": 68,
      "topic": "BIO10E-01-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b9",
      "n": 2,
-     "ans": 0
+     "ans": 2
     },
     {
-     "stem": "A mammal's skull has long front teeth, no canine teeth, a wide gap, and then broad flat back teeth. What did the animal most probably eat?",
+     "stem": "A mammal's skull has long front teeth, no canine teeth, a wide gap, and then broad flat back teeth. Which animal does the skull most probably belong to?",
      "opts": [
-      "fish",
-      "grass",
-      "meat",
-      "insects"
+      "a rabbit",
+      "a monkey",
+      "a seal",
+      "a wolf"
      ],
-     "why": "Front teeth that cut and broad back teeth that grind are typical of plant eaters such as horses and rabbits. Meat and fish eaters usually have pointed teeth, often long canines, to hold their prey. Insect eaters have many small pointed teeth.",
+     "why": "Front teeth that cut, a gap in place of the canines and broad back teeth that grind are typical of plant eaters such as rabbits. A wolf and a seal have long pointed canines to hold their prey. A monkey has canines too, and no wide gap between its front and back teeth.",
      "d": 1,
-     "t": 40,
+     "t": 80,
      "topic": "BIO11-04-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b17",
      "n": 3,
-     "ans": 1
+     "ans": 0
     },
     {
-     "stem": "What mainly makes a runner breathe faster?",
+     "stem": "For one minute, a student breathes much faster and deeper than the body needs. Right after that, the student can go without breathing for longer than usual. Which change in the blood is the main reason?",
      "opts": [
-      "less glucose in the blood",
-      "more oxygen in the blood",
-      "more carbon dioxide in the blood",
-      "less nitrogen in the air"
+      "more oxygen",
+      "less oxygen",
+      "less carbon dioxide",
+      "more carbon dioxide"
      ],
-     "why": "Working muscles give off a lot of carbon dioxide, which makes the blood more acidic. The brain stem measures this and speeds up breathing. More oxygen would be no reason to breathe faster. The level of glucose does not control breathing, and nitrogen takes no part in it.",
-     "d": 1,
-     "t": 40,
+     "why": "The brain stem starts the next breath mainly when carbon dioxide builds up in the blood. Fast, deep breathing removes a lot of it, so it takes longer to reach the level that makes us breathe. The blood is already almost full of oxygen during normal breathing, so it can hardly take up more. More carbon dioxide or less oxygen would make the student breathe sooner.",
+     "d": 2,
+     "t": 50,
      "topic": "BIO11-12-U01",
      "type": "Biology",
      "area": "Biology",
@@ -84,14 +84,14 @@
      "ans": 2
     },
     {
-     "stem": "In mutation 1 a base near the beginning of a gene is replaced by another. In mutation 2 the same base is lost. Why does mutation 2 usually do more harm?",
+     "stem": "In mutation 1 a base in codon 4 of a gene is replaced by another. In mutation 2 the same base is lost. Which codons can be changed?",
      "opts": [
-      "The ribosome stops at the place of the missing base.",
-      "All the codons after it are read in a new way.",
-      "The cell cannot copy a gene with a missing base.",
-      "The whole gene is lost from the chromosome."
+      "1: only codon 4, 2: codon 4 and the later ones",
+      "1: codon 4 and the later ones, 2: only codon 4",
+      "1: only codon 4, 2: only codon 4",
+      "1: codon 4 and the later ones, 2: codon 4 and the later ones"
      ],
-     "why": "Bases are read in groups of three. When one is lost, all the groups after it shift, and nearly every amino acid after it is wrong. A replaced base changes only one codon, and sometimes not even the amino acid. The gene itself is still there, it is copied like any other, and the ribosome simply reads the shifted groups.",
+     "why": "Bases are read in groups of three. A replaced base changes only its own codon. When a base is lost, all the groups after it shift, so the later codons are read in a new way too. This is why the loss of a base usually does more harm.",
      "d": 2,
      "t": 60,
      "topic": "BIO11-19-U01",
@@ -100,19 +100,19 @@
      "kind": "mc",
      "id": "b33",
      "n": 5,
-     "ans": 1
+     "ans": 0
     },
     {
-     "stem": "A student heats a liquid and writes down four observations. Which one is quantitative?",
+     "stem": "A student heats a liquid and records these observations: 1 The liquid turns dark blue. 2 The volume falls by 12 mL. 3 The gas has a sharp smell. 4 The temperature rises to 80 °C. Which observations are quantitative?",
      "opts": [
-      "The color turns to dark blue.",
-      "The volume falls by 12 mL.",
-      "The bubbles become larger.",
-      "The gas has a sharp smell."
+      "1 and 3",
+      "2 and 4",
+      "1 and 4",
+      "2 and 3"
      ],
-     "why": "A quantitative observation gives a number, usually with a unit, such as 12 mL. The color, the smell and the words \"become larger\" describe what is seen or smelled, without a measured value: they are qualitative.",
+     "why": "A quantitative observation gives a number, usually with a unit, such as 12 mL or 80 °C. The color and the smell are described without a measured value, so observations 1 and 3 are qualitative.",
      "d": 1,
-     "t": 35,
+     "t": 45,
      "topic": "CHE10-01-U01",
      "type": "Chemistry",
      "area": "Chemistry",
@@ -160,23 +160,23 @@
      "ans": 3
     },
     {
-     "stem": "Which statement is true for starch and also for proteins and DNA?",
+     "stem": "Glucose units form starch, amino acids form proteins, and nucleotides form DNA. Which molecule is given off each time when two units are joined?",
      "opts": [
-      "They are formed from small units, and water is given off.",
-      "They are formed from amino acids in the ribosomes.",
-      "They contain nitrogen in each of their small units.",
-      "They store the genetic information of the cell."
+      "ammonia",
+      "carbon dioxide",
+      "oxygen",
+      "water"
      ],
-     "why": "Starch is made of glucose, proteins of amino acids and DNA of nucleotides. Each time two units are joined, a molecule of water is given off. Only proteins consist of amino acids. Glucose contains no nitrogen. Only DNA stores the genetic information.",
-     "d": 2,
-     "t": 55,
+     "why": "In all three cases an OH group of one unit and an H atom of the other leave together as water. This is a condensation reaction. The oxygen atom leaves as part of the water, not as oxygen gas. No carbon atom is lost, so there is no carbon dioxide. Proteins contain nitrogen, but it stays in the chain and does not leave as ammonia.",
+     "d": 1,
+     "t": 40,
      "topic": "CHE11-13-U01",
      "type": "Chemistry",
      "area": "Chemistry",
      "kind": "mc",
      "id": "c25",
      "n": 9,
-     "ans": 0
+     "ans": 3
     },
     {
      "stem": "A plate is 4.20 cm long and 2.1 cm wide. How should its area be given, with the correct number of significant digits?",
@@ -257,8 +257,8 @@
     {
      "stem": "A stamp lies 5 cm behind a converging lens with a focal length of 10 cm. What does someone see who looks through the lens?",
      "opts": [
-      "an upright, smaller image",
       "an upside-down, smaller image",
+      "an upright, smaller image",
       "an upside-down, larger image",
       "an upright, larger image"
      ],
@@ -334,10 +334,10 @@
     {
      "stem": "What are the solutions of √(x + 7) = x − 5?",
      "opts": [
-      "2 and 9",
       "only 2",
       "only 9",
-      "There is no solution."
+      "There is no solution.",
+      "2 and 9"
      ],
      "why": "Squaring gives x + 7 = x² − 10x + 25, so x² − 11x + 18 = 0 and x = 2 or x = 9. Test both: for 9, √16 = 4 is right. For 2, √9 = 3, but 2 − 5 = −3. So 2 is not a solution.",
      "d": 2,
@@ -348,7 +348,7 @@
      "kind": "mc",
      "id": "m25",
      "n": 18,
-     "ans": 2
+     "ans": 1
     },
     {
      "stem": "How long is the third side of the triangle in the figure? (cos 60° = {{1|2}})",
@@ -397,16 +397,16 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "The scientific names of three animals are Canis lupus, Canis latrans and Vulpes vulpes. What can be seen from the names alone?",
+     "stem": "Here are the scientific names of four trees: 1 Acer rubrum, 2 Quercus rubra, 3 Quercus alba, 4 Morus alba. Which two are most closely related?",
      "opts": [
-      "The first two belong to the same species.",
-      "The first two belong to the same genus.",
-      "The last two belong to the same genus.",
-      "All three belong to the same genus."
+      "1 and 2",
+      "2 and 3",
+      "3 and 4",
+      "1 and 4"
      ],
-     "why": "The first word of a scientific name is the genus: Canis is found in the first two names, and Vulpes is another genus. The second word names the species within the genus, and lupus and latrans are different.",
+     "why": "The first word of a scientific name is the genus, and trees 2 and 3 both belong to the genus Quercus. The second word only describes the species: rubra and rubrum mean red, and alba means white. Trees of different genera can share such a word, like 1 and 2 or 3 and 4.",
      "d": 1,
-     "t": 45,
+     "t": 50,
      "topic": "BIO10-02-U01",
      "type": "Biology",
      "area": "Biology",
@@ -416,35 +416,35 @@
      "ans": 1
     },
     {
-     "stem": "Plants return much faster to a forest that has burned down than to a field of new lava. What is the main reason?",
+     "stem": "Plants return within weeks to a forest that has burned down, but new lava stays bare for many years. What does the lava lack at first?",
      "opts": [
-      "The soil has remained in the burned forest.",
-      "The burned forest receives much more rain.",
-      "The lava field receives much less sunlight.",
-      "The fire has killed the animals that eat plants."
+      "sunlight",
+      "rain",
+      "carbon dioxide",
+      "soil"
      ],
-     "why": "After a fire, soil with seeds and roots is still there: this is secondary succession. On new lava, lichens and mosses must first help to form soil: primary succession. Sunlight and rain do not depend on fire or lava in this way, and the lava field has no plant eaters either.",
+     "why": "After a fire, soil with seeds and roots is still there: this is secondary succession. On new lava, lichens and mosses must first help to form soil: primary succession. Sunlight, rain and the carbon dioxide of the air reach the lava just as they reach the burned forest.",
      "d": 1,
-     "t": 50,
+     "t": 45,
      "topic": "BIO10E-02-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b10",
      "n": 2,
-     "ans": 0
+     "ans": 3
     },
     {
-     "stem": "Mosses can reproduce sexually only when they are wet. Pine trees can do so in dry weather too. What is the reason?",
+     "stem": "How are the sperm cells of mosses carried toward the egg cells, and how is the pollen of pine trees carried?",
      "opts": [
-      "Mosses have no egg cells, but pine trees make them in cones.",
-      "Moss spores need rain, but pine spores open in dry air only.",
-      "Moss seeds need rain, but pine seeds are spread by animals.",
-      "Moss sperm must swim, but pine pollen is carried by the wind."
+      "by wind, by wind",
+      "by wind, by water",
+      "by water, by water",
+      "by water, by wind"
      ],
-     "why": "The sperm cells of a moss swim through a film of water to the egg cell. In pines the wind carries the pollen grains, and a pollen tube brings the sperm to the egg. Mosses have no seeds at all. Their spores are spread in dry air. Mosses do have egg cells.",
+     "why": "The sperm cells of a moss swim through a film of water to the egg cell, so mosses need water in order to reproduce sexually. In pines the wind carries the pollen grains, and a pollen tube brings the sperm to the egg. This is why pines can reproduce in dry places too. The wind also spreads the spores of mosses, but not their sperm cells.",
      "d": 2,
-     "t": 60,
+     "t": 50,
      "topic": "BIO11-05-U01",
      "type": "Biology",
      "area": "Biology",
@@ -454,35 +454,35 @@
      "ans": 3
     },
     {
-     "stem": "A man has had his gallbladder removed. Which food should he eat only in small portions?",
+     "stem": "Bread, which is mostly starch, and egg white, which is mostly protein, are kept warm in four different juices. In which juice is the starch digested, but not the protein?",
      "opts": [
-      "sugar",
-      "lean fish",
-      "bread",
-      "butter"
+      "saliva",
+      "bile",
+      "pancreatic juice",
+      "gastric juice"
      ],
-     "why": "The gallbladder stores bile, which breaks fat into tiny drops so that enzymes can digest it. Without this store, a large amount of fat, as in butter, is digested poorly. The starch in bread and the protein in lean fish are digested without bile, and sugar hardly needs digestion.",
-     "d": 1,
-     "t": 45,
+     "why": "Saliva contains amylase, which breaks down starch, but no enzyme for protein. Gastric juice contains pepsin and digests only the protein. Pancreatic juice has enzymes for both. Bile has no digestive enzymes: it only breaks fat into tiny drops.",
+     "d": 2,
+     "t": 68,
      "topic": "BIO11-13-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b26",
      "n": 4,
-     "ans": 3
+     "ans": 0
     },
     {
      "stem": "A mixture contains sand, table salt and small pieces of iron. In which order can all three be separated, so that the salt is left as a dry solid?",
      "opts": [
       "magnet, add water, filter, evaporate",
-      "add water, evaporate, filter, magnet",
-      "filter, magnet, evaporate, add water",
-      "evaporate, filter, add water, magnet"
+      "add water, evaporate, magnet, filter",
+      "magnet, add water, evaporate, filter",
+      "filter, add water, magnet, evaporate"
      ],
-     "why": "The magnet takes out the iron. Water dissolves only the salt, the filter holds back the sand, which then dries in the air, and evaporation leaves the dry salt. If the water is evaporated before filtering, salt and sand are mixed again. A dry mixture can be neither filtered nor evaporated.",
+     "why": "The magnet takes out the iron. Water dissolves only the salt, the filter holds back the sand, which then dries in the air, and evaporation leaves the dry salt. If the water is evaporated before the sand has been filtered out, salt and sand are mixed again. Filtering a dry mixture at the start separates nothing.",
      "d": 1,
-     "t": 55,
+     "t": 60,
      "topic": "CHE10-02-U01",
      "type": "Chemistry",
      "area": "Chemistry",
@@ -492,16 +492,16 @@
      "ans": 0
     },
     {
-     "stem": "Copper can be hammered into a thin sheet, but a salt crystal breaks. What keeps the copper together?",
+     "stem": "Copper can be hammered into a thin sheet, but a salt crystal breaks. What holds the layers of copper ions together even while they slide?",
      "opts": [
-      "Free electrons still attract the shifted layers of ions.",
-      "Copper atoms are so heavy that they cannot move apart.",
-      "Positive and negative ions lie next to each other.",
-      "Strong covalent bonds join each atom to four others."
+      "free electrons",
+      "shared pairs of electrons",
+      "hydrogen bonds",
+      "negative ions"
      ],
-     "why": "In a metal the layers of positive ions can slide, because the free electrons between them hold them together in any position. In a salt a shift brings ions with the same charge next to each other, and the crystal breaks. Copper has no fixed covalent bonds, no negative ions, and the mass of the atoms does not matter here.",
+     "why": "In a metal the free electrons between the positive ions hold them together in any position. In a salt a shift brings ions with the same charge next to each other, and the crystal breaks. Copper contains no negative ions. Shared pairs of electrons are found in covalent bonds, and hydrogen bonds need hydrogen.",
      "d": 1,
-     "t": 55,
+     "t": 45,
      "topic": "CHE11-03-U02",
      "type": "Chemistry",
      "area": "Chemistry",
@@ -551,10 +551,10 @@
     {
      "stem": "The curves show the same amount of a gas at two constant temperatures. How does the temperature on curve X compare with the temperature on curve Y?",
      "opts": [
-      "half as high (in kelvins)",
+      "twice as high (in kelvins)",
       "the same",
       "four times as high (in kelvins)",
-      "twice as high (in kelvins)"
+      "half as high (in kelvins)"
      ],
      "why": "Compare the pressures at the same volume. At 2 L the pressure is 4 atm on X and 2 atm on Y. For the same amount and volume, the pressure is proportional to the temperature in kelvins, so the temperature is twice as high on X. \"Half as high\" compares Y with X. \"Four times\" takes the pressure of 4 atm for the ratio. On any one curve the temperature does not change, but the two curves differ.",
      "d": 2,
@@ -566,7 +566,7 @@
      "kind": "mc",
      "id": "c34",
      "n": 9,
-     "ans": 3
+     "ans": 0
     },
     {
      "stem": "The graph shows the position of a boy on a straight path. What is his velocity during the last two seconds?",
@@ -687,10 +687,10 @@
     {
      "stem": "[M 1,2;0,3] · [M 4,1;2,-1] =",
      "opts": [
-      "[M 4,2;0,-3]",
       "[M 5,3;2,2]",
-      "[M 8,-1;6,-3]",
-      "[M 4,11;2,1]"
+      "[M 4,11;2,1]",
+      "[M 4,2;0,-3]",
+      "[M 8,-1;6,-3]"
      ],
      "why": "Multiply rows by columns: 1·4 + 2·2 = 8, 1·1 + 2·(−1) = −1, 0·4 + 3·2 = 6 and 0·1 + 3·(−1) = −3. [M 4,2;0,-3] multiplies the numbers that stand in the same place. [M 4,11;2,1] exchanges the two matrices. [M 5,3;2,2] adds them.",
      "d": 1,
@@ -701,14 +701,14 @@
      "kind": "mc",
      "id": "m18",
      "n": 16,
-     "ans": 2
+     "ans": 3
     },
     {
      "stem": "{{x² − 9|x² + x − 6}} =",
      "opts": [
-      "{{x − 3|x − 2}}",
-      "{{x − 3|x + 2}}",
       "{{−9|x − 6}}",
+      "{{x − 3|x + 2}}",
+      "{{x − 3|x − 2}}",
       "{{x + 3|x − 2}}"
      ],
      "why": "{{(x − 3)(x + 3)|(x + 3)(x − 2)}}: the factor x + 3 cancels, and {{x − 3|x − 2}} is left. {{x + 3|x − 2}} cancels the wrong factor. {{x − 3|x + 2}} has the wrong sign in the denominator. {{−9|x − 6}} strikes out x², but only factors may be canceled.",
@@ -720,7 +720,7 @@
      "kind": "mc",
      "id": "m26",
      "n": 17,
-     "ans": 0
+     "ans": 2
     },
     {
      "stem": "The graph shows y = a sin bx with positive numbers a and b. What is a · b?",
@@ -745,10 +745,10 @@
     {
      "stem": "What are the slopes of the asymptotes of the hyperbola 4x² − 9y² = 36?",
      "opts": [
-      "±{{9|4}}",
-      "±{{4|9}}",
       "±{{3|2}}",
-      "±{{2|3}}"
+      "±{{9|4}}",
+      "±{{2|3}}",
+      "±{{4|9}}"
      ],
      "why": "Divide by 36: {{x²|9}} − {{y²|4}} = 1, so a = 3 and b = 2. The slopes are ±{{b|a}} = ±{{2|3}}. ±{{3|2}} has the fraction upside down. ±{{4|9}} and ±{{9|4}} forget the roots.",
      "d": 1,
@@ -759,14 +759,14 @@
      "kind": "mc",
      "id": "m42",
      "n": 19,
-     "ans": 3
+     "ans": 2
     },
     {
      "stem": "What is the equation of the tangent to y = x³ − 4x at the point (2, 0)?",
      "opts": [
-      "y = 12x − 24",
       "y = 4x − 8",
       "y = 8x",
+      "y = 12x − 24",
       "y = 8x − 16"
      ],
      "why": "The derivative is 3x² − 4, and for x = 2 it is 8. With the point (2, 0): y = 8(x − 2) = 8x − 16. y = 8x does not pass through (2, 0). y = 12x − 24 forgets the −4 in the derivative. y = 4x − 8 takes the derivative of x³ as 2x².",
@@ -790,12 +790,12 @@
     {
      "stem": "A single bacterium divides every 20 minutes. How many bacteria are there after 2 hours, if none of them dies?",
      "opts": [
-      "6",
       "12",
+      "32",
       "64",
       "128"
      ],
-     "why": "2 hours are 6 periods of 20 minutes, and the number doubles in each of them: 2⁶ = 64. 6 is only the number of divisions. 12 multiplies 2 by 6 instead of doubling six times. 128 is reached one division later.",
+     "why": "2 hours are 6 periods of 20 minutes, and the number doubles in each of them: 2⁶ = 64. 12 multiplies 2 by 6 instead of doubling six times. 32 is reached one division earlier and 128 one division later.",
      "d": 1,
      "t": 50,
      "topic": "BIO10-03-U01",
@@ -826,35 +826,35 @@
      "ans": 1
     },
     {
-     "stem": "A gardener cuts off the terminal bud at the top of a young plant. A week later, side branches begin to grow. What has changed inside the plant?",
+     "stem": "A gardener cuts off the terminal bud at the top of a young plant. A week later, side branches begin to grow. Which change in the stem has caused this?",
      "opts": [
-      "The roots take up more carbon dioxide.",
-      "More ethylene flows down from the tip.",
-      "The leaves take up more light than before.",
-      "Less auxin flows down from the tip."
+      "less auxin",
+      "more auxin",
+      "less gibberellin",
+      "more ethylene"
      ],
-     "why": "The top bud makes auxin, which flows down the stem and holds back the side buds. Without the top bud they can grow. Ethylene mostly controls the ripening of fruit. Roots do not take up carbon dioxide for growth, and a little more light on the leaves is not what makes the side buds grow.",
+     "why": "The top bud makes auxin, which flows down the stem and holds back the side buds. Without the top bud there is less auxin, and they can grow. More auxin would hold them back even more. Gibberellins make stems longer, so less of them would not start new branches. Ethylene mostly controls the ripening of fruit.",
      "d": 2,
-     "t": 55,
+     "t": 50,
      "topic": "BIO11-06-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b19",
      "n": 3,
-     "ans": 3
+     "ans": 0
     },
     {
-     "stem": "A woman is expecting twins, a boy and a girl. What most probably happened?",
+     "stem": "A woman is expecting twins, a boy and a girl. How many egg cells and how many sperm cells did the fertilization most probably need?",
      "opts": [
-      "One fertilized egg cell split into two embryos.",
-      "Two egg cells were fertilized by one sperm cell.",
-      "One egg cell was fertilized by two sperm cells.",
-      "Two egg cells were fertilized by two sperm cells."
+      "1 egg cell and 1 sperm cell",
+      "1 egg cell and 2 sperm cells",
+      "2 egg cells and 1 sperm cell",
+      "2 egg cells and 2 sperm cells"
      ],
-     "why": "A boy has the sex chromosomes XY and a girl XX, so these twins come from two different fertilized egg cells. If one fertilized egg cell splits, both twins have the same chromosomes and the same sex. An egg cell takes in only one sperm cell, and one sperm cell can fertilize only one egg cell.",
+     "why": "A boy has the sex chromosomes XY and a girl XX, so these twins come from two different fertilized egg cells. Each egg cell takes in one sperm cell, which makes two of both. One egg cell and one sperm cell give identical twins, and these have the same sex.",
      "d": 2,
-     "t": 60,
+     "t": 55,
      "topic": "BIO11-14-U01",
      "type": "Biology",
      "area": "Biology",
@@ -903,14 +903,14 @@
      "ans": 0
     },
     {
-     "stem": "Which formula and name belong together?",
+     "stem": "What is the name of the compound Cl₂O₇?",
      "opts": [
-      "P₂O₅, diphosphorus pentoxide",
-      "SF₆, sulfur tetrafluoride",
-      "CCl₄, carbon trichloride",
-      "N₂O, nitrogen dioxide"
+      "dichlorine heptoxide",
+      "heptachlorine dioxide",
+      "dichlorine hexoxide",
+      "chlorine heptoxide"
      ],
-     "why": "The prefixes give the numbers of atoms: di- is 2 and penta- is 5. N₂O is dinitrogen monoxide, SF₆ is sulfur hexafluoride, and CCl₄ is carbon tetrachloride.",
+     "why": "The prefixes give the numbers of atoms: di- is 2 and hepta- is 7. Chlorine heptoxide leaves out the prefix di- for the 2 chlorine atoms. Hexa- means 6, but there are 7 oxygen atoms. Heptachlorine dioxide swaps the two numbers.",
      "d": 1,
      "t": 45,
      "topic": "CHE11-04-U01",
@@ -924,10 +924,10 @@
     {
      "stem": "When the concentration of A is doubled, a reaction becomes 4 times as fast. When the concentration of B is doubled, its rate does not change. What is the rate law?",
      "opts": [
-      "rate = k[A]⁴",
+      "rate = k[A][B]",
       "rate = k[A]²[B]",
-      "rate = k[A]²",
-      "rate = k[A][B]"
+      "rate = k[A]⁴",
+      "rate = k[A]²"
      ],
      "why": "Doubling A gives the factor 4 = 2², so the order in A is 2. B has no effect, so its order is 0 and it does not appear. With [A]⁴ the rate would grow 16 times. With [A]²[B] and [A][B] the rate would double when B is doubled.",
      "d": 1,
@@ -938,15 +938,15 @@
      "kind": "mc",
      "id": "c19",
      "n": 8,
-     "ans": 2
+     "ans": 3
     },
     {
      "stem": "The pH of a solution rises from 3 to 5. How does the concentration of the H⁺ ions change?",
      "opts": [
-      "It becomes 20 times smaller.",
-      "It becomes 100 times greater.",
+      "It becomes 100 times smaller.",
       "It becomes 2 times smaller.",
-      "It becomes 100 times smaller."
+      "It becomes 100 times greater.",
+      "It becomes 20 times smaller."
      ],
      "why": "The concentration falls from 10⁻³ to 10⁻⁵ mol/L. Each step of 1 on the pH scale means a factor of 10, so two steps make 10 × 10 = 100. A higher pH means fewer H⁺ ions, not more. 2 is the difference of the pH values, and 20 adds the two factors.",
      "d": 1,
@@ -957,7 +957,7 @@
      "kind": "mc",
      "id": "c27",
      "n": 9,
-     "ans": 3
+     "ans": 0
     },
     {
      "stem": "The graph shows the velocity of a car. How far does the car travel in the 8 seconds?",
@@ -1061,10 +1061,10 @@
     {
      "stem": "A line crosses two other lines. Which observation proves that these two lines are parallel?",
      "opts": [
-      "Two alternate interior angles are equal.",
       "Two corresponding angles add up to 180°.",
       "Two adjacent angles add up to 180°.",
-      "Two vertical angles are equal."
+      "Two vertical angles are equal.",
+      "Two alternate interior angles are equal."
      ],
      "why": "If alternate interior angles are equal, the lines are parallel. Vertical angles are equal and adjacent angles on a line add up to 180° for any two lines, so they prove nothing. Corresponding angles must be equal. If they only add up to 180°, the lines need not be parallel.",
      "d": 1,
@@ -1075,7 +1075,7 @@
      "kind": "mc",
      "id": "m3",
      "n": 15,
-     "ans": 0
+     "ans": 3
     },
     {
      "stem": "In the figure, the angle at C is a right angle. How long is the altitude CD?",
@@ -1120,8 +1120,8 @@
      "stem": "What are the asymptotes of f(x) = {{2x − 1|x + 3}}?",
      "opts": [
       "x = {{1|2}} and y = −3",
-      "x = 3 and y = 2",
       "x = −3 and y = 0",
+      "x = 3 and y = 2",
       "x = −3 and y = 2"
      ],
      "why": "The denominator is zero for x = −3. For very large x the value comes close to {{2x|x}} = 2, so y = 2. x = 3 has the wrong sign. y = 0 would be right if the numerator had a lower degree than the denominator. At x = {{1|2}} the graph cuts the x-axis.",
@@ -1181,35 +1181,35 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "Which measure breaks the life cycle of the parasite that causes malaria?",
+     "stem": "A doctor finds the protist Giardia in the intestines of many people in a village. Which measure will protect the other people in the village best?",
      "opts": [
-      "draining pools of still water near houses",
-      "cooking meat until it is no longer red",
-      "boiling the drinking water for ten minutes",
-      "washing your hands before every meal"
+      "wearing shoes on wet soil",
+      "boiling the drinking water",
+      "sleeping under a net",
+      "draining pools of still water"
      ],
-     "why": "The malaria parasite, Plasmodium, is carried from person to person by mosquitoes, and these lay their eggs in still water. Boiled water, clean hands and well-cooked meat protect against parasites that enter through the mouth, but Plasmodium enters through the bite.",
+     "why": "Giardia lives in the intestine and leaves the body with the feces. It enters the next person through the mouth, most often in contaminated water, and boiling the water kills it. Sleeping under a net and draining pools protect against mosquitoes, which carry malaria. Shoes protect against hookworms, which enter through the skin of the feet.",
      "d": 2,
-     "t": 55,
+     "t": 66,
      "topic": "BIO10-04-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b4",
      "n": 1,
-     "ans": 0
+     "ans": 1
     },
     {
-     "stem": "A new road cuts a forest into two halves. A wide bridge with bushes is built over it for wild animals. What is the main benefit for a species of deer in the forest?",
+     "stem": "A new road divides a forest and separates its deer into two groups. Later, a wide bridge with bushes is built over the road for wild animals. Many years later, how have the genetic diversity in each group of deer and the amount of food in the forest changed, compared with the time just before the bridge was built?",
      "opts": [
-      "The deer have fewer young that need food.",
-      "The deer are no longer hunted by other animals.",
-      "Deer from both halves can breed with one another.",
-      "Deer from both halves find more kinds of food."
+      "diversity: higher, food: much more",
+      "diversity: about the same, food: much more",
+      "diversity: higher, food: about the same",
+      "diversity: lower, food: about the same"
      ],
-     "why": "Two small separate groups lose genetic diversity and die out more easily. The bridge joins them into one large breeding group. The kinds of food are the same in both halves. The bridge does not lower the number of young, and predators can use it too.",
+     "why": "Over the bridge, deer from both groups can breed with one another. New alleles come into each group, so its genetic diversity becomes higher. Small separate groups lose diversity instead. The bridge does not make more plants grow in the forest, so the food stays about the same.",
      "d": 2,
-     "t": 60,
+     "t": 72,
      "topic": "BIO10E-04-U01",
      "type": "Biology",
      "area": "Biology",
@@ -1238,16 +1238,16 @@
      "ans": 2
     },
     {
-     "stem": "The graph shows the antibodies in the blood of a girl. On day 0 she was vaccinated, and on day 30 she met the real pathogen. Why is the second rise so much faster and higher?",
+     "stem": "The graph shows the antibodies in the blood of a girl. On day 0 she was vaccinated (first contact), and on day 30 she met the real pathogen (second contact). Which cells release the antibodies into her blood?",
      "opts": [
-      "The pathogen itself makes a part of the antibodies.",
-      "The red blood cells have learned to make antibodies.",
-      "The vaccine has multiplied in the blood until day 30.",
-      "Memory cells from the first contact react at once."
+      "memory B cells",
+      "helper T cells",
+      "phagocytes",
+      "plasma cells"
      ],
-     "why": "After the vaccination some B cells stay in the body as memory cells. When the same pathogen comes, they divide at once and make many antibodies. A pathogen does not make antibodies against itself. A vaccine does not go on multiplying for a month, and red blood cells never make antibodies.",
-     "d": 1,
-     "t": 55,
+     "why": "Activated B cells divide, and many of them become plasma cells, which release large numbers of antibodies. Memory B cells stay in the body and make the second rise faster and higher, but only by turning into new plasma cells. Helper T cells send signals that activate B cells. Phagocytes engulf and digest pathogens, but they do not make antibodies.",
+     "d": 2,
+     "t": 58,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 225\" role=\"img\" aria-label=\"Graph of the antibodies in the blood against time. After day 0 the amount rises slowly to a low peak at about day 14 and falls. After day 30 it rises within a few days to a peak about four times as high.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><path d=\"M50.0 180.0L304.4 180.0\" stroke-width=\"1.6\"/><path d=\"M310.0 180.0L302.7 176.7L302.7 183.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50.0 180.0L50.0 35.6\" stroke-width=\"1.6\"/><path d=\"M50.0 30.0L46.7 37.3L53.3 37.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"310\" y=\"214\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">time (days)</text><text x=\"44\" y=\"22\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">antibodies in the blood</text><path d=\"M50.0 178.0L50.8 177.9L51.9 177.9L53.1 177.9L54.5 177.9L56.0 177.9L57.6 177.9L59.2 177.9L60.9 177.8L62.6 177.7L64.3 177.5L66.0 177.3L67.6 176.9L69.1 176.5L70.5 176.0L71.8 175.4L73.0 174.6L74.2 173.8L75.4 172.9L76.5 171.9L77.6 170.8L78.7 169.8L79.8 168.6L80.9 167.5L82.0 166.3L83.2 165.2L84.4 164.1L85.6 163.0L86.9 162.0L88.2 161.0L89.6 159.8L90.9 158.6L92.3 157.4L93.8 156.2L95.2 155.0L96.6 153.8L98.1 152.6L99.6 151.5L101.1 150.5L102.7 149.7L104.2 149.0L105.8 148.4L107.4 148.0L109.0 147.8L110.6 147.8L112.1 147.9L113.7 148.1L115.2 148.4L116.8 148.9L118.4 149.4L120.1 150.0L121.8 150.6L123.7 151.3L125.6 152.0L127.6 152.7L129.7 153.3L132.0 154.0L134.5 154.7L137.4 155.5L140.4 156.4L143.7 157.3L147.1 158.3L150.6 159.4L154.0 160.4L157.4 161.4L160.7 162.4L163.8 163.3L166.6 164.1L169.2 164.9L171.3 165.5L173.0 166.0\" stroke-width=\"2.5\"/><path d=\"M173.0 166.0L173.3 165.0L173.7 164.0L174.1 162.9L174.6 161.7L175.2 160.4L175.7 158.9L176.3 157.2L177.0 155.4L177.6 153.5L178.3 151.2L179.0 148.8L179.7 146.1L180.5 143.2L181.2 140.0L181.9 136.3L182.7 132.1L183.5 127.3L184.3 122.2L185.1 116.8L186.0 111.3L186.8 105.6L187.7 100.0L188.6 94.5L189.6 89.2L190.5 84.2L191.5 79.6L192.5 75.5L193.5 72.0L194.5 69.0L195.5 66.4L196.5 64.1L197.5 62.0L198.6 60.2L199.6 58.7L200.7 57.4L201.8 56.2L203.0 55.3L204.2 54.4L205.5 53.7L206.9 53.1L208.3 52.5L209.9 52.0L211.5 51.6L213.1 51.4L214.7 51.3L216.4 51.5L218.1 51.7L219.8 52.1L221.7 52.6L223.6 53.2L225.7 53.9L227.9 54.7L230.3 55.5L232.9 56.3L235.6 57.1L238.6 58.0L242.0 59.0L245.8 60.1L250.0 61.4L254.6 62.8L259.3 64.3L264.2 65.8L269.1 67.4L273.9 68.9L278.6 70.4L282.9 71.8L287.0 73.1L290.6 74.3L293.6 75.2L296.0 76.0\" stroke-width=\"2.5\"/><polyline points=\"50.0,180 50.0,185\"/><text x=\"50.0\" y=\"199\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">0</text><polyline points=\"111.5,180 111.5,185\"/><text x=\"111.5\" y=\"199\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">15</text><polyline points=\"173.0,180 173.0,185\"/><text x=\"173.0\" y=\"199\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">30</text><polyline points=\"234.49999999999997,180 234.49999999999997,185\"/><text x=\"234.49999999999997\" y=\"199\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">45</text><polyline points=\"296.0,180 296.0,185\"/><text x=\"296.0\" y=\"199\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">60</text><g font-size=\"13\"><text x=\"56.0\" y=\"112\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">first contact</text><path d=\"M52.0 118.0L52.0 163.8\" stroke-width=\"1.3\"/><path d=\"M52.0 168.0L54.4 162.5L49.6 162.5Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"168.89999999999998\" y=\"52\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">second contact</text><path d=\"M173.0 40.0L173.0 145.8\" stroke-width=\"1.3\"/><path d=\"M173.0 150.0L175.4 144.5L170.6 144.5Z\" fill=\"currentColor\" stroke=\"none\"/></g></svg>",
      "topic": "BIO11-15-U01",
      "type": "Biology",
@@ -1260,10 +1260,10 @@
     {
      "stem": "Uranium-238 gives off one alpha particle, and then its product gives off two beta particles, one after the other. What is formed? (Atomic numbers: Th 90, Pa 91, U 92, Pu 94)",
      "opts": [
-      "uranium-234",
-      "plutonium-234",
       "uranium-236",
-      "thorium-234"
+      "plutonium-234",
+      "thorium-234",
+      "uranium-234"
      ],
      "why": "Alpha: the mass falls by 4 and the atomic number by 2, which gives thorium-234. Each beta raises the atomic number by 1 and keeps the mass: 90 → 91 → 92. So uranium-234 is formed. Thorium-234 is only the first product. Plutonium would need two more beta particles. For uranium-236 the mass would have to fall by 2.",
      "d": 2,
@@ -1274,36 +1274,36 @@
      "kind": "mc",
      "id": "c4",
      "n": 5,
-     "ans": 0
+     "ans": 3
     },
     {
-     "stem": "All four molecules contain polar bonds. Which one is polar as a whole?",
+     "stem": "All of these molecules contain polar bonds. In which pair are both molecules polar as a whole?",
      "opts": [
-      "CO₂",
-      "CF₄",
-      "BF₃",
-      "NF₃"
+      "BF₃ and CHCl₃",
+      "NF₃ and CHCl₃",
+      "BF₃ and CF₄",
+      "NF₃ and CF₄"
      ],
-     "why": "NF₃ is a pyramid with a lone pair at the top, so the polar bonds do not cancel. BF₃ is a flat triangle, CF₄ a tetrahedron and CO₂ a straight line. In these three the bonds lie evenly around the center and cancel each other.",
-     "d": 2,
-     "t": 55,
+     "why": "NF₃ is a pyramid with a lone pair at the top, and in CHCl₃ one of the four bonds is different from the others, so the polar bonds do not cancel. BF₃ is a flat triangle and CF₄ a tetrahedron with equal bonds. In these two the bonds lie evenly around the center and cancel each other.",
+     "d": 3,
+     "t": 65,
      "topic": "CHE11-04-U02",
      "type": "Chemistry",
      "area": "Chemistry",
      "kind": "mc",
      "id": "c12",
      "n": 6,
-     "ans": 3
+     "ans": 1
     },
     {
      "stem": "N₂O₄(g) ⇌ 2NO₂(g), ΔH = +57 kJ. Which change gives more NO₂ at equilibrium?",
      "opts": [
-      "removing N₂O₄",
+      "adding a catalyst",
       "raising the temperature",
       "raising the pressure",
-      "adding a catalyst"
+      "lowering the temperature"
      ],
-     "why": "The reaction to the right takes up heat, so a higher temperature favors it. A higher pressure favors the side with fewer gas molecules, the left one. A catalyst only shortens the time. When N₂O₄ is removed, some NO₂ turns back into it.",
+     "why": "The reaction to the right takes up heat, so a higher temperature favors it and a lower one favors N₂O₄. A higher pressure favors the side with fewer gas molecules, the left one. A catalyst only shortens the time.",
      "d": 1,
      "t": 50,
      "topic": "CHE11-10-U01",
@@ -1394,10 +1394,10 @@
     {
      "stem": "Two small charged balls attract each other. Both charges are doubled, and the distance between the balls is doubled too. What happens to the force?",
      "opts": [
-      "It becomes four times as strong.",
       "It doubles.",
-      "It is halved.",
-      "It stays the same."
+      "It stays the same.",
+      "It becomes four times as strong.",
+      "It is halved."
      ],
      "why": "F = {{kq₁q₂|r²}}. The charges give the factor 2 × 2 = 4, and the distance gives {{1|2²}} = {{1|4}}. Together this is 1. It would double if the distance were not squared. It would become four times as strong if the distance stayed the same. It would be halved if only one charge were doubled.",
      "d": 1,
@@ -1408,7 +1408,7 @@
      "kind": "mc",
      "id": "p20",
      "n": 12,
-     "ans": 3
+     "ans": 1
     },
     {
      "stem": "The figure shows energy levels of the hydrogen atom. What is the energy of the photon that is given off when an electron falls from n = 3 to n = 2?",
@@ -1434,9 +1434,9 @@
      "stem": "Which line passes through (2, −1) and is perpendicular to y = {{1|2}}x + 3?",
      "opts": [
       "y = −2x + 3",
-      "y = 2x − 5",
       "y = −2x − 1",
-      "y = {{1|2}}x − 2"
+      "y = {{1|2}}x − 2",
+      "y = 2x − 5"
      ],
      "why": "The slope must be −1 ÷ {{1|2}} = −2. With (2, −1): −1 = −4 + b, so b = 3. y = −2x − 1 takes −1 as the point on the y-axis. y = 2x − 5 forgets the minus sign. y = {{1|2}}x − 2 is parallel to the given line.",
      "d": 1,
@@ -1453,9 +1453,9 @@
      "stem": "The point (3, −5) is reflected over the line y = x. What is its image?",
      "opts": [
       "(−5, 3)",
-      "(3, 5)",
       "(−3, −5)",
-      "(5, −3)"
+      "(5, −3)",
+      "(3, 5)"
      ],
      "why": "A reflection over y = x exchanges the two coordinates: (−5, 3). (5, −3) belongs to the line y = −x. (3, 5) is the reflection over the x-axis and (−3, −5) the one over the y-axis.",
      "d": 1,
@@ -1471,10 +1471,10 @@
     {
      "stem": "{{2 + i|1 − i}} =",
      "opts": [
-      "{{3 + 3i|2}}",
-      "1 + 3i",
       "{{1 + 3i|2}}",
-      "{{3 − i|2}}"
+      "1 + 3i",
+      "{{3 − i|2}}",
+      "{{3 + 3i|2}}"
      ],
      "why": "Multiply the numerator and the denominator by 1 + i: (2 + i)(1 + i) = 2 + 2i + i + i² = 1 + 3i, and (1 − i)(1 + i) = 2. {{3 + 3i|2}} takes i² as +1. {{3 − i|2}} multiplies the numerator by 1 − i. 1 + 3i forgets the denominator.",
      "d": 2,
@@ -1485,13 +1485,13 @@
      "kind": "mc",
      "id": "m20",
      "n": 16,
-     "ans": 2
+     "ans": 0
     },
     {
      "stem": "An infinite geometric series has the first term 12 and the sum 18. What is its common ratio?",
      "opts": [
-      "{{2|3}}",
       "{{1|2}}",
+      "{{2|3}}",
       "{{3|2}}",
       "{{1|3}}"
      ],
@@ -1509,10 +1509,10 @@
     {
      "stem": "The graph of y = x² is moved 3 units to the left and 2 units down, and then it is reflected over the x-axis. What is the new equation?",
      "opts": [
+      "y = −(x + 3)² − 2",
       "y = −(x − 3)² + 2",
-      "y = −(x + 3)² + 2",
       "y = (x + 3)² + 2",
-      "y = −(x + 3)² − 2"
+      "y = −(x + 3)² + 2"
      ],
      "why": "After the moves: y = (x + 3)² − 2. The reflection changes the sign of the whole expression: y = −(x + 3)² + 2. y = −(x + 3)² − 2 changes only the sign of the square. y = −(x − 3)² + 2 moves the graph to the right. y = (x + 3)² + 2 changes only the sign of the 2.",
      "d": 2,
@@ -1523,14 +1523,14 @@
      "kind": "mc",
      "id": "m36",
      "n": 18,
-     "ans": 1
+     "ans": 3
     },
     {
      "stem": "u = ⟨1, 2, 0⟩ and v = ⟨0, 1, 3⟩. What is u × v?",
      "opts": [
-      "⟨1, 3, 3⟩",
       "⟨6, −3, 1⟩",
       "⟨0, 2, 0⟩",
+      "⟨1, 3, 3⟩",
       "⟨6, 3, 1⟩"
      ],
      "why": "u × v = ⟨2·3 − 0·1, 0·0 − 1·3, 1·1 − 2·0⟩ = ⟨6, −3, 1⟩. Test: its dot product with u is 6 − 6 = 0. ⟨6, 3, 1⟩ forgets the sign of the middle part. ⟨0, 2, 0⟩ only multiplies the parts, and ⟨1, 3, 3⟩ adds them.",
@@ -1542,7 +1542,7 @@
      "kind": "mc",
      "id": "m44",
      "n": 19,
-     "ans": 1
+     "ans": 0
     },
     {
      "stem": "∫_{1}^{3} (2x + 1) dx =",
@@ -1590,16 +1590,16 @@
      "ans": 1
     },
     {
-     "stem": "A dog has learned that a bell means food, and its mouth waters when the bell rings. Now the bell is rung many times without any food. What happens?",
+     "stem": "A horse at first runs away from every passing train. After some weeks, nothing bad has happened, and the horse no longer looks up when a train passes. What kind of learning is this?",
      "opts": [
-      "The reaction stays the same for life.",
-      "The reaction becomes weaker and stops.",
-      "The reaction becomes stronger every time.",
-      "The reaction spreads to other dogs."
+      "operant conditioning",
+      "habituation",
+      "imprinting",
+      "classical conditioning"
      ],
-     "why": "In classical conditioning the bell works only as long as it is sometimes followed by food. Without food, the link is lost step by step. It would become stronger only if food followed. It is learned, not inborn, so it does not stay for life by itself, and other dogs do not receive it.",
-     "d": 1,
-     "t": 50,
+     "why": "In habituation an animal stops reacting to something that comes again and again and has no good or bad result. In classical conditioning the train would come to stand for something else, such as food. In operant conditioning the horse would learn from a reward or a punishment for what it does. Imprinting happens only in a short time early in life.",
+     "d": 2,
+     "t": 70,
      "topic": "BIO10E-05-U01",
      "type": "Biology",
      "area": "Biology",
@@ -1609,16 +1609,16 @@
      "ans": 1
     },
     {
-     "stem": "Cells of the pancreas are given radioactive amino acids for a short time. They build them into enzymes that leave the cell. In which order do the radioactive enzymes pass through these parts?",
+     "stem": "Cells of the pancreas build radioactive amino acids into enzymes that leave the cell. Most of the radioactivity is found in part X after 3 minutes, in part Y after 20 minutes, and outside the cell after 2 hours. What is part Y?",
      "opts": [
-      "rough ER, Golgi apparatus, cell membrane",
-      "Golgi apparatus, rough ER, cell membrane",
-      "rough ER, mitochondrion, cell membrane",
-      "cell membrane, Golgi apparatus, rough ER"
+      "the Golgi apparatus",
+      "the rough ER",
+      "a mitochondrion",
+      "the nucleus"
      ],
-     "why": "Ribosomes on the rough ER make the enzymes. Small sacs called vesicles bring them to the Golgi apparatus, which packs them, and then to the cell membrane, where they leave the cell. Mitochondria provide the energy, but the enzymes do not pass through them.",
-     "d": 1,
-     "t": 50,
+     "why": "Ribosomes on the rough ER make the enzymes, so the rough ER is part X. Small sacs called vesicles bring them to the Golgi apparatus, part Y, which packs them. Then they leave through the cell membrane. The enzymes pass through neither the nucleus nor a mitochondrion.",
+     "d": 2,
+     "t": 65,
      "topic": "BIO11-08-U01",
      "type": "Biology",
      "area": "Biology",
@@ -1647,15 +1647,15 @@
      "ans": 0
     },
     {
-     "stem": "In the kidney, glucose passes from the blood into the fluid that is filtered out (the filtrate). But the urine of a healthy person contains no glucose. Why?",
+     "stem": "In the kidney, glucose passes from the blood into the fluid that is filtered out (the filtrate). But the urine of a healthy person contains no glucose. Where does the glucose go back into the blood?",
      "opts": [
-      "It is burned by the bacteria in the urine.",
-      "It is stored as fat in the wall of the bladder.",
-      "It is turned into urea inside the kidney.",
-      "It is taken back from the fluid into the blood."
+      "in the ureter",
+      "in the glomerulus",
+      "in the bladder",
+      "in the tubule of the nephron"
      ],
-     "why": "The tubules of the kidney take all the glucose, most of the water and many salts back into the blood. The bladder only stores urine and makes no fat from it. The urine of a healthy person contains hardly any bacteria. Urea comes from proteins and is made in the liver.",
-     "d": 1,
+     "why": "The tubules of the nephrons take all the glucose, most of the water and many salts back into the blood. The glomerulus is the place where the glucose leaves the blood. The ureter only carries the urine to the bladder, and the bladder only stores it.",
+     "d": 2,
      "t": 50,
      "topic": "BIO11-12-U01",
      "type": "Biology",
@@ -1666,16 +1666,16 @@
      "ans": 3
     },
     {
-     "stem": "The metals Mg, Zn, Cu and Ag are given in order of decreasing activity. Which pair reacts?",
+     "stem": "The metals W, X, Y and Z are given in order of decreasing activity. Which pair reacts?",
      "opts": [
-      "Cu in a solution of ZnSO₄",
-      "Ag in a solution of CuCl₂",
-      "Zn in a solution of MgCl₂",
-      "Zn in a solution of AgNO₃"
+      "Z and a solution of Y ions",
+      "X and a solution of W ions",
+      "Y and a solution of X ions",
+      "X and a solution of Z ions"
      ],
-     "why": "A metal can replace only a less active metal in its compound. Zinc is more active than silver, so silver is formed. Magnesium is more active than zinc, zinc is more active than copper, and copper is more active than silver, so nothing happens in the other three.",
-     "d": 1,
-     "t": 50,
+     "why": "A metal can replace only a less active metal in its compound. X stands before Z, so X is more active and Z is formed. W is more active than X, X is more active than Y, and Y is more active than Z, so nothing happens in the other three.",
+     "d": 2,
+     "t": 66,
      "topic": "CHE10-04-U01",
      "type": "Chemistry",
      "area": "Chemistry",
@@ -1962,16 +1962,16 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "A sponge has no real tissues, but a jellyfish has two tissue layers. What can the jellyfish do because of this that the sponge cannot?",
+     "stem": "Which statement is true of a sponge and also of a jellyfish?",
      "opts": [
-      "take up oxygen from the water",
-      "feed on tiny living things",
-      "reproduce by egg and sperm cells",
-      "respond to touch with nerve cells and muscle-like cells"
+      "It has no nerve cells.",
+      "It has stinging cells.",
+      "It has a nerve net.",
+      "It has no brain."
      ],
-     "why": "Jellyfish have real tissues with a nerve net and cells that contract, so they can swim and catch prey. Sponges also take up oxygen through their cells, filter tiny living things from the water and form egg and sperm cells.",
-     "d": 3,
-     "t": 70,
+     "why": "Neither animal has a brain. The jellyfish has a nerve net, which is made of nerve cells but has no center, and stinging cells to catch its prey. The sponge has none of these: it has no nerve cells at all.",
+     "d": 2,
+     "t": 66,
      "topic": "BIO10-06-U01",
      "type": "Biology",
      "area": "Biology",
@@ -1981,31 +1981,31 @@
      "ans": 3
     },
     {
-     "stem": "A sea star slowly pulls open the shell of a clam with its tube feet. What makes the tube feet work?",
+     "stem": "A sea star slowly pulls open the shell of a clam with its tube feet. What stretches the tube feet and makes them work?",
      "opts": [
-      "stinging cells at the ends of the feet",
-      "air pumped in from small lungs",
-      "joints between the plates of the skeleton",
-      "water pressed through a system of canals"
+      "air pressure",
+      "water pressure",
+      "blood pressure",
+      "the pull of joints"
      ],
-     "why": "Echinoderms have a water vascular system: water is pressed into the tube feet, and these become longer, hold on and pull. Sea stars have no lungs. The plates of the skeleton support and protect the body, but they do not move the tube feet. Stinging cells belong to jellyfish and their relatives.",
+     "why": "Echinoderms have a water vascular system: water is pressed through canals into the tube feet, and these become longer, hold on and pull. The tube feet are filled with water, not blood, and sea stars have no lungs that could press in air. The tube feet are soft and have no joints.",
      "d": 1,
-     "t": 45,
+     "t": 40,
      "topic": "BIO11-01-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b14",
      "n": 2,
-     "ans": 3
+     "ans": 1
     },
     {
      "stem": "The graph shows how a plant exchanges oxygen with the air at different strengths of light. What is true at point P?",
      "opts": [
       "Photosynthesis and respiration are equally fast.",
       "Neither photosynthesis nor respiration takes place.",
-      "Photosynthesis takes place, but no respiration.",
-      "Respiration takes place, but no photosynthesis."
+      "Respiration takes place, but no photosynthesis.",
+      "Photosynthesis takes place, but no respiration."
      ],
      "why": "At P the plant neither takes up nor gives off oxygen: photosynthesis makes just as much as respiration uses. Respiration never stops in a living plant. Without any light, at the left end of the line, there is only respiration, and the plant takes up oxygen.",
      "d": 2,
@@ -2077,23 +2077,23 @@
      "ans": 2
     },
     {
-     "stem": "All six bonds between the carbon atoms of benzene have the same length. It lies between that of a single and that of a double bond. How is this explained?",
+     "stem": "All six bonds between the carbon atoms of benzene have the same length, because some electrons do not belong to one bond but are shared by the whole ring. How many electrons are shared in this way?",
      "opts": [
-      "Six electrons are shared by the whole ring.",
-      "The ring has three single and three double bonds.",
-      "Six hydrogen atoms pull equally at the ring.",
-      "The ring is made of single bonds under tension."
+      "3",
+      "6",
+      "12",
+      "18"
      ],
-     "why": "The six π electrons are not fixed in three double bonds but spread over the whole ring, so all the bonds are equal. With three fixed double bonds, three bonds would be shorter than the others. With single bonds only, all would be as long as in hexane. The hydrogen atoms do not decide the length.",
-     "d": 1,
-     "t": 55,
+     "why": "Each of the 6 carbon atoms gives one electron to the ring: 6 π electrons. 3 is the number of double bonds in the usual formula, and each of them stands for 2 of these electrons. 12 electrons form the six single bonds of the ring, and 18 adds the 6 shared ones to them.",
+     "d": 2,
+     "t": 50,
      "topic": "CHE11-11-U02",
      "type": "Chemistry",
      "area": "Chemistry",
      "kind": "mc",
      "id": "c22",
      "n": 7,
-     "ans": 0
+     "ans": 1
     },
     {
      "stem": "20 mL of 0.10 M Ba(OH)₂ exactly neutralizes 25 mL of hydrochloric acid. What is the concentration of the acid?",
@@ -2117,10 +2117,10 @@
     {
      "stem": "CH₃COOH and CH₃OH are warmed with a little sulfuric acid. What is formed besides water?",
      "opts": [
-      "CH₃COOCH₃",
-      "CH₃COCH₃",
       "HCOOCH₃",
-      "CH₃CH₂COOH"
+      "CH₃COCH₃",
+      "CH₃CH₂COOH",
+      "CH₃COOCH₃"
      ],
      "why": "An acid and an alcohol give an ester and water: CH₃COOCH₃. CH₃COCH₃ is a ketone. CH₃CH₂COOH is another acid. HCOOCH₃ is also an ester, but it is made from HCOOH and has only one carbon atom in the acid part.",
      "d": 2,
@@ -2131,7 +2131,7 @@
      "kind": "mc",
      "id": "c35",
      "n": 9,
-     "ans": 0
+     "ans": 3
     },
     {
      "stem": "A ball rolls at 4 m/s off a table that is 1.25 m high. At what horizontal distance from the edge does it hit the floor? (g = 10 m/s², no air resistance)",
@@ -2215,9 +2215,9 @@
      "stem": "In the figure, AB = AD, and AC divides the angle at A into two equal parts. Which rule shows directly that triangles ABC and ADC are congruent?",
      "opts": [
       "SAS",
-      "ASA",
+      "SSS",
       "AAS",
-      "SSS"
+      "ASA"
      ],
      "why": "AB = AD, the angles BAC and DAC are equal, and the side AC belongs to both triangles. The angle lies between the two sides: SAS. For SSS we would also need BC = DC. For ASA and AAS we would need a second pair of equal angles.",
      "d": 1,
@@ -2272,10 +2272,10 @@
     {
      "stem": "Three students are chosen at random from a group of 5 boys and 4 girls. What is the probability that all three are girls?",
      "opts": [
-      "{{4|9}}",
-      "{{1|3}}",
       "{{64|729}}",
-      "{{1|21}}"
+      "{{1|3}}",
+      "{{1|21}}",
+      "{{4|9}}"
      ],
      "why": "There are C(4, 3) = 4 groups of girls and C(9, 3) = 84 groups in all: {{4|84}} = {{1|21}}. {{4|9}} is the probability for the first choice alone. {{64|729}} is {{4|9}} × {{4|9}} × {{4|9}}, as if the same girl could be chosen again. {{1|3}} is only 3 of 9.",
      "d": 2,
@@ -2286,7 +2286,7 @@
      "kind": "mc",
      "id": "m30",
      "n": 17,
-     "ans": 3
+     "ans": 2
     },
     {
      "stem": "What is the solution of log₂ (log₃ x) = 1?",
@@ -2310,10 +2310,10 @@
     {
      "stem": "Of the 40 students in a class, 24 are girls. 18 girls and 9 boys come by bus. A student who comes by bus is chosen at random. What is the probability that this student is a girl?",
      "opts": [
-      "{{9|20}}",
       "{{3|5}}",
-      "{{2|3}}",
-      "{{3|4}}"
+      "{{3|4}}",
+      "{{9|20}}",
+      "{{2|3}}"
      ],
      "why": "Only the 18 + 9 = 27 students on the bus count: {{18|27}} = {{2|3}}. {{3|4}} = {{18|24}} is the probability that a girl comes by bus. {{3|5}} = {{24|40}} is the fraction of the class that is girls. {{9|20}} = {{18|40}} is the fraction of the class that is girls who come by bus.",
      "d": 2,
@@ -2324,7 +2324,7 @@
      "kind": "mc",
      "id": "m46",
      "n": 19,
-     "ans": 2
+     "ans": 3
     },
     {
      "stem": "A body moves so that s(t) = t³ − 9t² + 24t (in meters, t in seconds). What is its acceleration, in m/s², when it comes to rest for the second time?",
@@ -2355,8 +2355,8 @@
     {
      "stem": "Three worms are found. X is flat and has one body opening. Y is round, without segments, and has two openings. Z has segments and a closed circulatory system. Which one belongs to the same phylum as the leech?",
      "opts": [
-      "Y",
       "X",
+      "Y",
       "none of them",
       "Z"
      ],
@@ -2372,52 +2372,52 @@
      "ans": 3
     },
     {
-     "stem": "A tadpole turns into a frog that lives on land. How do its heart and its breathing change?",
+     "stem": "A tadpole turns into a frog that lives on land. What kind of heart and breathing organs does the adult frog have?",
      "opts": [
-      "from two to four chambers, and from gills to lungs",
-      "from two to three chambers, and from gills to lungs",
-      "from three to four chambers, and from skin to lungs",
-      "from three to two chambers, and from lungs to gills"
+      "a heart with two chambers, and gills",
+      "a heart with two chambers, and lungs",
+      "a heart with three chambers, and gills",
+      "a heart with three chambers, and lungs"
      ],
-     "why": "A tadpole lives like a fish: it has gills and a heart with two chambers. The adult frog has lungs and a heart with three chambers, and it also breathes through its skin. Four chambers are found in birds and mammals.",
+     "why": "A young tadpole lives like a fish: it has gills and a heart with two chambers. The adult frog has lungs and a heart with three chambers, and it also breathes through its skin. So both organs change, not only one of them.",
      "d": 2,
-     "t": 55,
+     "t": 50,
      "topic": "BIO11-02-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b15",
      "n": 2,
-     "ans": 1
+     "ans": 3
     },
     {
-     "stem": "A muscle becomes shorter. What happens to the thin and thick filaments inside its fibers?",
+     "stem": "A muscle becomes shorter. What happens to the length of the thin filaments, and what happens to the length of the sarcomere?",
      "opts": [
-      "They slide past each other and keep their length.",
-      "They fill with blood and become thicker.",
-      "They break apart and join again later.",
-      "They fold up and become shorter themselves."
+      "filaments: the same, sarcomere: the same",
+      "filaments: shorter, sarcomere: shorter",
+      "filaments: shorter, sarcomere: the same",
+      "filaments: the same, sarcomere: shorter"
      ],
-     "why": "The thin actin filaments are pulled between the thick myosin filaments, so the overlap grows and the muscle becomes shorter. The filaments themselves neither fold nor break. Blood brings oxygen and sugar, but it does not enter the filaments.",
-     "d": 1,
-     "t": 45,
+     "why": "The thin actin filaments are pulled between the thick myosin filaments, so the overlap grows and each sarcomere becomes shorter. The filaments themselves only slide and keep their length. If the sarcomeres stayed the same, the muscle could not become shorter.",
+     "d": 2,
+     "t": 55,
      "topic": "BIO11-10-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b23",
      "n": 3,
-     "ans": 0
+     "ans": 3
     },
     {
-     "stem": "Red-green color blindness is recessive and lies on the X chromosome. A color-blind man and a woman who does not carry the allele have children. Which result is expected?",
+     "stem": "Red-green color blindness is recessive and lies on the X chromosome. A color-blind man and a woman who does not carry the allele have children. What fraction of the sons and what fraction of the daughters will be color-blind?",
      "opts": [
-      "No child is color-blind, but all daughters carry the allele.",
-      "Half of the sons are color-blind, and half of the daughters.",
-      "All sons are color-blind, and no daughter carries the allele.",
-      "All daughters are color-blind, but none of the sons is."
+      "no sons and no daughters",
+      "all sons and no daughters",
+      "half of the sons and half of the daughters",
+      "no sons and all daughters"
      ],
-     "why": "A father gives his X chromosome to all his daughters and his Y chromosome to all his sons. So each daughter has one allele from him, but also a normal one from her mother, and she sees colors. The sons get a normal X from their mother. Half of the sons and half of the daughters would be color-blind only if the mother were a carrier.",
+     "why": "A father gives his X chromosome to all his daughters and his Y chromosome to all his sons. The sons get a normal X from their mother. Each daughter has one allele from her father, but also a normal one from her mother, so she is a carrier but sees colors normally. Half of the sons and half of the daughters would be color-blind only if the mother were a carrier.",
      "d": 2,
      "t": 75,
      "topic": "BIO11-18-U01",
@@ -2429,31 +2429,31 @@
      "ans": 0
     },
     {
-     "stem": "During meiosis in a man, one pair of chromosomes does not separate. A sperm cell with one chromosome too many fertilizes a normal egg cell. How many chromosomes does the embryo have in each cell?",
+     "stem": "A body cell of a horse has 64 chromosomes. During meiosis in a stallion (a male horse), one pair of chromosomes does not separate. A sperm cell with one chromosome too many fertilizes a normal egg cell. How many chromosomes does the embryo have in each cell?",
      "opts": [
-      "24",
-      "46",
-      "47",
-      "48"
+      "33",
+      "63",
+      "64",
+      "65"
      ],
-     "why": "A normal sperm or egg cell has 23 chromosomes. This sperm cell has 24, so the embryo has 24 + 23 = 47. 24 is the number in the sperm cell. 46 is the normal number. 48 would need one chromosome too many in the egg cell as well.",
-     "d": 1,
-     "t": 50,
+     "why": "A normal sperm or egg cell of a horse has 32 chromosomes. This sperm cell has 33, so the embryo has 33 + 32 = 65. 33 is the number in the sperm cell. 64 is the normal number. 63 would be the number in the embryo if the sperm cell had one chromosome too few (31 + 32).",
+     "d": 2,
+     "t": 60,
      "topic": "BIO11-17-U01",
      "type": "Biology",
      "area": "Biology",
      "kind": "mc",
      "id": "b36",
      "n": 5,
-     "ans": 2
+     "ans": 3
     },
     {
      "stem": "Light X has twice the wavelength of light Y. How does the energy of a photon of X compare with that of a photon of Y?",
      "opts": [
       "half as large",
+      "equally large",
       "twice as large",
-      "a quarter as large",
-      "equally large"
+      "a quarter as large"
      ],
      "why": "E = {{hc|λ}}: the energy is inversely proportional to the wavelength, so twice the wavelength means half the energy. It would be twice as large if X had twice the frequency. All photons have the same speed but not the same energy. A quarter would need a square in the formula.",
      "d": 1,
@@ -2488,10 +2488,10 @@
     {
      "stem": "What is formed when 2-propanol, CH₃–CH(OH)–CH₃, is oxidized?",
      "opts": [
+      "a ketone",
       "an aldehyde",
       "an ether",
-      "an ester",
-      "a ketone"
+      "an ester"
      ],
      "why": "2-propanol is a secondary alcohol: the carbon atom with the OH group is bound to two others. Oxidation gives the ketone propanone, CH₃–CO–CH₃. An aldehyde comes from a primary alcohol such as 1-propanol. An ester needs an acid as well. An ether is formed when two alcohol molecules lose water, which is no oxidation.",
      "d": 1,
@@ -2502,7 +2502,7 @@
      "kind": "mc",
      "id": "c23",
      "n": 8,
-     "ans": 3
+     "ans": 0
     },
     {
      "stem": "0.5 mol of NaCl is dissolved in 1 kg of water. At what temperature does the solution boil at 1 atm? (K_{b} of water = 0.51 °C·kg/mol; NaCl breaks up completely into ions.)",
@@ -2601,31 +2601,31 @@
      "ans": 2
     },
     {
-     "stem": "The north pole of a magnet is quickly pulled away from a closed copper ring. How does the ring act on the magnet during this movement?",
+     "stem": "The north pole of a magnet is quickly pulled away from a closed copper ring. Which pole does the ring form on the side of the magnet, and what force acts on the magnet?",
      "opts": [
-      "It does not act, because copper is not magnetic.",
-      "It pushes the magnet away.",
-      "It does not act, because the ring has no battery.",
-      "It pulls the magnet back."
+      "south pole, back toward the ring",
+      "no pole, back toward the ring",
+      "no pole, no force",
+      "north pole, away from the ring"
      ],
-     "why": "The magnetic field in the ring becomes weaker, and this induces a current. By Lenz's law it works against the change, so the ring pulls the magnet back. It would push if the magnet came closer. Copper is not magnetic by itself, but the induced current makes the ring a magnet, and no battery is needed for this.",
+     "why": "The magnetic field in the ring becomes weaker, and this induces a current. By Lenz's law it works against the change: the ring forms a south pole, which pulls the north pole of the magnet back. It would form a north pole and push if the magnet came closer. Copper is not magnetic by itself, but the induced current makes the ring a magnet.",
      "d": 2,
-     "t": 60,
+     "t": 65,
      "topic": "PHY12-13-U01",
      "type": "Physics",
      "area": "Physics",
      "kind": "mc",
      "id": "p36",
      "n": 14,
-     "ans": 3
+     "ans": 0
     },
     {
      "stem": "A well is to be dug at the same distance from three straight roads that form a triangle. Which lines of the triangle meet at the right point inside it?",
      "opts": [
-      "the angle bisectors",
       "the perpendicular bisectors",
+      "the altitudes",
       "the medians",
-      "the altitudes"
+      "the angle bisectors"
      ],
      "why": "Every point on an angle bisector has the same distance from the two sides of the angle, so the point where all three meet has the same distance from the three roads. The perpendicular bisectors lead to the point with the same distance from the three corners. The medians meet at the centroid and the altitudes at the orthocenter. In general, neither point is the same distance from all three sides.",
      "d": 2,
@@ -2636,7 +2636,7 @@
      "kind": "mc",
      "id": "m7",
      "n": 15,
-     "ans": 0
+     "ans": 3
     },
     {
      "stem": "In the figure, PT touches the circle at T. How long is the chord AB?",
@@ -2699,10 +2699,10 @@
     {
      "stem": "sin x = {{1|3}}. What is cos 2x?",
      "opts": [
-      "{{1|3}}",
-      "−{{7|9}}",
       "{{8|9}}",
-      "{{7|9}}"
+      "{{1|3}}",
+      "{{7|9}}",
+      "−{{7|9}}"
      ],
      "why": "cos 2x = 1 − 2 sin² x = 1 − {{2|9}} = {{7|9}}. {{8|9}} is cos² x. −{{7|9}} has the two terms in the wrong order. {{1|3}} comes from 1 − 2 · {{1|3}} and forgets the square.",
      "d": 1,
@@ -2713,7 +2713,7 @@
      "kind": "mc",
      "id": "m39",
      "n": 19,
-     "ans": 3
+     "ans": 2
     },
     {
      "stem": "Test scores are normally distributed with a mean of 70 and a standard deviation of 5. About what percent of the scores lie between 65 and 80? (Use the 68–95–99.7 rule.)",
@@ -2742,16 +2742,16 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "The young of one of these insects look like small adults without wings and never form a pupa. Which insect is it?",
+     "stem": "Which of these insects goes through a pupa stage before it becomes an adult?",
      "opts": [
-      "the grasshopper",
-      "the housefly",
       "the beetle",
-      "the butterfly"
+      "the dragonfly",
+      "the cockroach",
+      "the grasshopper"
      ],
-     "why": "A grasshopper has an incomplete metamorphosis: egg, nymph, adult. The nymph already looks like its parents and grows step by step. Butterflies, houseflies and beetles go through four stages: egg, larva, pupa and adult.",
-     "d": 1,
-     "t": 45,
+     "why": "A beetle has a complete metamorphosis: egg, larva, pupa, adult. Grasshoppers, cockroaches and dragonflies have an incomplete metamorphosis: egg, nymph, adult. Their nymphs grow step by step and never form a pupa.",
+     "d": 2,
+     "t": 64,
      "topic": "BIO10-08-U01",
      "type": "Biology",
      "area": "Biology",
@@ -2761,16 +2761,16 @@
      "ans": 0
     },
     {
-     "stem": "Some birds fly over high mountains, where a mammal of the same size could hardly breathe. Which feature helps them most to get enough oxygen?",
+     "stem": "Some birds fly over high mountains, where a mammal of the same size could hardly breathe. Which feature helps the birds most to get enough oxygen?",
      "opts": [
-      "feathers that keep the heat of the body inside",
-      "a beak that is lighter than a jaw with teeth",
-      "air sacs that keep fresh air flowing through the lungs",
-      "hollow bones that keep the weight of the wings low"
+      "the four chambers of the heart",
+      "the feathers",
+      "the air sacs",
+      "the hollow bones"
      ],
-     "why": "Because of the air sacs, fresh air flows through a bird's lungs when it breathes in and also when it breathes out. Hollow bones and a light beak make flying easier, and feathers keep the body warm. All of this is useful, but none of it brings more oxygen into the blood.",
+     "why": "Because of the air sacs, fresh air flows through a bird's lungs when it breathes in and also when it breathes out. Hollow bones make flying easier, and feathers keep the body warm, but they bring no oxygen into the blood. A heart with four chambers is found in mammals too, so it cannot be the difference.",
      "d": 2,
-     "t": 55,
+     "t": 50,
      "topic": "BIO11-03-U01",
      "type": "Biology",
      "area": "Biology",
@@ -2780,14 +2780,14 @@
      "ans": 2
     },
     {
-     "stem": "A nerve cell releases a neurotransmitter into the gap (synapse) between it and the next nerve cell. A drug stops the enzyme that breaks this neurotransmitter down. What is the result?",
+     "stem": "A nerve cell releases a neurotransmitter into the gap (synapse) between it and the next nerve cell. A drug stops the enzyme that breaks this neurotransmitter down. What happens to its amount in the gap, and what happens to the stimulation of the next cell?",
      "opts": [
-      "The first cell makes no more transmitter.",
-      "The signal crosses the gap without a transmitter.",
-      "The next cell is stimulated for a longer time.",
-      "The next cell can no longer be stimulated."
+      "less in the gap, longer stimulation",
+      "less in the gap, shorter stimulation",
+      "more in the gap, longer stimulation",
+      "more in the gap, shorter stimulation"
      ],
-     "why": "The transmitter stays in the gap and goes on binding to the receptors of the next cell. The cell could not be stimulated if the drug blocked these receptors. The drug acts on the enzyme and not on the making of the transmitter. A signal cannot cross this gap without it.",
+     "why": "The neurotransmitter is no longer broken down, so more of it stays in the gap. It goes on binding to the receptors of the next cell, which is stimulated for a longer time. The stimulation would be shorter if the enzyme worked faster.",
      "d": 2,
      "t": 60,
      "topic": "BIO11-11-U01",
@@ -2799,16 +2799,16 @@
      "ans": 2
     },
     {
-     "stem": "A piece of one DNA strand has the bases TAC GGA. Which messenger RNA is made from it?",
+     "stem": "The template strand of a piece of DNA has the bases CAT GGA. Which messenger RNA is made from it?",
      "opts": [
-      "ATG CCT",
-      "AUG CCU",
-      "UAC GGA",
-      "TAC GGA"
+      "GTA CCT",
+      "GUA CCU",
+      "CAU GGA",
+      "GAU CCU"
      ],
-     "why": "Each base pairs with its partner: T with A, A with U, C with G and G with C. RNA has U in place of T, so ATG CCT would be DNA. UAC GGA only copies the strand and changes T into U. TAC GGA is the DNA strand itself.",
+     "why": "Each base pairs with its partner: C with G, A with U, T with A and G with C. This gives GUA CCU. RNA has U in place of T, so GTA CCT would be DNA. CAU GGA only copies the strand and changes T into U. GAU CCU mixes up the partners of A and T in the first triplet.",
      "d": 1,
-     "t": 45,
+     "t": 50,
      "topic": "BIO11-19-U01",
      "type": "Biology",
      "area": "Biology",
@@ -2841,11 +2841,11 @@
      "stem": "The phase diagram belongs to carbon dioxide. A block of solid carbon dioxide is slowly warmed at a constant pressure of 1 atm. What happens?",
      "opts": [
       "It melts and stays a liquid.",
-      "It turns directly into a gas.",
-      "It stays solid at any temperature.",
-      "It melts first and boils later."
+      "It turns into a gas without melting.",
+      "It stays solid until the pressure rises.",
+      "It melts and later turns into a gas."
      ],
-     "why": "Go to the right along the line for 1 atm. It lies below the triple point, so it passes from the solid region straight into the gas region. This is sublimation. A liquid can exist only above 5.1 atm, so nothing melts at 1 atm.",
+     "why": "Go to the right along the line for 1 atm. It lies below the triple point, so it passes from the solid region straight into the gas region. This is sublimation. A liquid can exist only above 5.1 atm, so nothing melts at 1 atm. The solid changes because of the higher temperature, without any change of pressure.",
      "d": 1,
      "t": 60,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 235\" role=\"img\" aria-label=\"Phase diagram of carbon dioxide. The triple point lies at 5.1 atmospheres and minus 57 degrees Celsius. The solid region is on the left, the liquid region above the triple point, and the gas region on the right and below. The line for 1 atmosphere lies below the triple point.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><path d=\"M60.0 185.0L304.4 185.0\" stroke-width=\"1.6\"/><path d=\"M310.0 185.0L302.7 181.7L302.7 188.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M60.0 185.0L60.0 35.6\" stroke-width=\"1.6\"/><path d=\"M60.0 30.0L56.7 37.3L63.3 37.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"310\" y=\"221\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">temperature (°C)</text><text x=\"54\" y=\"22\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">pressure (atm)</text><path d=\"M75.0 183.0L76.8 182.6L79.1 182.2L81.7 181.7L84.6 181.3L87.8 180.7L91.1 180.2L94.7 179.5L98.4 178.8L102.1 177.9L105.8 177.0L109.5 175.9L113.2 174.8L116.7 173.5L120.0 172.0L123.3 170.3L126.8 168.3L130.5 166.0L134.2 163.5L137.9 160.8L141.6 158.1L145.3 155.3L148.9 152.6L152.2 149.9L155.4 147.4L158.3 145.1L160.9 143.1L163.2 141.4L165.0 140.0\" stroke-width=\"2.5\"/><path d=\"M165.0 140.0L167.0 138.9L169.5 137.7L172.4 136.2L175.6 134.7L179.2 133.0L182.9 131.1L186.9 129.1L190.9 127.0L195.1 124.8L199.3 122.4L203.4 120.0L207.4 117.4L211.3 114.7L215.0 112.0L218.7 109.0L222.6 105.6L226.6 101.8L230.7 97.9L234.9 93.7L239.1 89.5L243.1 85.2L247.1 81.1L250.8 77.1L254.4 73.3L257.6 69.8L260.5 66.7L263.0 64.1L265.0 62.0\" stroke-width=\"2.5\"/><path d=\"M165.0 140.0L178.0 40.0\" stroke-width=\"2.5\"/><circle cx=\"165\" cy=\"140\" r=\"4\" fill=\"currentColor\"/><text x=\"112\" y=\"95\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">solid</text><text x=\"205\" y=\"78\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">liquid</text><text x=\"250\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">gas</text><g stroke-width=\"1.1\" stroke-dasharray=\"4 4\" opacity=\"0.7\"><polyline points=\"60,140 165,140\"/><polyline points=\"165,140 165,185\"/><polyline points=\"60,172 300,172\"/></g><text x=\"54\" y=\"145\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">5.1</text><text x=\"54\" y=\"177\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"165\" y=\"202\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">−57</text></svg>",
@@ -2896,14 +2896,14 @@
      "ans": 3
     },
     {
-     "stem": "Which of these reactions is NOT an oxidation-reduction reaction?",
+     "stem": "In which reaction is hydrogen reduced?",
      "opts": [
-      "HCl + NaOH → NaCl + H₂O",
-      "CH₄ + 2O₂ → CO₂ + 2H₂O",
       "Mg + 2HCl → MgCl₂ + H₂",
-      "2H₂O₂ → 2H₂O + O₂"
+      "2H₂O₂ → 2H₂O + O₂",
+      "HCl + NaOH → NaCl + H₂O",
+      "CH₄ + 2O₂ → CO₂ + 2H₂O"
      ],
-     "why": "In the neutralization all the oxidation numbers stay the same: H +1, Cl −1, Na +1, O −2. Mg goes from 0 to +2. In H₂O₂ oxygen goes from −1 to −2 and to 0. In CH₄ carbon goes from −4 to +4.",
+     "why": "Reduction lowers the oxidation number. In HCl hydrogen has +1, and in H₂ it has 0. In the other three reactions hydrogen has +1 before and after. There, either nothing is reduced, as in the neutralization, or oxygen is.",
      "d": 2,
      "t": 65,
      "topic": "CHE12-03-U01",

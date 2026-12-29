@@ -142,12 +142,12 @@
      "passage": "P1",
      "stem": "Which sentence best states the main idea of the passage?",
      "opts": [
-      "Trees that live in salt water grow faster than others.",
-      "Trees on land once seen as waste have proved to be of value.",
-      "Fishermen have planted the trees that they once cut down.",
-      "Coasts are healthier where there are no houses."
+      "Mangroves can live in salt water because of their leaves.",
+      "Coasts lose something of value when mangroves are cut down.",
+      "Young mangroves drown where the water cannot move freely.",
+      "Fishermen noticed early that the mangroves were gone."
      ],
-     "why": "The places were \"seen as waste ground\", then people noticed what was lost, and now the trees are planted again. Nothing is said about how fast the trees grow. Fishermen noticed the loss, but the passage does not say that they cut the trees down or planted them. Houses are only a detail in paragraph 3.",
+     "why": "The places were \"seen as waste ground\", then people noticed what was lost, and now the trees are planted again. The other three sentences are true, but each of them belongs to one paragraph only: the leaves to paragraph 1, the fishermen to paragraph 3 and the drowning trees to paragraph 4.",
      "d": 2,
      "t": 80,
      "topic": "R2",
@@ -161,12 +161,12 @@
      "passage": "P1",
      "stem": "\"The nets came up lighter\" in paragraph 3 suggests that:",
      "opts": [
-      "there were fewer fish to catch",
-      "the fishermen went out less often",
-      "the fishermen had bought much better nets",
-      "the nets no longer brought up mud"
+      "fewer fish were living there",
+      "more people were sharing the catch",
+      "fewer boats were going out",
+      "smaller nets were being used"
      ],
-     "why": "Young fish had lost their hiding places, so fewer of them grew up. Better nets, mud in the nets and fewer fishing trips are not mentioned and have nothing to do with the hiding places.",
+     "why": "Young fish had lost their hiding places among the stalks, so fewer of them grew up there. The number of boats, the size of the nets and the sharing of the catch are not mentioned and have nothing to do with the hiding places.",
      "d": 1,
      "t": 60,
      "topic": "R4",
@@ -524,12 +524,12 @@
      "passage": "P2",
      "stem": "In the study, the loss disappeared when the visitors:",
      "opts": [
-      "took a close picture of one part",
-      "looked at their pictures again later",
-      "took several pictures of each object",
-      "read about the objects before the visit"
+      "zoomed in on one part of an object",
+      "looked at an object before taking a picture",
+      "took only one picture of each object",
+      "looked at their pictures again later"
      ],
-     "why": "\"When they zoomed in on one part of an object, however, the loss disappeared.\" Looking again, taking more pictures and reading beforehand sound helpful, but the passage does not mention them.",
+     "why": "\"When they zoomed in on one part of an object, however, the loss disappeared.\" Looking first is the writer's own rule, not a result of the study. Taking fewer pictures and looking at them again are not mentioned in the study.",
      "d": 1,
      "t": 60,
      "topic": "R3",
@@ -543,12 +543,12 @@
      "passage": "P2",
      "stem": "Why does the writer mention \"forty people and forty-one telephones\"?",
      "opts": [
-      "To explain why it was hard to see the city",
-      "To show how the camera had replaced looking",
-      "To show that most of the visitors behaved very badly",
-      "To complain that the tower was too crowded"
+      "To show how rude people with cameras can be",
+      "To show what people did instead of looking",
+      "To show how popular the tower had become",
+      "To show why the city was difficult to see"
      ],
-     "why": "The paragraph ends with the point: not one person \"was simply looking at the city\". The writer says that \"nobody was rude\". The view was not blocked, and the crowd itself is not the complaint.",
+     "why": "The paragraph ends with the point: not one person \"was simply looking at the city\". The writer says that \"nobody was rude\". The passage does not say that the view was blocked, and the number of visitors itself is not the point.",
      "d": 2,
      "t": 65,
      "topic": "R7",
@@ -581,12 +581,12 @@
      "passage": "P2",
      "stem": "The passage is best described as:",
      "opts": [
-      "a story about a journey to a city",
-      "a set of instructions for travelers",
-      "a report about a scientific study",
-      "an opinion supported by evidence"
+      "advice that a guide gives to travelers",
+      "a story that explains a common habit",
+      "a study that tests a common opinion",
+      "an opinion that is supported by a study"
      ],
-     "why": "The writer speaks as \"I\", names a \"quarrel\", and uses a study to support it. The study fills only one paragraph. The rule is \"for myself\", not for others. The tower is only the starting point and no story follows.",
+     "why": "The writer speaks as \"I\", names a \"quarrel\", and uses a study to support it. The study fills only one paragraph and is not the writer's own. The tower is only the starting point, and no story follows. The rule is \"for myself\", not for others.",
      "d": 2,
      "t": 60,
      "topic": "R11",
@@ -902,12 +902,12 @@
      "passage": "P3",
      "stem": "Why did the engineer's tea grow cold?",
      "opts": [
-      "She could not read the old man's numbers.",
-      "She was ashamed of her own instruments.",
-      "She had found what she needed.",
-      "She was in a hurry to leave the village."
+      "She was waiting for the grandfather.",
+      "She was measuring the water again.",
+      "She was reading the old figures.",
+      "She was talking with Salem."
      ],
-     "why": "She had said that she \"would need years of figures\", and the books held fifty years of them. So she read on and forgot her tea. Nothing shows shame, trouble with the writing or hurry: she opens one book after the other.",
+     "why": "She had said that she \"would need years of figures\", and the books held fifty years of them. She opened one book after another and forgot her tea. She had measured the water before. The grandfather had already come back, and she speaks to him, not to Salem.",
      "d": 1,
      "t": 65,
      "topic": "R4",
@@ -959,12 +959,12 @@
      "passage": "P3",
      "stem": "What is the role of paragraph 3 in the story?",
      "opts": [
-      "It shows how the engineer does her work.",
-      "It explains why the water has been falling.",
-      "It describes a quarrel between two people.",
-      "It leads the reader to a wrong guess."
+      "It tells us why the water was falling.",
+      "It shows that Salem knew about the books.",
+      "It proves that the engineer was impolite.",
+      "It makes a wrong explanation seem likely."
      ],
-     "why": "Salem thinks that his grandfather is offended, and so does the reader. Paragraph 4 shows that he only went to get the books. No reason for the falling water is given. Nobody quarrels. The engineer's work is described in paragraph 2.",
+     "why": "Salem thinks that his grandfather is offended, and so does the reader. Paragraph 4 shows that he only went to get the books. Salem did not expect them, or he would not have guessed wrong. The engineer did nothing impolite, and no reason for the falling water is given.",
      "d": 3,
      "t": 75,
      "topic": "R1",
@@ -1284,12 +1284,12 @@
      "passage": "P4",
      "stem": "What would be the best title for this passage?",
      "opts": [
-      "How a Flamingo Finds Its Partner",
+      "How Zoos Keep Flamingos Healthy",
       "What a Flamingo's Color Can Tell",
-      "How Zoos Saved the Flamingo",
-      "Why Flamingos Live on Salty Lakes"
+      "What a Flamingo Needs to Eat",
+      "How a Flamingo Finds a Partner"
      ],
-     "why": "Every paragraph is about the color: where it comes from, what it shows, and what it does not show. The zoos only learned what the birds' food must contain; they did not save the flamingo. The salty lake and the partner are details.",
+     "why": "Every paragraph is about the color: where it comes from, what it shows, and what it does not show. The food, the partner and the zoos are details that help to explain the color.",
      "d": 1,
      "t": 60,
      "topic": "R2",
@@ -1679,14 +1679,14 @@
      "type": "Reading",
      "kind": "mc",
      "passage": "P5",
-     "stem": "Why does the writer mention the first sale in four cities?",
+     "stem": "The writer mentions the first sale in four cities to show that:",
      "opts": [
-      "To show that a good idea is not enough",
-      "To show that the notes were too expensive",
-      "To show that the company was in a hurry",
-      "To show that the glue was still too weak"
+      "people had to try the notes first",
+      "people already had better notes",
+      "the glue was still too weak",
+      "the notes were too expensive"
      ],
-     "why": "Even with a use for the glue, \"the story was not over\": people first had to try the notes in order to see what they were for. The passage does not mention the price, a weak glue or hurry as reasons.",
+     "why": "Few people bought the notes \"because nobody knew what they were for\". After people in one town had tried them, about nine out of ten wanted more. The passage does not mention other notes, the price or a weak glue as reasons.",
      "d": 2,
      "t": 70,
      "topic": "R7",
@@ -1719,12 +1719,12 @@
      "passage": "P5",
      "stem": "What was Fry's problem in the choir?",
      "opts": [
-      "His markers did not stay in the book.",
-      "His book was falling apart.",
-      "His markers left stains on the pages.",
-      "His songs were printed too small."
+      "His slips of paper fell out.",
+      "His slips of paper tore the pages.",
+      "His slips of paper left marks.",
+      "His slips of paper stuck too well."
      ],
-     "why": "The passage says that \"the slips kept falling out of his book.\" The slips fell out, not the pages. Stains are what the new glue would avoid, but the slips had no glue. Small print is not mentioned.",
+     "why": "The passage says that \"the slips kept falling out of his book.\" They were plain paper without any glue, so they did not stick at all, and the passage does not say that they left marks or tore the pages. A bookmark that does \"the page no harm\" describes his idea, not his problem.",
      "d": 1,
      "t": 50,
      "topic": "R3",
@@ -2024,12 +2024,12 @@
      "passage": "P6",
      "stem": "According to the passage, why was longer training not the answer?",
      "opts": [
-      "The new plane was no longer going to be built.",
-      "The best training had not prevented the crash.",
-      "The army did not want to pay for more training.",
-      "The pilots refused to be trained any further."
+      "The officers no longer trusted the new plane.",
+      "The pilot who crashed had been trained very well.",
+      "The pilots of the army wanted a simpler plane.",
+      "The list was cheaper than more training."
      ],
-     "why": "\"But what training could have given more than this pilot already had?\" The passage does not speak of money. The same model was flown for more than a million miles. No pilot in the passage refuses training.",
+     "why": "\"But what training could have given more than this pilot already had?\" He \"was among the most experienced\". The passage does not say what the pilots wanted or what the officers thought after the crash, and it does not speak of money.",
      "d": 2,
      "t": 70,
      "topic": "R4",
@@ -2100,12 +2100,12 @@
      "passage": "P7",
      "stem": "What does this sentence say about habits?",
      "opts": [
-      "They are easy to see from the first day.",
-      "They are formed only if we allow it.",
-      "They grow weaker when we notice them.",
-      "They are strong when we notice them."
+      "A habit is noticed before it becomes strong.",
+      "A habit becomes weaker when we notice it.",
+      "A habit begins when we decide to form it.",
+      "A habit is already strong when we notice it."
      ],
-     "why": "A habit that \"no longer asks for our permission\" goes on without us, so it is already strong. It is formed while we do not notice it, so we neither see it on the first day nor allow it. The sentence does not say that it grows weaker.",
+     "why": "A habit that \"no longer asks for our permission\" goes on without us, so it is already strong. The sentence does not say that it becomes weaker. It is formed while we do not notice it, so we neither see it early nor decide on it.",
      "d": 2,
      "t": 60,
      "topic": "R4",
