@@ -176,7 +176,7 @@ fetch(FILE).then(r => r.json()).then(d => { DATA = d; d.topics.forEach(t => TOPI
 function route(){ stopTick(); window.scrollTo(0,0); ({home, test, paused, results})[S ? S.phase : "home"](); }
 
 /* topic id -> "ok" | "no", over the last result of every mini test; a topic with a missed question counts as "no" */
-function covered(){ const c={}; Object.values(past()).forEach(r => Object.entries(r.topics||{}).forEach(([t,ok]) => { c[t] = ok && c[t]!=="no" ? "ok" : "no"; })); return c; }
+function covered(){ const c={}; Object.values(past()).forEach(r => Object.entries(r.topics||{}).forEach(([t,ok]) => { if (TOPIC[t]) c[t] = ok && c[t]!=="no" ? "ok" : "no"; })); return c; }
 function coverage(){
   const c=covered(), areas=[...new Set(DATA.topics.map(t => t.area))], seen=Object.keys(c).length;
   return `<div class="card stack"><h2>Your topic map</h2>
@@ -296,7 +296,7 @@ function askFinish(){
 }
 function end(){
   stopTick(); S.phase="results"; const p=past(), l=qs();
-  p[S.id]={score:l.filter(q => S.answers[q.n]===q.ans).length, at:Date.now(), topics:Object.fromEntries(l.map(q => [q.topic, S.answers[q.n]===q.ans]))};
+  p[S.id]={score:l.filter(q => S.answers[q.n]===q.ans).length, at:Date.now(), topics:Object.fromEntries(l.map(q => [q.topic, l.every(x => x.topic!==q.topic || S.answers[x.n]===x.ans)]))};
   store.set(DONE,p); save(); route();
 }
 

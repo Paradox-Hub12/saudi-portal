@@ -143,7 +143,7 @@
      "stem": "Which sentence best states the main idea of the passage?",
      "opts": [
       "Trees that live in salt water grow faster than others.",
-      "Trees once thought useless have proved to be of value.",
+      "Trees on land once seen as waste have proved to be of value.",
       "Fishermen have planted the trees that they once cut down.",
       "Coasts are healthier where there are no houses."
      ],
@@ -251,7 +251,7 @@
     {
      "type": "Arithmetic",
      "kind": "mc",
-     "stem": "A shop offers \"Take 3, pay for 2\" and takes another 10% off the amount to be paid. What percent of the full price does a customer save on 3 equal shirts?",
+     "stem": "A shop offers \"Take 3, pay for 2\" and takes another 10% off the amount to be paid. What percent of the full price does a customer save on 3 shirts of the same price?",
      "opts": [
       "30%",
       "33 1/3%",
@@ -280,6 +280,7 @@
      "d": 2,
      "t": 70,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 190\" role=\"img\" aria-label=\"Two parallel lines, m above and n below, crossed by a slanted line. Between the parallel lines, on the left side of the slanted line, the angle at m is 5x minus 40 degrees and the angle at n is 3x plus 20 degrees.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polyline points=\"20,45 280,45\"/><polyline points=\"20,145 280,145\"/><polyline points=\"100,175 200,15\"/><text x=\"288\" y=\"38\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">m</text><text x=\"288\" y=\"138\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">n</text><path d=\"M161.2 45.0 A20 20 0 0 0 170.6 62.0\" stroke-width=\"1.5\"/><path d=\"M129.4 128.0 A20 20 0 0 0 98.8 145.0\" stroke-width=\"1.5\"/><text x=\"112\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">(5x − 40)°</text><text x=\"66\" y=\"132\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">(3x + 20)°</text></svg>",
+     "nts": 1,
      "topic": "G1",
      "area": "Geometry",
      "n": 15,
@@ -332,7 +333,7 @@
       "7",
       "25"
      ],
-     "why": "a² = 9, −2ab = −2 × (−3) × 2 = 12, and b² = 4. The sum is 25. It is also (a − b)² = (−5)². 1 takes −2ab as −12. 7 takes a² as −9. −5 is what comes before squaring, and 5 also loses the minus sign: a − b = −5.",
+     "why": "a² = 9, −2ab = −2 × (−3) × 2 = 12, and b² = 4. The sum is 25. It is also (a − b)² = (−5)². 1 takes −2ab as −12. 7 takes a² as −9. 5 comes from a − b = −5: it forgets to square and also loses the minus sign.",
      "d": 2,
      "t": 60,
      "topic": "L1",
@@ -397,7 +398,7 @@
       "heavy : weight",
       "clear : visible"
      ],
-     "why": "What is transparent lets light through, and what is opaque does not: the words are opposites. Flexible and rigid are opposites too. Clear and visible are near in meaning. Glass is the material of a window. Weight is what something heavy has much of.",
+     "why": "What is transparent lets light through, and what is opaque does not: the words are opposites. Flexible and rigid are opposites too. Clear and visible are near in meaning. Glass is the material of a window. Something heavy has a lot of weight.",
      "d": 1,
      "t": 35,
      "topic": "A2",
@@ -410,12 +411,12 @@
      "kind": "ana",
      "stem": "FRICTION : HEAT",
      "opts": [
-      "ice : cold",
+      "ice : water",
       "vaccine : immunity",
       "storm : weather",
       "burn : fire"
      ],
-     "why": "Friction produces heat, and a vaccine produces immunity. With burn and fire the order is wrong: the fire causes the burn. Cold is what makes ice, not the other way round. A storm is a kind of weather.",
+     "why": "Friction produces heat, and a vaccine produces immunity. With burn and fire the order is wrong: the fire causes the burn. Ice is frozen water, so there water is the material. A storm is a kind of weather.",
      "d": 2,
      "t": 40,
      "topic": "A8",
@@ -706,7 +707,7 @@
     {
      "type": "Data analysis",
      "kind": "mc",
-     "stem": "Two fair dice are thrown. What is the probability that the sum of the two numbers is 9?",
+     "stem": "Two fair dice are rolled. What is the probability that the sum of the two numbers is 9?",
      "opts": [
       "1/18",
       "1/9",
@@ -807,12 +808,12 @@
      "kind": "ana",
      "stem": "BARREN : VEGETATION",
      "opts": [
-      "mute : speech",
+      "silent : sound",
       "fertile : soil",
       "crowded : people",
       "steep : hill"
      ],
-     "why": "Land that is barren has no vegetation, and a person who is mute has no speech: the first word says that the second is missing. Soil may be fertile and a hill may be steep, so there the first word only describes the second. A crowded place has many people, not none.",
+     "why": "Land that is barren has no vegetation, and a place that is silent has no sound: the first word says that the second is missing. Soil may be fertile and a hill may be steep, so there the first word only describes the second. A crowded place has many people, not none.",
      "d": 1,
      "t": 40,
      "topic": "A9",
@@ -1047,7 +1048,7 @@
     {
      "type": "Geometry",
      "kind": "mc",
-     "stem": "In the figure, O is the center of the circle, and its radius is 8 cm. How long is the short arc AB, in cm?",
+     "stem": "In the figure, O is the center of the circle, and its radius is 8 cm. How long is the shorter arc AB, in cm?",
      "opts": [
       "2π",
       "8π",
@@ -1066,7 +1067,7 @@
     {
      "type": "Data analysis",
      "kind": "mc",
-     "stem": "The family moves to a home where the rent is 20% lower and saves the whole difference. How much does it save every month now, in riyals?",
+     "stem": "The family moves to a home where the rent is 20% lower and adds the whole difference to its savings. What are its total monthly savings now, in riyals?",
      "opts": [
       "2,400",
       "2,880",
@@ -1085,7 +1086,7 @@
     {
      "type": "Algebra",
      "kind": "mc",
-     "stem": "How many whole numbers x (positive, negative or zero) satisfy −7 < 2x + 1 ≤ 9?",
+     "stem": "How many integers x satisfy −7 < 2x + 1 ≤ 9?",
      "opts": [
       "7",
       "8",
@@ -1205,14 +1206,14 @@
      "type": "Sentence completion",
      "kind": "mc",
      "prompt": "Choose the option that best completes the sentence.",
-     "stem": "As the lake slowly ______, the villages that had lived off fishing were ______ one after another.",
+     "stem": "As the lake slowly ______ and the fish disappeared, the villages that had lived off fishing were ______ one after another.",
      "opts": [
-      "grew ... given up",
+      "grew ... enlarged",
       "filled again ... deserted",
       "dried up ... abandoned",
       "dried up ... founded"
      ],
-     "why": "Without the lake there is no fishing, so people leave the villages. A lake that fills again or grows is no reason to leave a fishing village. Nobody founds a fishing village at a lake that is drying up.",
+     "why": "Without the lake there is no fishing, so people leave the villages. A lake that fills again is no reason to leave a fishing village, and villages that lose their fish are not enlarged. Nobody founds a fishing village at a lake that is drying up.",
      "d": 1,
      "t": 45,
      "topic": "S4",
@@ -1262,14 +1263,14 @@
      "type": "Reading",
      "kind": "mc",
      "passage": "P4",
-     "stem": "According to the passage, which of these is NOT given as a reason why a flamingo may be pale?",
+     "stem": "Which of these does the passage NOT give as a reason why a flamingo may be pale?",
      "opts": [
       "It lives on a poor lake.",
       "It has raised its young.",
       "It has been fed on grain.",
-      "It has rubbed off its oil."
+      "It has rubbed oil on its feathers."
      ],
-     "why": "The oil adds color, but the passage does not say that a bird turns pale when it is rubbed off. Raising young is named in paragraph 3, grain in paragraph 2 and the poor lake in paragraph 4.",
+     "why": "The oil makes the feathers more colorful, not paler. Raising young is named in paragraph 3, grain in paragraph 2 and the poor lake in paragraph 4.",
      "d": 2,
      "t": 75,
      "topic": "R9",
@@ -1723,7 +1724,7 @@
       "His markers left stains on the pages.",
       "His songs were printed too small."
      ],
-     "why": "\"The slips kept falling out of his book.\" The slips fell out, not the pages. Stains are what the new glue would avoid, but the slips had no glue. Small print is not mentioned.",
+     "why": "The passage says that \"the slips kept falling out of his book.\" The slips fell out, not the pages. Stains are what the new glue would avoid, but the slips had no glue. Small print is not mentioned.",
      "d": 1,
      "t": 50,
      "topic": "R3",
@@ -1799,6 +1800,7 @@
      "d": 2,
      "t": 75,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 205\" role=\"img\" aria-label=\"Triangle ABC with A at the top. D lies on AB and E on AC, and DE is parallel to BC. AD is 4, DB is 6 and DE is 6.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"150,22 40,185 275,185\"/><polyline points=\"106.0,87.2 200.0,87.2\"/><text x=\"150\" y=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"30\" y=\"195\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"286\" y=\"195\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"96.0\" y=\"89.2\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"210.0\" y=\"89.2\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"118\" y=\"52\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"66\" y=\"140\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"152\" y=\"80\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text></svg>",
+     "nts": 1,
      "topic": "G9",
      "area": "Geometry",
      "n": 15,
@@ -2020,14 +2022,14 @@
      "type": "Reading",
      "kind": "mc",
      "passage": "P6",
-     "stem": "Why did the pilots not simply ask for longer training?",
+     "stem": "According to the passage, why was longer training not the answer?",
      "opts": [
       "The new plane was no longer going to be built.",
       "The best training had not prevented the crash.",
       "The army did not want to pay for more training.",
-      "They thought that the crash had another cause."
+      "The pilots refused to be trained any further."
      ],
-     "why": "\"What training could have given more than this pilot already had?\" The passage does not speak of money. The same model was flown for more than a million miles. The cause was known: the lock had been forgotten.",
+     "why": "\"But what training could have given more than this pilot already had?\" The passage does not speak of money. The same model was flown for more than a million miles. No pilot in the passage refuses training.",
      "d": 2,
      "t": 70,
      "topic": "R4",
@@ -2106,7 +2108,7 @@
      "why": "A habit that \"no longer asks for our permission\" goes on without us, so it is already strong. It is formed while we do not notice it, so we neither see it on the first day nor allow it. The sentence does not say that it grows weaker.",
      "d": 2,
      "t": 60,
-     "topic": "R10",
+     "topic": "R4",
      "area": "Reading comprehension",
      "n": 11,
      "ans": 3
@@ -2114,7 +2116,7 @@
     {
      "type": "Arithmetic",
      "kind": "mc",
-     "stem": "The figure shows a row of three squares that is made of 10 matches. How many squares does a row made in the same way of 100 matches have?",
+     "stem": "The figure shows a row of three squares that is made of 10 matches. How many squares are there in a row made in the same way with 100 matches?",
      "opts": [
       "25",
       "30",
@@ -2196,7 +2198,7 @@
       "7/15",
       "8/15"
      ],
-     "why": "10 numbers are divisible by 3 and 6 by 5. But 15 and 30 are in both groups, so there are 10 + 6 − 2 = 14 numbers: 14/30 = 7/15. 8/15 counts 15 and 30 twice. 1/15 is the probability for both at once and 1/3 is the probability of being divisible by 3 and leaves out the multiples of 5.",
+     "why": "10 numbers are divisible by 3 and 6 by 5. But 15 and 30 are in both groups, so there are 10 + 6 − 2 = 14 numbers: 14/30 = 7/15. 8/15 counts 15 and 30 twice. 1/15 is the probability that the number is divisible by both 3 and 5. 1/3 counts only the multiples of 3 and leaves out the other multiples of 5.",
      "d": 2,
      "t": 75,
      "topic": "D5",
@@ -2273,7 +2275,7 @@
       "The two quantities are equal",
       "The relationship cannot be determined"
      ],
-     "why": "If x is less than 1, then 1/x is greater than 1. For example, x = 1/2 gives 1/x = 2. So column B is always greater.",
+     "why": "x is positive and less than 1, so 1/x is greater than 1. For example, x = 1/2 gives 1/x = 2. So column B is always greater.",
      "d": 1,
      "t": 45,
      "topic": "Q3",
@@ -2494,12 +2496,6 @@
    "area": "Reading comprehension",
    "name": "NOT and EXCEPT questions",
    "href": "../reading/r9.html"
-  },
-  {
-   "id": "R10",
-   "area": "Reading comprehension",
-   "name": "Pacing a reading section",
-   "href": "../reading/r10.html"
   },
   {
    "id": "R11",
@@ -2760,7 +2756,7 @@
    "paras": [
     "(1) Along parts of the Red Sea and the Gulf grow trees that stand with their feet in salt water. Most trees would die there within weeks. The gray mangrove survives because its leaves push the salt out again. On a dry morning you can wipe it off with a finger.",
     "(2) The mud around the roots holds almost no air. So the tree sends up hundreds of thin stalks, which rise out of the mud like pencils. When the tide is low, they take in the air that the roots below cannot find.",
-    "(3) For a long time such places were seen as waste ground: too wet for houses, too muddy for visitors. Many were cut down or filled in. Fishermen were among the first to notice the price. Young fish hide between the stalks from larger ones, and where the trees had gone, the nets came up lighter.",
+    "(3) For a long time such places were seen as waste ground: too wet for houses, too muddy for visitors. Many were cut down or filled in. Fishermen were among the first to notice the price. Young fish hide from larger fish between the stalks, and where the trees had gone, the nets came up lighter.",
     "(4) Today mangroves are being planted again on many coasts. The planters have learned that it is not enough to put young trees into the mud. Where the water cannot come and go freely, they drown. Often it is better to open a blocked channel and let the sea bring the seeds itself."
    ]
   },

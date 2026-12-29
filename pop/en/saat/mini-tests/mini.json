@@ -8,7 +8,7 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "In a group of 500 people, those who drink much coffee sleep less than the others. Why does this not prove that coffee shortens sleep?",
+     "stem": "In a group of 500 people, those who drink a lot of coffee sleep less than the others. Why does this not prove that coffee shortens sleep?",
      "opts": [
       "The people were not told the aim of the study.",
       "Hours of sleep cannot be measured with numbers.",
@@ -34,7 +34,7 @@
       "Their seeds take phosphorus from the air and add it to the soil.",
       "Their roots take nitrogen gas out of the deep soil."
      ],
-     "why": "Plants need nitrogen but cannot use the gas in the air. Bacteria in the root nodules of beans change it into compounds that stay in the soil. The roots of the beans cannot do this by themselves. The wheat grows a year later, so gases from the leaves are long gone. Phosphorus comes from rocks, not from the air.",
+     "why": "Plants need nitrogen but cannot use the gas in the air. Bacteria in the root nodules of beans change it into compounds that plants can use, and some of these stay in the soil when the roots decay. The roots themselves cannot use nitrogen gas, and taking it out of the soil would not help the wheat. The wheat grows a year later, so gases from the leaves are long gone. Phosphorus comes from rocks, not from the air.",
      "d": 1,
      "t": 55,
      "topic": "BIO10E-01-U01",
@@ -72,7 +72,7 @@
       "more carbon dioxide in the blood",
       "less nitrogen in the air"
      ],
-     "why": "Working muscles give off much carbon dioxide, which makes the blood more acidic. The brain stem measures this and speeds up breathing. More oxygen would be no reason to breathe faster. The level of glucose does not control breathing, and nitrogen takes no part in it.",
+     "why": "Working muscles give off a lot of carbon dioxide, which makes the blood more acidic. The brain stem measures this and speeds up breathing. More oxygen would be no reason to breathe faster. The level of glucose does not control breathing, and nitrogen takes no part in it.",
      "d": 1,
      "t": 40,
      "topic": "BIO11-12-U01",
@@ -110,7 +110,7 @@
       "The bubbles become larger.",
       "The gas has a sharp smell."
      ],
-     "why": "A quantitative observation gives a number and a unit, such as 12 mL. The color, the smell and the words \"become larger\" describe what is seen or smelled, without a measured value: they are qualitative.",
+     "why": "A quantitative observation gives a number, usually with a unit, such as 12 mL. The color, the smell and the words \"become larger\" describe what is seen or smelled, without a measured value: they are qualitative.",
      "d": 1,
      "t": 35,
      "topic": "CHE10-01-U01",
@@ -148,7 +148,7 @@
       "44 g of CO₂",
       "4 g of H₂"
      ],
-     "why": "At the same temperature and pressure the volume depends only on the number of moles: 4 g of H₂ are 2 mol. 28 g of N₂ and 44 g of CO₂ are 1 mol each, and 16 g of O₂ are half a mole. The balloon with the greatest mass, CO₂, is not the largest one.",
+     "why": "At the same temperature and pressure the volume depends only on the number of moles: 4 g of H₂ is 2 mol. 28 g of N₂ and 44 g of CO₂ are 1 mol each, and 16 g of O₂ is half a mole. The balloon with the greatest mass, CO₂, is not the largest one.",
      "d": 2,
      "t": 65,
      "topic": "CHE11-07-U01",
@@ -198,14 +198,14 @@
      "ans": 1
     },
     {
-     "stem": "A cart of 2 kg rolls at 6 m/s and hits a cart of 4 kg that is at rest. They stick together. How fast do they move on?",
+     "stem": "A 3 kg cart rolls at 8 m/s and hits a 5 kg cart that is at rest. They stick together. What is their speed after the collision?",
      "opts": [
-      "2 m/s",
       "3 m/s",
-      "4 m/s",
-      "6 m/s"
+      "4.8 m/s",
+      "5 m/s",
+      "8 m/s"
      ],
-     "why": "The momentum stays the same: 2 × 6 = (2 + 4)v, so v = 2 m/s. 3 m/s divides 12 by the 4 kg of the second cart and forgets the first one. With 4 or 6 m/s the momentum would be 24 or 36 kg·m/s and no longer 12.",
+     "why": "The momentum stays the same: 3 × 8 = (3 + 5)v, so v = 3 m/s. 4.8 m/s divides 24 by the 5 kg of the second cart and forgets the first one. With 5 or 8 m/s the momentum would be 40 or 64 kg·m/s and no longer 24.",
      "d": 1,
      "t": 50,
      "topic": "PHY11-03-U01",
@@ -293,14 +293,14 @@
      "ans": 0
     },
     {
-     "stem": "Two neighboring angles of a parallelogram are (3x + 5)° and (2x + 15)°. How large is the larger one?",
+     "stem": "Two consecutive angles of a parallelogram are (3x + 5)° and (2x + 15)°. What is the measure of the larger angle?",
      "opts": [
       "32°",
       "79°",
       "90°",
       "101°"
      ],
-     "why": "Neighboring angles add up to 180°: 5x + 20 = 180, so x = 32. The angles are 3 × 32 + 5 = 101° and 79°. 32 is only x, and 79° is the smaller angle. 90° would make it a rectangle.",
+     "why": "Consecutive angles add up to 180°: 5x + 20 = 180, so x = 32. The angles are 3 × 32 + 5 = 101° and 79°. 32 is only x, and 79° is the smaller angle. 90° would make it a rectangle.",
      "d": 1,
      "t": 60,
      "topic": "MAT10-05-U01",
@@ -358,7 +358,7 @@
       "√129",
       "13"
      ],
-     "why": "Cosine rule: c² = 5² + 8² − 2 · 5 · 8 · {{1|2}} = 89 − 40 = 49, so c = 7. √89 would be right for a right angle. √129 adds the 40 instead of subtracting it. 13 is the sum of the two sides, but the third side must be shorter.",
+     "why": "Law of cosines: c² = 5² + 8² − 2 · 5 · 8 · {{1|2}} = 89 − 40 = 49, so c = 7. √89 would be right for a right angle. √129 adds the 40 instead of subtracting it. 13 is the sum of the two sides, but the third side must be shorter.",
      "d": 1,
      "t": 65,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 280 180\" role=\"img\" aria-label=\"A triangle with sides 5 and 8 and an angle of 60 degrees between them. The third side is unknown.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"40,150 248,150 105.0,37.4\"/><path d=\"M66.0 150.0 A26 26 0 0 0 53.0 127.5\" stroke-width=\"1.5\"/><text x=\"76\" y=\"137\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">60°</text><text x=\"144\" y=\"170\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"62\" y=\"88\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"190\" y=\"88\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text></svg>",
@@ -378,7 +378,7 @@
       "8",
       "10"
      ],
-     "why": "For every point on an ellipse this sum is 2a. a² = 25, so a = 5 and 2a = 10. 5 is only a. 6 is 2b, the length of the short axis. 8 is 2c, the distance between the two foci.",
+     "why": "For every point on an ellipse this sum is 2a. a² = 25, so a = 5 and 2a = 10. 5 is only a. 6 is 2b, the length of the minor axis. 8 is 2c, the distance between the two foci.",
      "d": 1,
      "t": 50,
      "topic": "MAT12-04-U01",
@@ -461,7 +461,7 @@
       "bread",
       "butter"
      ],
-     "why": "The gallbladder stores bile, which breaks fat into tiny drops so that enzymes can digest it. Without this store, a large amount of fat, as in butter, is digested badly. The starch in bread and the protein in lean fish are digested without bile, and sugar hardly needs digestion.",
+     "why": "The gallbladder stores bile, which breaks fat into tiny drops so that enzymes can digest it. Without this store, a large amount of fat, as in butter, is digested poorly. The starch in bread and the protein in lean fish are digested without bile, and sugar hardly needs digestion.",
      "d": 1,
      "t": 45,
      "topic": "BIO11-13-U01",
@@ -473,7 +473,7 @@
      "ans": 3
     },
     {
-     "stem": "A mixture contains sand, table salt and small pieces of iron. In which order can all three be separated and recovered dry?",
+     "stem": "A mixture contains sand, table salt and small pieces of iron. In which order can all three be separated, so that the salt is left as a dry solid?",
      "opts": [
       "magnet, add water, filter, evaporate",
       "add water, evaporate, filter, magnet",
@@ -549,14 +549,14 @@
      "ans": 2
     },
     {
-     "stem": "The curves show the same amount of a gas at two constant temperatures. At which temperature is the gas on curve X, compared with curve Y?",
+     "stem": "The curves show the same amount of a gas at two constant temperatures. How does the temperature on curve X compare with the temperature on curve Y?",
      "opts": [
       "half as high (in kelvins)",
       "the same",
       "four times as high (in kelvins)",
       "twice as high (in kelvins)"
      ],
-     "why": "Compare the pressures at the same volume. At 2 L the pressure is 4 atm on X and 2 atm on Y. For the same amount and volume, the pressure is proportional to the temperature in kelvins, so it is twice as high on X. On any one curve the temperature does not change, but the two curves differ.",
+     "why": "Compare the pressures at the same volume. At 2 L the pressure is 4 atm on X and 2 atm on Y. For the same amount and volume, the pressure is proportional to the temperature in kelvins, so the temperature is twice as high on X. \"Half as high\" compares Y with X. \"Four times\" takes the pressure of 4 atm for the ratio. On any one curve the temperature does not change, but the two curves differ.",
      "d": 2,
      "t": 65,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 230\" role=\"img\" aria-label=\"Graph of pressure against volume with two curves. On curve X the pressure is 4 atmospheres at 2 liters and 2 at 4 liters. On curve Y it is 2 atmospheres at 2 liters and 1 at 4 liters.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g stroke-width=\"0.8\" opacity=\"0.28\"><polyline points=\"92,180 92,48\"/><polyline points=\"134,180 134,48\"/><polyline points=\"176,180 176,48\"/><polyline points=\"218,180 218,48\"/><polyline points=\"260,180 260,48\"/><polyline points=\"50,159 280,159\"/><polyline points=\"50,138 280,138\"/><polyline points=\"50,117 280,117\"/><polyline points=\"50,96 280,96\"/><polyline points=\"50,75 280,75\"/><polyline points=\"50,54 280,54\"/></g><path d=\"M50.0 180.0L294.4 180.0\" stroke-width=\"1.6\"/><path d=\"M300.0 180.0L292.7 176.7L292.7 183.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50.0 180.0L50.0 41.6\" stroke-width=\"1.6\"/><path d=\"M50.0 36.0L46.7 43.3L53.3 43.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"300\" y=\"216\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">volume (L)</text><text x=\"44\" y=\"28\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">pressure (atm)</text><path d=\"M106.7 55.6L108.8 60.0L110.9 64.1L113.0 68.0L115.1 71.6L117.2 75.0L119.3 78.2L121.4 81.2L123.5 84.0L125.6 86.7L127.7 89.2L129.8 91.6L131.9 93.8L134.0 96.0L136.1 98.0L138.2 100.0L140.3 101.9L142.4 103.6L144.5 105.3L146.6 107.0L148.7 108.5L150.8 110.0L152.9 111.4L155.0 112.8L157.1 114.1L159.2 115.4L161.3 116.6L163.4 117.8L165.5 118.9L167.6 120.0L169.7 121.1L171.8 122.1L173.9 123.1L176.0 124.0L178.1 124.9L180.2 125.8L182.3 126.7L184.4 127.5L186.5 128.3L188.6 129.1L190.7 129.9L192.8 130.6L194.9 131.3L197.0 132.0L199.1 132.7L201.2 133.3L203.3 134.0L205.4 134.6L207.5 135.2L209.6 135.8L211.7 136.4L213.8 136.9L215.9 137.5L218.0 138.0L220.1 138.5L222.2 139.0L224.3 139.5L226.4 140.0L228.5 140.5L230.6 140.9L232.7 141.4L234.8 141.8L236.9 142.2L239.0 142.7L241.1 143.1L243.2 143.5L245.3 143.9L247.4 144.3L249.5 144.6L251.6 145.0L253.7 145.4L255.8 145.7L257.9 146.1L260.0 146.4L262.1 146.7L264.2 147.1L266.3 147.4L268.4 147.7L270.5 148.0L272.6 148.3L274.7 148.6L276.8 148.9\" stroke-width=\"2.5\"/><path d=\"M79.4 60.0L81.5 68.0L83.6 75.0L85.7 81.2L87.8 86.7L89.9 91.6L92.0 96.0L94.1 100.0L96.2 103.6L98.3 107.0L100.4 110.0L102.5 112.8L104.6 115.4L106.7 117.8L108.8 120.0L110.9 122.1L113.0 124.0L115.1 125.8L117.2 127.5L119.3 129.1L121.4 130.6L123.5 132.0L125.6 133.3L127.7 134.6L129.8 135.8L131.9 136.9L134.0 138.0L136.1 139.0L138.2 140.0L140.3 140.9L142.4 141.8L144.5 142.7L146.6 143.5L148.7 144.3L150.8 145.0L152.9 145.7L155.0 146.4L157.1 147.1L159.2 147.7L161.3 148.3L163.4 148.9L165.5 149.5L167.6 150.0L169.7 150.5L171.8 151.0L173.9 151.5L176.0 152.0L178.1 152.5L180.2 152.9L182.3 153.3L184.4 153.8L186.5 154.2L188.6 154.5L190.7 154.9L192.8 155.3L194.9 155.7L197.0 156.0L199.1 156.3L201.2 156.7L203.3 157.0L205.4 157.3L207.5 157.6L209.6 157.9L211.7 158.2L213.8 158.5L215.9 158.7L218.0 159.0L220.1 159.3L222.2 159.5L224.3 159.8L226.4 160.0L228.5 160.2L230.6 160.5L232.7 160.7L234.8 160.9L236.9 161.1L239.0 161.3L241.1 161.5L243.2 161.7L245.3 161.9L247.4 162.1L249.5 162.3L251.6 162.5L253.7 162.7L255.8 162.9L257.9 163.0L260.0 163.2L262.1 163.4L264.2 163.5L266.3 163.7L268.4 163.8L270.5 164.0L272.6 164.2L274.7 164.3L276.8 164.4\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><text x=\"92\" y=\"197\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"134\" y=\"197\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"176\" y=\"197\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"218\" y=\"197\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"260\" y=\"197\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"44\" y=\"164\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"44\" y=\"143\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"44\" y=\"122\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"44\" y=\"101\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"44\" y=\"80\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"44\" y=\"59\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"280.8\" y=\"148.92000000000002\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">X</text><text x=\"280.8\" y=\"168.45\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">Y</text></svg>",
@@ -627,7 +627,7 @@
      "ans": 0
     },
     {
-     "stem": "Charged particles fly straight through an electric field of 6,000 V/m and a magnetic field of 0.03 T that are at right angles to each other. How fast are they?",
+     "stem": "Charged particles pass undeflected through an electric field of 6,000 V/m and a magnetic field of 0.03 T that are at right angles to each other. What is their speed?",
      "opts": [
       "180 m/s",
       "2 × 10³ m/s",
@@ -711,7 +711,7 @@
       "{{−9|x − 6}}",
       "{{x + 3|x − 2}}"
      ],
-     "why": "{{(x − 3)(x + 3)|(x + 3)(x − 2)}}: the factor x + 3 cancels, and {{x − 3|x − 2}} is left. {{x + 3|x − 2}} cancels the wrong factor. {{x − 3|x + 2}} has a wrong sign below. {{−9|x − 6}} strikes out x², but only factors may be cancelled.",
+     "why": "{{(x − 3)(x + 3)|(x + 3)(x − 2)}}: the factor x + 3 cancels, and {{x − 3|x − 2}} is left. {{x + 3|x − 2}} cancels the wrong factor. {{x − 3|x + 2}} has the wrong sign in the denominator. {{−9|x − 6}} strikes out x², but only factors may be canceled.",
      "d": 1,
      "t": 55,
      "topic": "MAT11-05-U01",
@@ -826,7 +826,7 @@
      "ans": 1
     },
     {
-     "stem": "A gardener cuts off the top bud of a young plant. A week later, side branches begin to grow. What has changed inside the plant?",
+     "stem": "A gardener cuts off the terminal bud at the top of a young plant. A week later, side branches begin to grow. What has changed inside the plant?",
      "opts": [
       "The roots take up more carbon dioxide.",
       "More ethylene flows down from the tip.",
@@ -845,7 +845,7 @@
      "ans": 3
     },
     {
-     "stem": "A woman is expecting twins, a boy and a girl. What must have happened?",
+     "stem": "A woman is expecting twins, a boy and a girl. What most probably happened?",
      "opts": [
       "One fertilized egg cell split into two embryos.",
       "Two egg cells were fertilized by one sperm cell.",
@@ -884,14 +884,14 @@
      "ans": 1
     },
     {
-     "stem": "70% of the atoms of an element have the mass 63 u and 30% have the mass 65 u. What is its average atomic mass?",
+     "stem": "70% of the atoms of an element have a mass of 63 u, and 30% have a mass of 65 u. What is its average atomic mass?",
      "opts": [
       "63.6 u",
       "64.0 u",
       "64.4 u",
       "65.0 u"
      ],
-     "why": "0.70 × 63 + 0.30 × 65 = 44.1 + 19.5 = 63.6 u. 64.0 is the simple mean and forgets that the lighter atoms are more common. 64.4 exchanges the two percentages. 65.0 is the mass of the heavier atoms.",
+     "why": "0.70 × 63 + 0.30 × 65 = 44.1 + 19.5 = 63.6 u. 64.0 is the simple mean and forgets that the lighter atoms are more common. 64.4 swaps the two percentages. 65.0 is the mass of the heavier atoms.",
      "d": 1,
      "t": 55,
      "topic": "CHE10-03-U01",
@@ -987,7 +987,7 @@
       "10 m/s",
       "14 m/s"
      ],
-     "why": "From A to B it goes down by 5 − 1.8 = 3.2 m. {{1|2}}v² = {{1|2}} × 6² + 10 × 3.2 = 18 + 32 = 50, so v² = 100 and v = 10 m/s. 8 m/s would be right for a start from rest. 14 m/s adds 6 and 8 and 2 m/s subtracts them, but the energies are added and not the speeds.",
+     "why": "From A to B it goes down by 5 − 1.8 = 3.2 m. {{1|2}}v² = {{1|2}} × 6² + 10 × 3.2 = 18 + 32 = 50, so v² = 100 and v = 10 m/s (energy is conserved, and the mass cancels). 8 m/s would be right for a start from rest. 14 m/s adds 6 and 8 and 2 m/s subtracts them, but the energies are added and not the speeds.",
      "d": 3,
      "t": 85,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 205\" role=\"img\" aria-label=\"A track. The cart passes A, 5 meters above the lowest point. The track goes down to the lowest point and up again to B, 1.8 meters above it.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><path d=\"M45 40C95 45 100 175 150 175C195 175 195 125 235 122H300\" stroke-width=\"3\"/><circle cx=\"52\" cy=\"40\" r=\"4\" fill=\"currentColor\"/><text x=\"52\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><circle cx=\"262\" cy=\"122\" r=\"4\" fill=\"currentColor\"/><g stroke-width=\"1.2\" stroke-dasharray=\"5 5\"><polyline points=\"20,177 310,177\"/></g><path d=\"M26.0 96.5L26.0 44.2\" stroke-width=\"1.3\"/><path d=\"M26.0 40.0L23.6 45.5L28.4 45.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26.0 118.5L26.0 172.8\" stroke-width=\"1.3\"/><path d=\"M26.0 177.0L28.4 171.5L23.6 171.5Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"30\" y=\"113.5\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5 m</text><path d=\"M262.0 138.5L262.0 128.2\" stroke-width=\"1.3\"/><path d=\"M262.0 124.0L259.6 129.5L264.4 129.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M262.0 160.5L262.0 172.8\" stroke-width=\"1.3\"/><path d=\"M262.0 177.0L264.4 171.5L259.6 171.5Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"262\" y=\"155.5\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1.8 m</text></svg>",
@@ -1000,7 +1000,7 @@
      "ans": 2
     },
     {
-     "stem": "Light of 600 nm falls on two slits that are 0.3 mm apart. How far apart are neighboring bright lines on a screen at a distance of 2 m?",
+     "stem": "Light of 600 nm falls on two slits that are 0.3 mm apart. How far apart are adjacent bright fringes on a screen at a distance of 2 m?",
      "opts": [
       "1 mm",
       "2 mm",
@@ -1019,17 +1019,17 @@
      "ans": 2
     },
     {
-     "stem": "The graph shows the greatest kinetic energy of the electrons that light sets free from a metal. How large is the work function of the metal? (h = 4.1 × 10⁻¹⁵ eV·s)",
+     "stem": "The graph shows the maximum kinetic energy of the electrons that light releases from a metal. What is the approximate work function of the metal? (h = 4.1 × 10⁻¹⁵ eV·s)",
      "opts": [
       "2.1 eV",
       "4.1 eV",
       "5.0 eV",
       "8.2 eV"
      ],
-     "why": "The line starts at the threshold frequency, 5 × 10¹⁴ Hz. There a photon has just enough energy to free an electron: 4.1 × 10⁻¹⁵ × 5 × 10¹⁴ = 2.05 eV. 4.1 eV is the energy of a photon at 10 × 10¹⁴ Hz. 5.0 takes the frequency as an energy. 8.2 eV multiplies 4.1 by 2 instead of dividing.",
+     "why": "The line starts at the threshold frequency, 5 × 10¹⁴ Hz. There a photon has just enough energy to free an electron: 4.1 × 10⁻¹⁵ × 5 × 10¹⁴ = 2.05 eV, which rounds to 2.1 eV. 4.1 eV is the energy of a photon at 10 × 10¹⁴ Hz. 5.0 takes the frequency as an energy. 8.2 eV multiplies 4.1 by 2 instead of dividing.",
      "d": 2,
      "t": 70,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 220\" role=\"img\" aria-label=\"Graph of the greatest kinetic energy of the electrons against the frequency of the light. The line starts at zero at 5 times 10 to the 14 hertz and rises evenly.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g stroke-width=\"0.8\" opacity=\"0.28\"><polyline points=\"75,170 75,50\"/><polyline points=\"100,170 100,50\"/><polyline points=\"125,170 125,50\"/><polyline points=\"150,170 150,50\"/><polyline points=\"175,170 175,50\"/><polyline points=\"200,170 200,50\"/><polyline points=\"225,170 225,50\"/><polyline points=\"250,170 250,50\"/><polyline points=\"275,170 275,50\"/><polyline points=\"300,170 300,50\"/><polyline points=\"50,142 300,142\"/><polyline points=\"50,114 300,114\"/><polyline points=\"50,86 300,86\"/><polyline points=\"50,58 300,58\"/></g><path d=\"M50.0 170.0L306.4 170.0\" stroke-width=\"1.6\"/><path d=\"M312.0 170.0L304.7 166.7L304.7 173.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50.0 170.0L50.0 41.6\" stroke-width=\"1.6\"/><path d=\"M50.0 36.0L46.7 43.3L53.3 43.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"312\" y=\"208\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">frequency (10¹⁴ Hz)</text><text x=\"44\" y=\"28\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">greatest kinetic energy (eV)</text><polyline points=\"175,170 300,112.04\" stroke-width=\"2.8\"/><text x=\"50\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">0</text><text x=\"75\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"100\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"125\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"150\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"175\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"200\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"225\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><text x=\"250\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"275\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><text x=\"300\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10</text><text x=\"44\" y=\"147\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"44\" y=\"119\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"44\" y=\"91\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"44\" y=\"63\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4</text></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 220\" role=\"img\" aria-label=\"Graph of the maximum kinetic energy of the electrons against the frequency of the light. The line starts at zero at 5 times 10 to the 14 hertz and rises evenly.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g stroke-width=\"0.8\" opacity=\"0.28\"><polyline points=\"75,170 75,50\"/><polyline points=\"100,170 100,50\"/><polyline points=\"125,170 125,50\"/><polyline points=\"150,170 150,50\"/><polyline points=\"175,170 175,50\"/><polyline points=\"200,170 200,50\"/><polyline points=\"225,170 225,50\"/><polyline points=\"250,170 250,50\"/><polyline points=\"275,170 275,50\"/><polyline points=\"300,170 300,50\"/><polyline points=\"50,142 300,142\"/><polyline points=\"50,114 300,114\"/><polyline points=\"50,86 300,86\"/><polyline points=\"50,58 300,58\"/></g><path d=\"M50.0 170.0L306.4 170.0\" stroke-width=\"1.6\"/><path d=\"M312.0 170.0L304.7 166.7L304.7 173.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50.0 170.0L50.0 41.6\" stroke-width=\"1.6\"/><path d=\"M50.0 36.0L46.7 43.3L53.3 43.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"312\" y=\"208\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">frequency (10¹⁴ Hz)</text><text x=\"44\" y=\"28\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">maximum kinetic energy (eV)</text><polyline points=\"175,170 300,112.04\" stroke-width=\"2.8\"/><text x=\"50\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">0</text><text x=\"75\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"100\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"125\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"150\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"175\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"200\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"225\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><text x=\"250\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"275\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><text x=\"300\" y=\"187\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10</text><text x=\"44\" y=\"147\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"44\" y=\"119\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"44\" y=\"91\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"44\" y=\"63\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4</text></svg>",
      "topic": "PHY12-15-U01",
      "type": "Physics",
      "area": "Physics",
@@ -1039,7 +1039,7 @@
      "ans": 0
     },
     {
-     "stem": "The three lamps in the circuit are equal, and the battery gives 12 V. What is the voltage across lamp B?",
+     "stem": "The three lamps in the circuit are identical, and the battery supplies 12 V. What is the voltage across lamp B?",
      "opts": [
       "3 V",
       "4 V",
@@ -1049,7 +1049,7 @@
      "why": "B and C in parallel have the resistance {{R|2}}, and A has R. So A gets twice the voltage of the pair: 8 V and 4 V. 8 V is the voltage across A. 6 V shares the voltage equally between A and the pair. 3 V would make the voltages 9 V and 3 V, as if the pair had only a third of the resistance of A.",
      "d": 2,
      "t": 70,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 320 205\" role=\"img\" aria-label=\"A circuit with a battery and three equal lamps. Lamp A is in series with lamps B and C, which are in parallel.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polyline points=\"40,45 40,175 285,175 285,45\"/><polyline points=\"40,45 175,45\"/><polyline points=\"175,45 175,20 285,20 285,80 175,80 175,45\"/><circle cx=\"175\" cy=\"45\" r=\"3\" fill=\"currentColor\"/><circle cx=\"285\" cy=\"80\" r=\"3\" fill=\"currentColor\"/><rect x=\"28\" y=\"105\" width=\"24\" height=\"10\" class=\"hole\" stroke=\"none\"/><polyline points=\"26,105 54,105\"/><polyline points=\"33,115 47,115\" stroke-width=\"4\"/><circle cx=\"107\" cy=\"45\" r=\"13\" class=\"hole\"/><g stroke-width=\"1.4\"><polyline points=\"98,36 116,54\"/><polyline points=\"98,54 116,36\"/></g><text x=\"107\" y=\"75\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><circle cx=\"230\" cy=\"20\" r=\"13\" class=\"hole\"/><g stroke-width=\"1.4\"><polyline points=\"221,11 239,29\"/><polyline points=\"221,29 239,11\"/></g><text x=\"230\" y=\"51\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><circle cx=\"230\" cy=\"80\" r=\"13\" class=\"hole\"/><g stroke-width=\"1.4\"><polyline points=\"221,71 239,89\"/><polyline points=\"221,89 239,71\"/></g><text x=\"230\" y=\"111\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 320 205\" role=\"img\" aria-label=\"A circuit with a battery and three identical lamps. Lamp A is in series with lamps B and C, which are in parallel.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polyline points=\"40,45 40,175 285,175 285,45\"/><polyline points=\"40,45 175,45\"/><polyline points=\"175,45 175,20 285,20 285,80 175,80 175,45\"/><circle cx=\"175\" cy=\"45\" r=\"3\" fill=\"currentColor\"/><circle cx=\"285\" cy=\"80\" r=\"3\" fill=\"currentColor\"/><rect x=\"28\" y=\"105\" width=\"24\" height=\"10\" class=\"hole\" stroke=\"none\"/><polyline points=\"26,105 54,105\"/><polyline points=\"33,115 47,115\" stroke-width=\"4\"/><circle cx=\"107\" cy=\"45\" r=\"13\" class=\"hole\"/><g stroke-width=\"1.4\"><polyline points=\"98,36 116,54\"/><polyline points=\"98,54 116,36\"/></g><text x=\"107\" y=\"75\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><circle cx=\"230\" cy=\"20\" r=\"13\" class=\"hole\"/><g stroke-width=\"1.4\"><polyline points=\"221,11 239,29\"/><polyline points=\"221,29 239,11\"/></g><text x=\"230\" y=\"51\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><circle cx=\"230\" cy=\"80\" r=\"13\" class=\"hole\"/><g stroke-width=\"1.4\"><polyline points=\"221,71 239,89\"/><polyline points=\"221,89 239,71\"/></g><text x=\"230\" y=\"111\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text></svg>",
      "topic": "PHY12-11-U01",
      "type": "Physics",
      "area": "Physics",
@@ -1078,17 +1078,17 @@
      "ans": 0
     },
     {
-     "stem": "In the figure, the angle at C is a right angle. How long is the height CD?",
+     "stem": "In the figure, the angle at C is a right angle. How long is the altitude CD?",
      "opts": [
       "5",
       "6",
       "6.5",
       "13"
      ],
-     "why": "The height divides the triangle into two similar ones, so {{4|CD}} = {{CD|9}} and CD² = 36. CD = 6. 6.5 is the mean of 4 and 9, 13 is their sum, and 5 is their difference.",
+     "why": "The altitude divides the triangle into two similar triangles, so {{4|CD}} = {{CD|9}} and CD² = 36. CD = 6. 6.5 is the mean of 4 and 9, 13 is their sum, and 5 is their difference.",
      "d": 1,
      "t": 55,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 165\" role=\"img\" aria-label=\"A triangle ABC with a right angle at C. The height from C meets AB at D. AD is 4 and DB is 9.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"20,130 280,130 100,10\"/><polyline points=\"100,10 100,130\"/><polyline points=\"111,130 111,119 100,119\" stroke-width=\"1.5\"/><text x=\"10\" y=\"145\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"290\" y=\"145\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"100\" y=\"147\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"88\" y=\"14\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"60\" y=\"147\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"190\" y=\"147\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><polyline points=\"92.9,20.6 103.5,27.7 110.6,17.1\" stroke-width=\"1.4\"/></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 165\" role=\"img\" aria-label=\"A triangle ABC with a right angle at C. The altitude from C meets AB at D. AD is 4 and DB is 9.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"20,130 280,130 100,10\"/><polyline points=\"100,10 100,130\"/><polyline points=\"111,130 111,119 100,119\" stroke-width=\"1.5\"/><text x=\"10\" y=\"145\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"290\" y=\"145\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"100\" y=\"147\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"88\" y=\"14\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"60\" y=\"147\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"190\" y=\"147\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><polyline points=\"92.9,20.6 103.5,27.7 110.6,17.1\" stroke-width=\"1.4\"/></svg>",
      "topic": "MAT10-06-U01",
      "type": "Mathematics",
      "area": "Mathematics",
@@ -1124,7 +1124,7 @@
       "x = −3 and y = 0",
       "x = −3 and y = 2"
      ],
-     "why": "The bottom is zero for x = −3. For very large x the value comes close to {{2x|x}} = 2, so y = 2. x = 3 has the wrong sign. y = 0 would be right if the top had a lower degree than the bottom. At x = {{1|2}} the graph cuts the x-axis.",
+     "why": "The denominator is zero for x = −3. For very large x the value comes close to {{2x|x}} = 2, so y = 2. x = 3 has the wrong sign. y = 0 would be right if the numerator had a lower degree than the denominator. At x = {{1|2}} the graph cuts the x-axis.",
      "d": 1,
      "t": 50,
      "topic": "MAT11-05-U02",
@@ -1186,7 +1186,7 @@
       "draining pools of still water near houses",
       "cooking meat until it is no longer red",
       "boiling the drinking water for ten minutes",
-      "washing the hands before every meal"
+      "washing your hands before every meal"
      ],
      "why": "The malaria parasite, Plasmodium, is carried from person to person by mosquitoes, and these lay their eggs in still water. Boiled water, clean hands and well-cooked meat protect against parasites that enter through the mouth, but Plasmodium enters through the bite.",
      "d": 2,
@@ -1219,7 +1219,7 @@
      "ans": 2
     },
     {
-     "stem": "The ovary of a flower holds 6 ovules, and all of them become seeds with an endosperm. How many sperm cells have taken part?",
+     "stem": "The ovary of a flower holds 6 ovules, and all of them become seeds with an endosperm. How many sperm cells took part in the fertilization?",
      "opts": [
       "3",
       "6",
@@ -1353,7 +1353,7 @@
      "ans": 2
     },
     {
-     "stem": "Two blocks lie on a smooth floor without friction. A force of 20 N pushes the 2 kg block, which pushes the 3 kg block in front of it. How large is the force between the blocks?",
+     "stem": "Two blocks rest on a frictionless floor. A force of 20 N pushes the 2 kg block, which pushes the 3 kg block in front of it. What is the force between the blocks?",
      "opts": [
       "8 N",
       "10 N",
@@ -1476,7 +1476,7 @@
       "{{1 + 3i|2}}",
       "{{3 − i|2}}"
      ],
-     "why": "Multiply the top and the bottom by 1 + i: (2 + i)(1 + i) = 2 + 2i + i + i² = 1 + 3i, and (1 − i)(1 + i) = 2. {{3 + 3i|2}} takes i² as +1. {{3 − i|2}} multiplies the top by 1 − i. 1 + 3i forgets the bottom.",
+     "why": "Multiply the numerator and the denominator by 1 + i: (2 + i)(1 + i) = 2 + 2i + i + i² = 1 + 3i, and (1 − i)(1 + i) = 2. {{3 + 3i|2}} takes i² as +1. {{3 − i|2}} multiplies the numerator by 1 − i. 1 + 3i forgets the denominator.",
      "d": 2,
      "t": 70,
      "topic": "MAT11-03-U01",
@@ -1647,7 +1647,7 @@
      "ans": 0
     },
     {
-     "stem": "In the kidney, glucose passes from the blood into the first fluid. But the urine of a healthy person contains no glucose. Why?",
+     "stem": "In the kidney, glucose passes from the blood into the fluid that is filtered out (the filtrate). But the urine of a healthy person contains no glucose. Why?",
      "opts": [
       "It is burned by the bacteria in the urine.",
       "It is stored as fat in the wall of the bladder.",
@@ -1666,7 +1666,7 @@
      "ans": 3
     },
     {
-     "stem": "The metals Mg, Zn, Cu and Ag are given in order of falling activity. Which pair reacts?",
+     "stem": "The metals Mg, Zn, Cu and Ag are given in order of decreasing activity. Which pair reacts?",
      "opts": [
       "Cu in a solution of ZnSO₄",
       "Ag in a solution of CuCl₂",
@@ -1685,7 +1685,7 @@
      "ans": 3
     },
     {
-     "stem": "4.92 g of MgSO₄·xH₂O are heated until all the water is gone, and 2.40 g of MgSO₄ are left. What is x? (MgSO₄ = 120 g/mol, H₂O = 18 g/mol)",
+     "stem": "4.92 g of MgSO₄·xH₂O is heated until all the water is gone, and 2.40 g of MgSO₄ is left. What is x? (MgSO₄ = 120 g/mol, H₂O = 18 g/mol)",
      "opts": [
       "1",
       "2",
@@ -1730,7 +1730,7 @@
       "1.56 V",
       "2.36 V"
      ],
-     "why": "E° = E°(cathode) − E°(anode) = 0.80 − (−0.76) = 1.56 V. 0.04 V adds the values with their signs. 2.36 V and 0.84 V double the value of silver, because two Ag⁺ ions react for each zinc atom. But a voltage is not multiplied by the numbers in the equation.",
+     "why": "E° = E°(cathode) − E°(anode) = 0.80 − (−0.76) = 1.56 V. 0.04 V adds the values with their signs. 2.36 V doubles the value of silver, because two Ag⁺ ions react for each zinc atom: 1.60 + 0.76. 0.84 V also doubles it and then adds the zinc value with its sign: 1.60 − 0.76. But a voltage is not multiplied by the numbers in the equation.",
      "d": 2,
      "t": 65,
      "fig": "<svg class=\"qfig\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"A galvanic cell. A zinc electrode stands in a solution of zinc ions and a silver electrode in a solution of silver ions. A salt bridge joins the solutions, and a voltmeter joins the electrodes.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><rect x=\"30\" y=\"110\" width=\"100\" height=\"80\" /><rect x=\"190\" y=\"110\" width=\"100\" height=\"80\" /><g stroke-width=\"1.2\"><polyline points=\"30,130 130,130\"/><polyline points=\"190,130 290,130\"/></g><rect x=\"68\" y=\"80\" width=\"18\" height=\"90\" class=\"shade\"/><rect x=\"234\" y=\"80\" width=\"18\" height=\"90\" class=\"shade\"/><path d=\"M112 165V92Q112 84 120 84H200Q208 84 208 92V165\" stroke-width=\"9\" opacity=\".25\"/><polyline points=\"77,80 77,35 145,35\"/><polyline points=\"175,35 243,35 243,80\"/><circle cx=\"160\" cy=\"35\" r=\"15\" class=\"hole\"/><text x=\"160\" y=\"40\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">V</text><text x=\"58\" y=\"100\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">Zn</text><text x=\"262\" y=\"100\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">Ag</text><g font-size=\"13\"><text x=\"160\" y=\"76\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">salt bridge</text><text x=\"80\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Zn²⁺ solution</text><text x=\"240\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Ag⁺ solution</text></g></svg>",
@@ -1743,7 +1743,7 @@
      "ans": 2
     },
     {
-     "stem": "A box of 4 kg rests on a slope of 30° and does not slide. How large is the friction force on it? (g = 10 m/s², sin 30° = 0.5, cos 30° = 0.87)",
+     "stem": "A box of 4 kg rests on a slope of 30° and does not slide. What is the friction force on it? (g = 10 m/s², sin 30° = 0.5, cos 30° = 0.87)",
      "opts": [
       "0 N",
       "20 N",
@@ -1803,7 +1803,7 @@
      "ans": 3
     },
     {
-     "stem": "In a transistor the collector current is 100 times the base current. The base current is 0.05 mA. How large is the emitter current?",
+     "stem": "In a transistor the collector current is 100 times the base current. The base current is 0.05 mA. What is the emitter current?",
      "opts": [
       "4.95 mA",
       "5 mA",
@@ -1898,14 +1898,14 @@
      "ans": 0
     },
     {
-     "stem": "(2x + 1)⁴ is multiplied out. What is the sum of all the coefficients, together with the constant term?",
+     "stem": "What is the sum of all the coefficients in the expansion of (2x + 1)⁴, including the constant term?",
      "opts": [
       "1",
       "16",
       "81",
       "256"
      ],
-     "why": "For x = 1 every power of x is 1, so the value of the expression is the sum of the coefficients: (2 + 1)⁴ = 81. Test: 16 + 32 + 24 + 8 + 1 = 81. 16 is only the first coefficient, and 1 is only the constant term. 256 is 4⁴.",
+     "why": "For x = 1 every power of x is 1, so the value of the expression is the sum of the coefficients: (2 + 1)⁴ = 81. Test: 16 + 32 + 24 + 8 + 1 = 81. 16 is only the first coefficient, and 1 is only the constant term. 256 is 4⁴, but the value in the parentheses is 2 + 1 = 3, not 4.",
      "d": 2,
      "t": 60,
      "topic": "MAT11-06-U02",
@@ -1943,7 +1943,7 @@
       "(2, 2√3)",
       "(−2, 2√3)"
      ],
-     "why": "x = 4 cos 120° = −2 and y = 4 sin 120° = 2√3. (2, 2√3) belongs to 60°. (−2√3, 2) exchanges sine and cosine and belongs to 150°. (−2, −2√3) belongs to 240°.",
+     "why": "x = 4 cos 120° = −2 and y = 4 sin 120° = 2√3. (2, 2√3) belongs to 60°. (−2√3, 2) belongs to 150°. (−2, −2√3) belongs to 240°.",
      "d": 1,
      "t": 50,
      "topic": "MAT12-06-U01",
@@ -2096,14 +2096,14 @@
      "ans": 0
     },
     {
-     "stem": "20 mL of 0.10 M Ba(OH)₂ exactly neutralize 25 mL of hydrochloric acid. What is the concentration of the acid?",
+     "stem": "20 mL of 0.10 M Ba(OH)₂ exactly neutralizes 25 mL of hydrochloric acid. What is the concentration of the acid?",
      "opts": [
       "0.04 M",
       "0.08 M",
       "0.16 M",
       "0.25 M"
      ],
-     "why": "20 mL × 0.10 M = 2 mmol of Ba(OH)₂, which give 4 mmol of OH⁻. So the 25 mL hold 4 mmol of HCl: 4 ÷ 25 = 0.16 M. 0.08 M forgets that each Ba(OH)₂ gives two OH⁻. 0.04 M halves the amount instead of doubling it. 0.25 M exchanges the two volumes and doubles.",
+     "why": "20 mL × 0.10 M = 2 mmol of Ba(OH)₂, which give 4 mmol of OH⁻. So the 25 mL hold 4 mmol of HCl: 4 ÷ 25 = 0.16 M. 0.08 M forgets that each Ba(OH)₂ gives two OH⁻. 0.04 M halves the amount instead of doubling it. 0.25 M swaps the two volumes.",
      "d": 3,
      "t": 85,
      "topic": "CHE12-02-U01",
@@ -2173,7 +2173,7 @@
      "ans": 2
     },
     {
-     "stem": "An electric heater of 2,000 W runs for 3 hours. One kilowatt-hour costs 0.18 riyal. What does this cost?",
+     "stem": "A 2,000 W electric heater runs for 3 hours. One kilowatt-hour costs 0.18 riyal. How much does it cost to run the heater?",
      "opts": [
       "0.12 riyal",
       "0.36 riyal",
@@ -2222,7 +2222,7 @@
      "why": "AB = AD, the angles BAC and DAC are equal, and the side AC belongs to both triangles. The angle lies between the two sides: SAS. For SSS we would also need BC = DC. For ASA and AAS we would need a second pair of equal angles.",
      "d": 1,
      "t": 50,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 280 200\" role=\"img\" aria-label=\"A four-sided figure ABCD with the line AC. AB and AD are marked as equal, and AC divides the angle at A into two equal parts.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"30,100 190,25 250,100 190,175\"/><polyline points=\"30,100 250,100\"/><text x=\"18\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"192\" y=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"262\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"192\" y=\"193\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">D</text><path d=\"M70.0 100.0 A40 40 0 0 0 66.3 83.1\" stroke-width=\"1.5\"/><path d=\"M71.7 119.4 A46 46 0 0 0 76.0 100.0\" stroke-width=\"1.5\"/><polyline points=\"107,56 113,70\"/><polyline points=\"107,144 113,130\"/></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 280 200\" role=\"img\" aria-label=\"A four-sided figure ABCD with the line AC. AB and AD are marked as equal, and AC divides the angle at A into two equal parts.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polygon points=\"30,100 190,25 250,100 190,175\"/><polyline points=\"30,100 250,100\"/><text x=\"18\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"192\" y=\"17\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"262\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"192\" y=\"193\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">D</text><path d=\"M70.0 100.0 A40 40 0 0 0 66.3 83.1\" stroke-width=\"1.5\"/><path d=\"M66.3 116.9 A40 40 0 0 0 70.0 100.0\" stroke-width=\"1.5\"/><polyline points=\"107,56 113,70\"/><polyline points=\"107,144 113,130\"/></svg>",
      "topic": "MAT10-03-U02",
      "type": "Mathematics",
      "area": "Mathematics",
@@ -2315,7 +2315,7 @@
       "{{2|3}}",
       "{{3|4}}"
      ],
-     "why": "Only the 18 + 9 = 27 students on the bus count: {{18|27}} = {{2|3}}. {{3|4}} = {{18|24}} is the probability that a girl comes by bus. {{3|5}} = {{24|40}} is the part of girls in the class. {{9|20}} = {{18|40}} is the part of the class that are girls on the bus.",
+     "why": "Only the 18 + 9 = 27 students on the bus count: {{18|27}} = {{2|3}}. {{3|4}} = {{18|24}} is the probability that a girl comes by bus. {{3|5}} = {{24|40}} is the fraction of the class that is girls. {{9|20}} = {{18|40}} is the fraction of the class that is girls who come by bus.",
      "d": 2,
      "t": 70,
      "topic": "MAT12-07-U01",
@@ -2327,14 +2327,14 @@
      "ans": 2
     },
     {
-     "stem": "A body moves so that s(t) = t³ − 6t² + 9t (in meters, t in seconds). What is its acceleration, in m/s², when it comes to rest for the second time?",
+     "stem": "A body moves so that s(t) = t³ − 9t² + 24t (in meters, t in seconds). What is its acceleration, in m/s², when it comes to rest for the second time?",
      "opts": [
       "−6",
       "0",
       "6",
-      "18"
+      "24"
      ],
-     "why": "v = 3t² − 12t + 9 = 3(t − 1)(t − 3), so the body is at rest at t = 1 and t = 3. a = 6t − 12, and for t = 3 this is 6. −6 belongs to t = 1. 0 is the velocity at that moment. 18 forgets the −12.",
+     "why": "v = 3t² − 18t + 24 = 3(t − 2)(t − 4), so the body is at rest at t = 2 and t = 4. a = 6t − 18, and for t = 4 this is 6. −6 belongs to t = 2. 0 is the velocity at that moment. 24 forgets the −18.",
      "d": 3,
      "t": 85,
      "topic": "MAT12-08-U02",
@@ -2353,14 +2353,14 @@
    "level": "Medium",
    "qs": [
     {
-     "stem": "Three worms are found. X is flat and has one body opening. Y is round, without segments, and has two openings. Z has segments and a closed blood system. Which one belongs to the same phylum as the leech?",
+     "stem": "Three worms are found. X is flat and has one body opening. Y is round, without segments, and has two openings. Z has segments and a closed circulatory system. Which one belongs to the same phylum as the leech?",
      "opts": [
       "Y",
       "X",
       "none of them",
       "Z"
      ],
-     "why": "Leeches are annelids, like earthworms: they have segments and a closed blood system. X is a flatworm, such as a planarian. Y is a roundworm.",
+     "why": "Leeches are annelids, like earthworms. Annelids have segments, and most have a closed circulatory system. X is a flatworm, such as a planarian. Y is a roundworm.",
      "d": 2,
      "t": 60,
      "topic": "BIO10-07-U01",
@@ -2410,14 +2410,14 @@
      "ans": 0
     },
     {
-     "stem": "Red-green color blindness is recessive and lies on the X chromosome. A color-blind man and a woman without the allele have children. What is to be expected?",
+     "stem": "Red-green color blindness is recessive and lies on the X chromosome. A color-blind man and a woman who does not carry the allele have children. Which result is expected?",
      "opts": [
       "No child is color-blind, but all daughters carry the allele.",
       "Half of the sons are color-blind, and half of the daughters.",
       "All sons are color-blind, and no daughter carries the allele.",
       "All daughters are color-blind, but none of the sons is."
      ],
-     "why": "A father gives his X chromosome to all his daughters and his Y chromosome to all his sons. So each daughter has one allele from him, but also a normal one from her mother, and she sees colors. The sons get a normal X from their mother. Half of the sons would be affected if the mother were a carrier.",
+     "why": "A father gives his X chromosome to all his daughters and his Y chromosome to all his sons. So each daughter has one allele from him, but also a normal one from her mother, and she sees colors. The sons get a normal X from their mother. Half of the sons and half of the daughters would be color-blind only if the mother were a carrier.",
      "d": 2,
      "t": 75,
      "topic": "BIO11-18-U01",
@@ -2448,7 +2448,7 @@
      "ans": 2
     },
     {
-     "stem": "Light X has twice the wavelength of light Y. How large is the energy of a photon of X, compared with a photon of Y?",
+     "stem": "Light X has twice the wavelength of light Y. How does the energy of a photon of X compare with that of a photon of Y?",
      "opts": [
       "half as large",
       "twice as large",
@@ -2505,7 +2505,7 @@
      "ans": 3
     },
     {
-     "stem": "0.5 mol of NaCl are dissolved in 1 kg of water. At what temperature does the solution boil at 1 atm? (K_{b} of water = 0.51 °C/m)",
+     "stem": "0.5 mol of NaCl is dissolved in 1 kg of water. At what temperature does the solution boil at 1 atm? (K_{b} of water = 0.51 °C·kg/mol; NaCl breaks up completely into ions.)",
      "opts": [
       "99.49 °C",
       "100.26 °C",
@@ -2524,7 +2524,7 @@
      "ans": 2
     },
     {
-     "stem": "A planet has 4 times the mass of the Earth and twice its radius. How large is the acceleration of gravity on its surface? (On Earth: g = 10 m/s²)",
+     "stem": "A planet has 4 times the mass of the Earth and twice its radius. What is the acceleration due to gravity on its surface? (On Earth: g = 10 m/s²)",
      "opts": [
       "2.5 m/s²",
       "5 m/s²",
@@ -2562,7 +2562,7 @@
      "ans": 1
     },
     {
-     "stem": "How large is the current that the battery delivers in the circuit?",
+     "stem": "What current does the battery deliver in the circuit?",
      "opts": [
       "0.8 A",
       "1.5 A",
@@ -2582,7 +2582,7 @@
      "ans": 1
     },
     {
-     "stem": "A car at 20 m/s needs 40 m to stop. How far does the same car travel until it stops from 40 m/s, with the same deceleration?",
+     "stem": "A car at 20 m/s needs 40 m to stop. How far does the same car travel before it stops if it starts braking at 40 m/s with the same deceleration?",
      "opts": [
       "40 m",
       "80 m",
@@ -2627,7 +2627,7 @@
       "the medians",
       "the altitudes"
      ],
-     "why": "Every point on an angle bisector has the same distance from the two sides of the angle, so the point where all three meet has the same distance from the three roads. The perpendicular bisectors lead to the point with the same distance from the three corners. The medians meet at the center of mass. The altitudes meet at a point that has no equal distances in general.",
+     "why": "Every point on an angle bisector has the same distance from the two sides of the angle, so the point where all three meet has the same distance from the three roads. The perpendicular bisectors lead to the point with the same distance from the three corners. The medians meet at the centroid and the altitudes at the orthocenter. In general, neither point is the same distance from all three sides.",
      "d": 2,
      "t": 55,
      "topic": "MAT10-04-U01",
@@ -2716,7 +2716,7 @@
      "ans": 3
     },
     {
-     "stem": "Test scores are normally distributed with the mean 70 and the standard deviation 5. About what percent of the scores lie between 65 and 80? (Use the 68–95–99.7 rule.)",
+     "stem": "Test scores are normally distributed with a mean of 70 and a standard deviation of 5. About what percent of the scores lie between 65 and 80? (Use the 68–95–99.7 rule.)",
      "opts": [
       "68%",
       "81.5%",
@@ -2780,7 +2780,7 @@
      "ans": 2
     },
     {
-     "stem": "A nerve cell gives off a transmitter into the gap to the next nerve cell. A drug stops the enzyme that breaks this transmitter down. What is the result?",
+     "stem": "A nerve cell releases a neurotransmitter into the gap (synapse) between it and the next nerve cell. A drug stops the enzyme that breaks this neurotransmitter down. What is the result?",
      "opts": [
       "The first cell makes no more transmitter.",
       "The signal crosses the gap without a transmitter.",
@@ -2820,15 +2820,15 @@
     {
      "stem": "The graph shows the first ionization energy of five elements with consecutive atomic numbers. Which one is an alkali metal?",
      "opts": [
-      "Q",
       "R",
-      "S",
-      "T"
+      "T",
+      "X",
+      "Z"
      ],
-     "why": "An alkali metal has one outer electron, which is easy to remove, so its ionization energy is very low. It follows directly after a noble gas, which has the highest value. So R is the noble gas and S the alkali metal. T already has a second outer electron. Q stands just before the noble gas, so it is a halogen.",
+     "why": "An alkali metal has one outer electron, which is easy to remove, so its ionization energy is very low. It follows directly after a noble gas, which has the highest value. So T is the noble gas and X the alkali metal. Z already has a second outer electron. R stands just before the noble gas, so it is a halogen.",
      "d": 2,
      "t": 65,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 235\" role=\"img\" aria-label=\"Graph of the first ionization energy of five elements in a row. P about 1,300, Q about 1,700, R about 2,100, S about 500 and T about 740 kilojoules per mole.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><path d=\"M60.0 180.0L304.4 180.0\" stroke-width=\"1.6\"/><path d=\"M310.0 180.0L302.7 176.7L302.7 183.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M60.0 180.0L60.0 35.6\" stroke-width=\"1.6\"/><path d=\"M60.0 30.0L56.7 37.3L63.3 37.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"310\" y=\"220\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">elements in order of atomic number</text><text x=\"54\" y=\"22\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">ionization energy (kJ/mol)</text><text x=\"54\" y=\"152.5\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">500</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,147.5 300,147.5\"/></g><text x=\"54\" y=\"120.0\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1,000</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,115.0 300,115.0\"/></g><text x=\"54\" y=\"87.5\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1,500</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,82.5 300,82.5\"/></g><text x=\"54\" y=\"55.0\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2,000</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,50.0 300,50.0\"/></g><polyline points=\"85,94.6 133,70.7 181,44.7 229,147.8 277,132.0\" stroke-width=\"1.6\"/><circle cx=\"85\" cy=\"94.6\" r=\"4\" fill=\"currentColor\"/><text x=\"85\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">P</text><circle cx=\"133\" cy=\"70.7\" r=\"4\" fill=\"currentColor\"/><text x=\"133\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Q</text><circle cx=\"181\" cy=\"44.7\" r=\"4\" fill=\"currentColor\"/><text x=\"181\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">R</text><circle cx=\"229\" cy=\"147.8\" r=\"4\" fill=\"currentColor\"/><text x=\"229\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">S</text><circle cx=\"277\" cy=\"132.0\" r=\"4\" fill=\"currentColor\"/><text x=\"277\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">T</text></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 235\" role=\"img\" aria-label=\"Graph of the first ionization energy of five elements in a row. Q about 1,300, R about 1,700, T about 2,100, X about 500 and Z about 740 kilojoules per mole.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><path d=\"M60.0 180.0L304.4 180.0\" stroke-width=\"1.6\"/><path d=\"M310.0 180.0L302.7 176.7L302.7 183.3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M60.0 180.0L60.0 35.6\" stroke-width=\"1.6\"/><path d=\"M60.0 30.0L56.7 37.3L63.3 37.3Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"310\" y=\"220\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">elements in order of atomic number</text><text x=\"54\" y=\"22\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">ionization energy (kJ/mol)</text><text x=\"54\" y=\"152.5\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">500</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,147.5 300,147.5\"/></g><text x=\"54\" y=\"120.0\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1,000</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,115.0 300,115.0\"/></g><text x=\"54\" y=\"87.5\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">1,500</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,82.5 300,82.5\"/></g><text x=\"54\" y=\"55.0\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2,000</text><g stroke-width=\"0.8\" opacity=\"0.3\"><polyline points=\"60,50.0 300,50.0\"/></g><polyline points=\"85,94.6 133,70.7 181,44.7 229,147.8 277,132.0\" stroke-width=\"1.6\"/><circle cx=\"85\" cy=\"94.6\" r=\"4\" fill=\"currentColor\"/><text x=\"85\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Q</text><circle cx=\"133\" cy=\"70.7\" r=\"4\" fill=\"currentColor\"/><text x=\"133\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">R</text><circle cx=\"181\" cy=\"44.7\" r=\"4\" fill=\"currentColor\"/><text x=\"181\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">T</text><circle cx=\"229\" cy=\"147.8\" r=\"4\" fill=\"currentColor\"/><text x=\"229\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">X</text><circle cx=\"277\" cy=\"132.0\" r=\"4\" fill=\"currentColor\"/><text x=\"277\" y=\"198\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Z</text></svg>",
      "topic": "CHE11-02-U01",
      "type": "Chemistry",
      "area": "Chemistry",
@@ -2915,17 +2915,17 @@
      "ans": 0
     },
     {
-     "stem": "A boy of 30 kg and a bag of 10 kg are on the left side of a seesaw. How far from the center must a girl of 35 kg sit on the right side to balance it?",
+     "stem": "In the figure, a 30 kg boy and a 10 kg bag are on the left side of a seesaw. How far from the center must a 35 kg girl sit on the right side to balance it?",
      "opts": [
       "1.1 m",
       "1.7 m",
       "2.0 m",
       "2.3 m"
      ],
-     "why": "The torques on both sides must be equal: 30 × 2 + 10 × 1 = 70 = 35 × d, so d = 2.0 m. 1.7 m forgets the bag. 2.3 m puts the bag at 2 m, next to the boy. 1.1 m only compares the masses: {{40|35}}.",
+     "why": "The torques on both sides must be equal, and g cancels: 30 × 2 + 10 × 1 = 70 = 35 × d, so d = 2.0 m. 1.7 m forgets the bag. 2.3 m puts the bag at 2 m, next to the boy. 1.1 m only compares the masses: {{40|35}}.",
      "d": 2,
      "t": 70,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 175\" role=\"img\" aria-label=\"A seesaw. On the left a boy of 30 kilograms sits 2 meters from the center, and a bag of 10 kilograms lies 1 meter from the center. A girl of 35 kilograms sits on the right at an unknown distance. Not to scale.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polyline points=\"25,90 315,90\" stroke-width=\"5\"/><polygon points=\"160,93 142,135 178,135\" class=\"shade\"/><polyline points=\"25,137 315,137\" stroke-width=\"1.3\"/><circle cx=\"40\" cy=\"74\" r=\"13\" fill=\"currentColor\"/><rect x=\"88\" y=\"68\" width=\"24\" height=\"19\" fill=\"currentColor\"/><circle cx=\"298\" cy=\"74\" r=\"13\" fill=\"currentColor\"/><text x=\"40\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">30 kg</text><text x=\"100\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10 kg</text><text x=\"298\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">35 kg</text><path d=\"M81.8 158.0L44.2 158.0\" stroke-width=\"1.3\"/><path d=\"M40.0 158.0L45.5 160.4L45.5 155.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M118.2 158.0L155.8 158.0\" stroke-width=\"1.3\"/><path d=\"M160.0 158.0L154.5 155.6L154.5 160.4Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"100.0\" y=\"163\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2 m</text><path d=\"M219.6 158.0L164.2 158.0\" stroke-width=\"1.3\"/><path d=\"M160.0 158.0L165.5 160.4L165.5 155.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M238.4 158.0L293.8 158.0\" stroke-width=\"1.3\"/><path d=\"M298.0 158.0L292.5 155.6L292.5 160.4Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"229.0\" y=\"163\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><g stroke-width=\"1\" stroke-dasharray=\"3 4\"><polyline points=\"100,90 100,116\"/><polyline points=\"40,95 40,164\"/><polyline points=\"298,95 298,164\"/><polyline points=\"160,137 160,164\"/></g><path d=\"M110.8 112.0L104.2 112.0\" stroke-width=\"1.3\"/><path d=\"M100.0 112.0L105.5 114.4L105.5 109.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M147.2 112.0L153.8 112.0\" stroke-width=\"1.3\"/><path d=\"M158.0 112.0L152.5 109.6L152.5 114.4Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"129.0\" y=\"117\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1 m</text><text x=\"311\" y=\"20\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" font-size=\"12\">not to scale</text></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 330 175\" role=\"img\" aria-label=\"A seesaw. On the left a boy of 30 kilograms sits 2 meters from the center, and a bag of 10 kilograms lies 1 meter from the center. A girl of 35 kilograms sits on the right at an unknown distance. Not to scale.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><polyline points=\"25,90 315,90\" stroke-width=\"5\"/><polygon points=\"160,93 142,135 178,135\" class=\"shade\"/><polyline points=\"25,137 315,137\" stroke-width=\"1.3\"/><circle cx=\"40\" cy=\"74\" r=\"13\" fill=\"currentColor\"/><rect x=\"88\" y=\"68\" width=\"24\" height=\"19\" fill=\"currentColor\"/><circle cx=\"298\" cy=\"74\" r=\"13\" fill=\"currentColor\"/><text x=\"40\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">30 kg</text><text x=\"100\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10 kg</text><text x=\"298\" y=\"50\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">35 kg</text><path d=\"M81.8 158.0L44.2 158.0\" stroke-width=\"1.3\"/><path d=\"M40.0 158.0L45.5 160.4L45.5 155.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M118.2 158.0L155.8 158.0\" stroke-width=\"1.3\"/><path d=\"M160.0 158.0L154.5 155.6L154.5 160.4Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"100.0\" y=\"163\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2 m</text><path d=\"M219.6 158.0L164.2 158.0\" stroke-width=\"1.3\"/><path d=\"M160.0 158.0L165.5 160.4L165.5 155.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M238.4 158.0L293.8 158.0\" stroke-width=\"1.3\"/><path d=\"M298.0 158.0L292.5 155.6L292.5 160.4Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"229.0\" y=\"163\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><g stroke-width=\"1\" stroke-dasharray=\"3 4\"><polyline points=\"100,90 100,116\"/><polyline points=\"40,95 40,164\"/><polyline points=\"298,95 298,164\"/><polyline points=\"160,137 160,164\"/></g><path d=\"M110.8 112.0L104.2 112.0\" stroke-width=\"1.3\"/><path d=\"M100.0 112.0L105.5 114.4L105.5 109.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M147.2 112.0L153.8 112.0\" stroke-width=\"1.3\"/><path d=\"M158.0 112.0L152.5 109.6L152.5 114.4Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"129.0\" y=\"117\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1 m</text><text x=\"311\" y=\"20\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" font-size=\"14\">not to scale</text></svg>",
      "topic": "PHY11-02-U01",
      "type": "Physics",
      "area": "Physics",
@@ -2964,7 +2964,7 @@
      "why": "Right-hand rule: the fingers point into the page, the thumb points to the right with the current, and the palm pushes toward the top of the page. The force is always at right angles to the current and to the field, so it cannot act along the wire or into the page. It would act toward the bottom if the current were reversed.",
      "d": 2,
      "t": 60,
-     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 170\" role=\"img\" aria-label=\"A horizontal wire with a current I to the right. Crosses around it show a magnetic field that points into the page.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g font-size=\"20\" opacity=\"0.75\"><text x=\"40\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"40\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"40\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"40\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text></g><polyline points=\"20,86 280,86\" stroke-width=\"4\"/><path d=\"M120.0 86.0L164.5 86.0\" stroke-width=\"4\"/><path d=\"M175.0 86.0L161.3 79.9L161.3 92.1Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"290\" y=\"91\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">I</text></svg>",
+     "fig": "<svg class=\"qfig\" viewBox=\"0 0 300 170\" role=\"img\" aria-label=\"A horizontal wire with a current I to the right. Crosses around it show a magnetic field that points into the page.\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" font-size=\"15\"><g font-size=\"20\" opacity=\"0.75\"><text x=\"40\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"40\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"40\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"40\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"84\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"128\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"172\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"216\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"35\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"115\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"260\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">×</text></g><polyline points=\"20,86 280,86\" stroke-width=\"4\"/><path d=\"M120.0 86.0L164.5 86.0\" stroke-width=\"4\"/><path d=\"M175.0 86.0L161.3 79.9L161.3 92.1Z\" fill=\"currentColor\" stroke=\"none\"/><text x=\"194\" y=\"73\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-size=\"19\" font-style=\"italic\" font-family=\"Georgia,serif\">I</text></svg>",
      "topic": "PHY12-12-U01",
      "type": "Physics",
      "area": "Physics",
@@ -3107,7 +3107,7 @@
      "ans": 1
     },
     {
-     "stem": "log 2 = a. What is log 5?",
+     "stem": "log₁₀ 2 = a. What is log₁₀ 5?",
      "opts": [
       "1 − a",
       "{{1|a}}",
